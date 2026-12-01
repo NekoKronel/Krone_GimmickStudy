@@ -1,0 +1,160 @@
+[
+  {
+    "id": "slash", "name": "武器の斬撃", "icon": "Swords", "difficulty": 3,
+    "summary": "剣を振ると軌跡が残り、斬撃エフェクトと効果音が出る。",
+    "techs": ["animator", "animation-clip", "trail-renderer", "particle-system", "audiosource", "vrc-contact-sender", "expressions-menu"],
+    "keywords": ["斬撃", "剣", "振る", "武器"],
+    "flow": [
+      [{ "label": "メニュー or ハンドサインで攻撃", "techId": "expressions-menu" }],
+      [{ "label": "Animator が攻撃ステートへ", "techId": "animator" }],
+      [{ "label": "攻撃アニメーション再生", "techId": "animation-clip" }],
+      [{ "label": "Trail の Emitting ON", "techId": "trail-renderer" }, { "label": "刃の Contact Sender ON", "techId": "vrc-contact-sender" }],
+      [{ "label": "斬撃パーティクル", "techId": "particle-system" }],
+      [{ "label": "効果音", "techId": "audiosource" }]
+    ],
+    "steps": ["剣の先端に空の GameObject を作り Trail Renderer を付ける", "斬撃用 Particle System と AudioSource を用意し、普段は OFF にしておく", "攻撃アニメーションで Trail の Emitting・パーティクル・効果音のオブジェクトを ON にする", "（任意）刃に Contact Sender を付けて相手のギミックと連動させる"],
+    "notes": ["Trail の Time を短く（0.1〜0.3 秒程度）すると斬撃らしくなる"]
+  },
+  {
+    "id": "magic-shot", "name": "魔法発射", "icon": "Wand2", "difficulty": 4,
+    "summary": "手から魔法弾を前方に発射し、着弾点でエフェクトを出す。",
+    "techs": ["expressions-menu", "animator", "vrc-constraints", "particle-system", "vrc-raycast", "audiosource"],
+    "keywords": ["魔法", "発射", "撃つ"],
+    "flow": [
+      [{ "label": "メニューで発射", "techId": "expressions-menu" }],
+      [{ "label": "Animator", "techId": "animator" }],
+      [{ "label": "発射位置を手に合わせワールド固定", "techId": "vrc-constraints" }, { "label": "着弾点をレイで取得", "techId": "vrc-raycast" }],
+      [{ "label": "弾のパーティクル", "techId": "particle-system" }],
+      [{ "label": "着弾エフェクト", "techId": "particle-system" }, { "label": "発射音", "techId": "audiosource" }]
+    ],
+    "steps": ["手の位置に追従する発射点を VRC Parent Constraint で用意", "発射の瞬間に Freeze To World で固定し、パーティクル（Start Speed で前方へ）を再生", "VRC Raycast の Result Transform に着弾エフェクトを置く"],
+    "notes": ["パーティクルだけで弾を表現する（Start Speed で前方に飛ばす）のが最も手軽"]
+  },
+  {
+    "id": "weapon-switch", "name": "武器の持ち替え", "icon": "ArrowLeftRight", "difficulty": 3,
+    "summary": "メニューで剣を背中⇄右手に持ち替える。",
+    "techs": ["expressions-menu", "expression-parameters", "animator", "animation-clip", "vrc-constraints"],
+    "keywords": ["持ち替え", "背中", "抜刀"],
+    "flow": [
+      [{ "label": "Toggle『抜刀』", "techId": "expressions-menu" }],
+      [{ "label": "Bool パラメータ", "techId": "expression-parameters" }],
+      [{ "label": "FX の遷移", "techId": "animator" }],
+      [{ "label": "Source Weight を切替えるクリップ", "techId": "animation-clip" }],
+      [{ "label": "VRC Parent Constraint", "techId": "vrc-constraints" }],
+      [{ "label": "剣が右手へ移動" }]
+    ],
+    "steps": ["剣に VRC Parent Constraint を付け、Source に背中用・右手用の 2 つの空オブジェクトを登録", "背中用 Weight=1 / 右手用 Weight=0 のクリップと、その逆のクリップを作る", "パラメータでクリップを切り替える"]
+  },
+  {
+    "id": "item-toggle", "name": "アイテムの ON/OFF", "icon": "ToggleRight", "difficulty": 1,
+    "summary": "メニューで帽子などのアイテムを表示・非表示にする（MA 使用）。",
+    "techs": ["ma-menu-item", "ma-object-toggle", "ma-menu-installer", "gameobject"],
+    "keywords": ["トグル", "アイテム", "表示"],
+    "flow": [
+      [{ "label": "MA Menu Installer", "techId": "ma-menu-installer" }],
+      [{ "label": "MA Menu Item（Toggle）", "techId": "ma-menu-item" }],
+      [{ "label": "MA Object Toggle", "techId": "ma-object-toggle" }],
+      [{ "label": "アイテムが ON/OFF", "techId": "gameobject" }]
+    ],
+    "steps": ["アバター内に空オブジェクトを作り MA Menu Installer と MA Menu Item（Toggle）を付ける", "同じオブジェクトに MA Object Toggle を付け、帽子を登録", "Gesture Manager で動作確認"]
+  },
+  {
+    "id": "outfit-switch", "name": "衣装切り替え", "icon": "Shirt", "difficulty": 2,
+    "summary": "複数の衣装から 1 つを選んで着替える。",
+    "techs": ["ma-merge-armature", "ma-menu-item", "ma-object-toggle", "ma-shape-changer"],
+    "keywords": ["衣装", "着替え"],
+    "flow": [
+      [{ "label": "衣装を着せる", "techId": "ma-merge-armature" }],
+      [{ "label": "サブメニューに衣装ごとの Menu Item", "techId": "ma-menu-item" }],
+      [{ "label": "衣装 A を ON", "techId": "ma-object-toggle" }, { "label": "体の貫通部分を縮める", "techId": "ma-shape-changer" }],
+      [{ "label": "着替え完了" }]
+    ],
+    "steps": ["各衣装に Merge Armature（Setup Outfit）", "サブメニュー配下に衣装ごとの Menu Item（同じパラメータ・異なる値で排他にする）", "各 Menu Item に Object Toggle で衣装を登録"],
+    "notes": ["MA Menu Item はパラメータ名を共有し値を変えることで、複数の中から 1 つを選ぶ構成にできる（詳細は MA の公式ドキュメント参照）"]
+  },
+  {
+    "id": "accessory-follow", "name": "アクセサリーの追従", "icon": "Gem", "difficulty": 1,
+    "summary": "イヤリングや帽子を頭・耳に追従させる。",
+    "techs": ["ma-bone-proxy", "parent-child", "vrc-physbone"],
+    "keywords": ["アクセサリー", "追従"],
+    "flow": [
+      [{ "label": "アクセサリーのプレハブ" }],
+      [{ "label": "MA Bone Proxy（Head）", "techId": "ma-bone-proxy" }, { "label": "または Head の子に入れる", "techId": "parent-child" }],
+      [{ "label": "揺れる部分に PhysBone", "techId": "vrc-physbone" }],
+      [{ "label": "頭と一緒に動き、揺れる" }]
+    ]
+  },
+  {
+    "id": "touch-reaction", "name": "接触時の反応", "icon": "HandHeart", "difficulty": 2,
+    "summary": "頭をなでられると照れ顔になり、ハートのエフェクトが出る。",
+    "techs": ["vrc-contact-sender", "vrc-contact-receiver", "animator-parameters", "animator", "blendshape", "particle-system"],
+    "keywords": ["なでる", "触られたら", "反応"],
+    "flow": [
+      [{ "label": "相手の手（標準 Sender: Hand / Finger）", "techId": "vrc-contact-sender" }],
+      [{ "label": "頭の Contact Receiver", "techId": "vrc-contact-receiver" }],
+      [{ "label": "Bool パラメータ", "techId": "animator-parameters" }],
+      [{ "label": "FX の遷移", "techId": "animator" }],
+      [{ "label": "照れ顔", "techId": "blendshape" }, { "label": "ハートのパーティクル", "techId": "particle-system" }]
+    ],
+    "steps": ["Head ボーンの子に Contact Receiver（Collision Tags: Hand, Finger / Allow Others ON / Constant）", "Parameter 名を設定し、FX に同名の Bool を作る", "Bool が true の間、照れ顔と パーティクルのレイヤーへ遷移"]
+  },
+  {
+    "id": "grabbable", "name": "掴めるオブジェクト", "icon": "Hand", "difficulty": 2,
+    "summary": "尻尾を掴まれると鈴が鳴る。",
+    "techs": ["vrc-physbone", "animator-parameters", "animator", "audiosource"],
+    "keywords": ["掴む", "尻尾", "鈴"],
+    "flow": [
+      [{ "label": "尻尾の PhysBone（Allow Grabbing）", "techId": "vrc-physbone" }],
+      [{ "label": "{Parameter}_IsGrabbed", "techId": "animator-parameters" }],
+      [{ "label": "Animator", "techId": "animator" }],
+      [{ "label": "鈴の音", "techId": "audiosource" }]
+    ]
+  },
+  {
+    "id": "conditional-effect", "name": "特定条件でエフェクト発生", "icon": "Flame", "difficulty": 3,
+    "summary": "両手で同じハンドサインをするとオーラが出る。",
+    "techs": ["animator-parameters", "animator-controller", "particle-system", "gesture-layer"],
+    "keywords": ["条件", "ハンドサイン", "オーラ"],
+    "flow": [
+      [{ "label": "GestureLeft / GestureRight", "techId": "animator-parameters" }],
+      [{ "label": "両方が同じ値なら遷移", "techId": "animator-controller" }],
+      [{ "label": "オーラのパーティクル ON", "techId": "particle-system" }]
+    ]
+  },
+  {
+    "id": "state-change", "name": "アバターの状態変化", "icon": "RefreshCcw", "difficulty": 4,
+    "summary": "変身ボタンで見た目が段階的に変わり、一定時間後に戻る。",
+    "techs": ["expressions-menu", "animator-controller", "vrc-parameter-driver", "animation-clip", "particle-system"],
+    "keywords": ["変身", "状態", "変化"],
+    "flow": [
+      [{ "label": "Button『変身』", "techId": "expressions-menu" }],
+      [{ "label": "変身ステート（演出クリップ）", "techId": "animation-clip" }],
+      [{ "label": "Parameter Driver で状態を記録", "techId": "vrc-parameter-driver" }],
+      [{ "label": "変身後ステート", "techId": "animator-controller" }, { "label": "変身エフェクト", "techId": "particle-system" }],
+      [{ "label": "Exit Time で元に戻る" }]
+    ]
+  },
+  {
+    "id": "position-switch", "name": "オブジェクトの位置切り替え", "icon": "Move", "difficulty": 3,
+    "summary": "ペットを肩の上 / 頭の上 / ワールドに置く、を切り替える。",
+    "techs": ["expressions-menu", "vrc-constraints", "animation-clip"],
+    "keywords": ["位置", "置く", "ワールド固定"],
+    "flow": [
+      [{ "label": "Int パラメータで位置を選択", "techId": "expressions-menu" }],
+      [{ "label": "位置ごとの Weight クリップ", "techId": "animation-clip" }],
+      [{ "label": "VRC Parent Constraint（Sources: 肩・頭）", "techId": "vrc-constraints" }, { "label": "Freeze To World でワールドに置く", "techId": "vrc-constraints" }]
+    ]
+  },
+  {
+    "id": "face-link", "name": "表情とギミックの連動", "icon": "Smile", "difficulty": 3,
+    "summary": "怒り顔のときだけ頭に怒りマークが出る。",
+    "techs": ["gesture-layer", "fx-layer", "blendshape", "gameobject", "face-emo"],
+    "keywords": ["表情", "連動"],
+    "flow": [
+      [{ "label": "ハンドサイン", "techId": "gesture-layer" }],
+      [{ "label": "FX の表情レイヤー", "techId": "fx-layer" }],
+      [{ "label": "怒り顔のシェイプキー", "techId": "blendshape" }, { "label": "怒りマーク ON", "techId": "gameobject" }]
+    ],
+    "notes": ["表情設定に FaceEmo を使う場合も、同じクリップにオブジェクトの ON を含めれば連動できる"]
+  }
+]

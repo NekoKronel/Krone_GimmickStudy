@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #05070d;
+  --color-ink-900: #0a0f1c;
+  --color-ink-850: #0e1526;
+  --color-ink-800: #131c31;
+  --color-ink-700: #1c2742;
+  --color-ink-600: #2a3756;
+  --color-ink-400: #7d8bab;
+  --color-ink-300: #a7b2cb;
+  --color-ink-100: #e6ebf5;
+  --font-sans: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-ink-950);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(124, 58, 237, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(59, 130, 246, 0.10), transparent 60%),
+    var(--color-ink-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* パネル（カード） */
+.panel {
+  background: linear-gradient(180deg, rgba(19, 28, 49, 0.85), rgba(10, 15, 28, 0.9));
+  border: 1px solid var(--color-ink-700);
+  border-radius: 14px;
+}
+
+/* Unity 風 Inspector */
+.inspector {
+  background: #1f2330;
+  border: 1px solid #2c3142;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.inspector-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 42%) 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-top: 1px solid #292e3d;
+}
+
+/* 範囲スライダー */
+input[type="range"] {
+  accent-color: #8b5cf6;
+  width: 100%;
+}
+input[type="checkbox"] {
+  accent-color: #8b5cf6;
+}
+
+.input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-ink-600);
+  background: var(--color-ink-900);
+  padding: 6px 10px;
+  color: var(--color-ink-100);
+  outline: none;
+}
+.input:focus { border-color: #a78bfa; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(125, 139, 171, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 139, 171, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 3px; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes flow-dash {
+  to { stroke-dashoffset: -16; }
+}
+.flow-dash { stroke-dasharray: 4 4; animation: flow-dash 0.8s linear infinite; }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fade-up 0.25s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash, .fade-up { animation: none; }
+}

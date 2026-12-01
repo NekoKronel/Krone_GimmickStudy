@@ -1,0 +1,265 @@
+[
+  {
+    "id": "sway", "label": "揺らしたい", "icon": "Wind",
+    "description": "髪・尻尾・耳・スカート・アクセサリーなどを、動きに合わせて揺らす。",
+    "keywords": ["揺ら", "揺れ", "ゆら", "なびく", "髪", "尻尾", "しっぽ", "耳", "スカート", "ふわふわ", "ぷるぷる"],
+    "techs": [
+      { "id": "vrc-physbone", "reason": "ボーンを揺らす VRChat 公式の揺れもの機能。最初に選ぶべき技術。" },
+      { "id": "vrc-physbone-collider", "reason": "揺れたボーンが体にめり込まないよう押し返す。" },
+      { "id": "joint", "reason": "Rigidbody 同士をつなぐ物理。振り子など特殊な動きに（PC 向け）。" }
+    ],
+    "gimmicks": ["grabbable"],
+    "tips": ["まず PhysBone の Pull / Spring / Gravity だけを調整するのが近道", "貫通対策は Limits から試すと軽い"]
+  },
+  {
+    "id": "follow", "label": "追従させたい", "icon": "Link2",
+    "description": "物を別の物（手・頭・ワールドなど）についてこさせる。",
+    "keywords": ["追従", "ついてくる", "ついて", "くっつ", "追いかけ", "付いてくる", "連動"],
+    "techs": [
+      { "id": "vrc-constraints", "reason": "親子関係を変えずに位置・回転を合わせられる。アバターでの推奨。" },
+      { "id": "parent-child", "reason": "単にボーンの子に入れるのが一番シンプル。" },
+      { "id": "ma-bone-proxy", "reason": "ビルド時に Humanoid ボーンの子へ自動で移動。配布物向け。" },
+      { "id": "ma-merge-armature", "reason": "衣装のボーンごとアバターに追従させる。" }
+    ],
+    "gimmicks": ["accessory-follow", "weapon-switch"]
+  },
+  {
+    "id": "grab", "label": "掴ませたい", "icon": "Hand",
+    "description": "自分や他の人が手で掴んで引っ張れるようにする。",
+    "keywords": ["掴", "つかむ", "つかま", "引っ張", "握", "グラブ", "持ち上げ"],
+    "techs": [
+      { "id": "vrc-physbone", "reason": "Allow Grabbing で掴める。Parameter で掴まれ状態（_IsGrabbed）を取得できる。" },
+      { "id": "animator-parameters", "reason": "掴まれた状態をきっかけに音や表情を変えられる。" },
+      { "id": "vrc-constraints", "reason": "掴んだ物を別の場所に固定するなど、PhysBone と組み合わせて使う。" }
+    ],
+    "gimmicks": ["grabbable"]
+  },
+  {
+    "id": "detect-contact", "label": "接触を検知したい", "icon": "Radar",
+    "description": "触られた・当たった・近づいたことを検知して何かを起こす。",
+    "keywords": ["触", "さわ", "接触", "当た", "なで", "撫で", "タッチ", "検知", "近づ", "反応", "他の人", "握手"],
+    "techs": [
+      { "id": "vrc-contact-receiver", "reason": "接触を検知して Animator のパラメータを変える受信側。" },
+      { "id": "vrc-contact-sender", "reason": "検知される側。手・頭などは標準で用意されている。" },
+      { "id": "animator", "reason": "パラメータの変化を受けて実際の反応を再生する。" },
+      { "id": "animator-parameters", "reason": "Contact の結果が入る変数。" },
+      { "id": "vrc-raycast", "reason": "光線で地面や壁との当たりを検知できる。" }
+    ],
+    "gimmicks": ["touch-reaction"]
+  },
+  {
+    "id": "button-switch", "label": "ボタンで切り替えたい", "icon": "ToggleRight",
+    "description": "メニューのボタンやトグルで、ギミックを切り替える。",
+    "keywords": ["ボタン", "メニュー", "スイッチ", "切り替", "切替", "トグル", "押したら", "選択"],
+    "techs": [
+      { "id": "ma-menu-item", "reason": "Hierarchy 上でメニュー項目を作れる。パラメータも自動作成。" },
+      { "id": "ma-object-toggle", "reason": "メニューに反応して表示を切り替える。アニメーション不要。" },
+      { "id": "expressions-menu", "reason": "VRChat 公式のメニュー定義。" },
+      { "id": "expression-parameters", "reason": "メニューで操作する値を同期・保存する。" },
+      { "id": "animator", "reason": "パラメータに応じて切り替えを実行する（手作業で作る場合）。" }
+    ],
+    "gimmicks": ["item-toggle", "outfit-switch"]
+  },
+  {
+    "id": "toggle-visibility", "label": "表示・非表示を切り替えたい", "icon": "Eye",
+    "description": "アクセサリーや武器などを出したり消したりする。",
+    "keywords": ["表示", "非表示", "出す", "消す", "隠す", "見せ", "オンオフ", "ON/OFF", "出し入れ"],
+    "techs": [
+      { "id": "ma-object-toggle", "reason": "最も簡単な表示切替（MA）。" },
+      { "id": "gameobject", "reason": "Active の ON/OFF が表示切替の本体。" },
+      { "id": "animation-clip", "reason": "Active を切り替えるクリップを作る（手作業の場合）。" },
+      { "id": "fx-layer", "reason": "表示切替のアニメーションを置くレイヤー。" },
+      { "id": "vrc-head-chop", "reason": "一人称視点だけの表示/非表示を制御する。" }
+    ],
+    "gimmicks": ["item-toggle", "outfit-switch"]
+  },
+  {
+    "id": "switch-outfit", "label": "衣装を切り替えたい", "icon": "Shirt",
+    "description": "複数の衣装やカラバリを切り替える。衣装を着せる。",
+    "keywords": ["衣装", "服", "着せ替え", "着替え", "コーデ", "カラバリ"],
+    "techs": [
+      { "id": "ma-merge-armature", "reason": "衣装をアバターに着せる（ボーン統合）。" },
+      { "id": "ma-object-toggle", "reason": "メニューで衣装を出し入れする。" },
+      { "id": "ma-menu-item", "reason": "衣装切替メニューを作る。" },
+      { "id": "ma-shape-changer", "reason": "衣装に合わせて体のシェイプキーを縮める。" },
+      { "id": "ma-blendshape-sync", "reason": "体型のシェイプキーを衣装にも反映。" }
+    ],
+    "gimmicks": ["outfit-switch"]
+  },
+  {
+    "id": "animate", "label": "アニメーションさせたい", "icon": "Clapperboard",
+    "description": "物を動かしたり、表情や形を変えたりする。",
+    "keywords": ["アニメ", "動か", "動き", "モーション", "表情"],
+    "techs": [
+      { "id": "animation-clip", "reason": "何をどう変化させるかを記録する。" },
+      { "id": "animator-controller", "reason": "いつ再生するかを決める状態遷移図。" },
+      { "id": "animator", "reason": "コントローラーを実行する。" },
+      { "id": "blend-tree", "reason": "値に応じてなめらかに混ぜる。" },
+      { "id": "playable-layers", "reason": "VRChat でアニメーションを置く場所。" }
+    ],
+    "gimmicks": ["state-change", "face-link"]
+  },
+  {
+    "id": "effect", "label": "エフェクトを出したい", "icon": "Sparkles",
+    "description": "光・炎・煙・軌跡などの視覚効果を出す。",
+    "keywords": ["エフェクト", "パーティクル", "光", "炎", "煙", "キラキラ", "演出", "出したい"],
+    "techs": [
+      { "id": "particle-system", "reason": "粒を大量に出すエフェクトの基本。" },
+      { "id": "trail-renderer", "reason": "動いた跡に帯を描く。" },
+      { "id": "line-renderer", "reason": "点を結ぶ線やビーム。" },
+      { "id": "shader", "reason": "発光やディゾルブなどシェーダーによる演出。" },
+      { "id": "animator", "reason": "エフェクトの再生タイミングを制御する。" }
+    ],
+    "gimmicks": ["conditional-effect", "magic-shot"]
+  },
+  {
+    "id": "magic", "label": "魔法を撃ちたい", "icon": "Wand2",
+    "description": "手から弾やビームを撃つ演出を作る。",
+    "keywords": ["魔法", "撃", "発射", "ビーム", "弾", "飛ばす", "ファイア"],
+    "techs": [
+      { "id": "particle-system", "reason": "弾や爆発のエフェクト。" },
+      { "id": "vrc-constraints", "reason": "発射位置を手に合わせたり、ワールドに固定したりする。" },
+      { "id": "vrc-raycast", "reason": "狙った先（着弾点）を求める。" },
+      { "id": "vrc-contact-sender", "reason": "弾に当たり判定を付けて相手の Receiver に伝える。" },
+      { "id": "audiosource", "reason": "発射音。" }
+    ],
+    "gimmicks": ["magic-shot"]
+  },
+  {
+    "id": "sound", "label": "音を鳴らしたい", "icon": "Volume2",
+    "description": "効果音や BGM を鳴らす。",
+    "keywords": ["音", "鳴ら", "サウンド", "効果音", "SE", "BGM", "声"],
+    "techs": [
+      { "id": "audiosource", "reason": "音を再生するコンポーネント。" },
+      { "id": "animator", "reason": "音を鳴らすタイミング（オブジェクトの ON など）を制御する。" },
+      { "id": "gameobject", "reason": "Play On Awake の AudioSource を ON にして鳴らす。" }
+    ],
+    "gimmicks": ["slash", "grabbable"]
+  },
+  {
+    "id": "weapon-swing", "label": "武器を振りたい", "icon": "Swords",
+    "description": "剣を振ったときに軌跡や斬撃を出す。",
+    "keywords": ["武器", "剣", "振", "斬撃", "刀", "斬る", "スイング"],
+    "techs": [
+      { "id": "trail-renderer", "reason": "剣先に付けて振った軌跡を描く。" },
+      { "id": "particle-system", "reason": "斬撃・火花のエフェクト。" },
+      { "id": "animation-clip", "reason": "振りのモーション。" },
+      { "id": "animator", "reason": "攻撃の状態を切り替える。" },
+      { "id": "vrc-contact-sender", "reason": "刃に付けて攻撃判定にする。" },
+      { "id": "transform", "reason": "武器の位置・向きの基本。" },
+      { "id": "vrc-constraints", "reason": "武器を手に追従させる。" }
+    ],
+    "gimmicks": ["slash", "weapon-switch"]
+  },
+  {
+    "id": "attack", "label": "攻撃判定を作りたい", "icon": "Crosshair",
+    "description": "相手に当たったことを伝える判定を作る。",
+    "keywords": ["攻撃", "判定", "ダメージ", "当てる", "ヒット", "バトル"],
+    "techs": [
+      { "id": "vrc-contact-sender", "reason": "攻撃側に付ける判定。相手の Receiver が検知する。" },
+      { "id": "vrc-contact-receiver", "reason": "受ける側の判定（自分のヒット演出など）。" },
+      { "id": "animator-parameters", "reason": "当たった結果を受け取る。" },
+      { "id": "particle-system", "reason": "ヒットエフェクト。" }
+    ],
+    "gimmicks": ["slash", "touch-reaction"],
+    "tips": ["タグ名を相手と合わせる必要があるため、共通ルール（例: 公開されている規格）を使うと連動しやすい"]
+  },
+  {
+    "id": "hold-item", "label": "物を持たせたい", "icon": "Hand",
+    "description": "手にアイテムや武器を持たせる。",
+    "keywords": ["持た", "持つ", "手に", "握ら", "アイテム", "装備"],
+    "techs": [
+      { "id": "transform", "reason": "持たせる位置・向きを調整する。" },
+      { "id": "parent-child", "reason": "手のボーンの子に入れると手と一緒に動く。" },
+      { "id": "ma-bone-proxy", "reason": "ビルド時に右手ボーンへ自動で付ける。" },
+      { "id": "vrc-constraints", "reason": "手と別の場所を切り替えたい（持ち替え）場合。" },
+      { "id": "animator", "reason": "出す・しまうを切り替える。" }
+    ],
+    "gimmicks": ["weapon-switch", "item-toggle"]
+  },
+  {
+    "id": "weapon-switch", "label": "持ち替えたい", "icon": "ArrowLeftRight",
+    "description": "武器やアイテムを手⇄背中・腰などで持ち替える。",
+    "keywords": ["持ち替え", "背中", "腰", "しまう", "抜く", "納刀", "抜刀"],
+    "techs": [
+      { "id": "vrc-constraints", "reason": "複数 Source の Weight を切り替えて持ち替える。" },
+      { "id": "animation-clip", "reason": "Weight を切り替えるクリップ。" },
+      { "id": "expressions-menu", "reason": "持ち替え操作のメニュー。" },
+      { "id": "ma-convert-constraints", "reason": "古い Unity Constraint のギミックを変換する。" }
+    ],
+    "gimmicks": ["weapon-switch"]
+  },
+  {
+    "id": "move-position", "label": "位置を変更したい", "icon": "Move",
+    "description": "物の位置を動かしたり、別の場所に切り替えたりする。",
+    "keywords": ["位置", "移動", "動か", "場所", "置く", "設置", "ワールド固定"],
+    "techs": [
+      { "id": "transform", "reason": "位置の値そのもの。アニメーションで変える。" },
+      { "id": "vrc-constraints", "reason": "別の物の位置に合わせる・ワールドに固定する。" },
+      { "id": "vrc-raycast", "reason": "光線が当たった位置へ移動させる。" },
+      { "id": "animation-clip", "reason": "位置を変えるアニメーション。" }
+    ],
+    "gimmicks": ["position-switch"]
+  },
+  {
+    "id": "rotate", "label": "回転させたい", "icon": "RotateCw",
+    "description": "物を回したり、特定の方向を向かせたりする。",
+    "keywords": ["回転", "回す", "回る", "向き", "向かせ", "くるくる", "見る"],
+    "techs": [
+      { "id": "transform", "reason": "回転の値そのもの。" },
+      { "id": "animation-clip", "reason": "ループで回し続けるアニメーション。" },
+      { "id": "aim-constraint", "reason": "対象の方向を向き続ける（アバターでは VRC 版推奨）。" },
+      { "id": "vrc-constraints", "reason": "回転の追従・注視をアバター向けに。" }
+    ]
+  },
+  {
+    "id": "change-color", "label": "色を変更したい", "icon": "Palette",
+    "description": "髪色・衣装の色・発光色などを変える。",
+    "keywords": ["色", "カラー", "染め", "色相", "発光", "光らせ", "カラバリ"],
+    "techs": [
+      { "id": "material", "reason": "色はマテリアルのプロパティ。" },
+      { "id": "animation-clip", "reason": "プロパティ値を変えるアニメーション。" },
+      { "id": "blend-tree", "reason": "ラジアルでなめらかに色を変える。" },
+      { "id": "ma-material-setter", "reason": "アニメーションなしでマテリアルを差し替え。" }
+    ]
+  },
+  {
+    "id": "change-material", "label": "マテリアルを変更したい", "icon": "PaintBucket",
+    "description": "マテリアルそのものを差し替える、質感を変える。",
+    "keywords": ["マテリアル", "質感", "テクスチャ", "差し替え", "シェーダー"],
+    "techs": [
+      { "id": "ma-material-setter", "reason": "メニューに反応してマテリアルを差し替える。" },
+      { "id": "material", "reason": "差し替える対象。" },
+      { "id": "animation-clip", "reason": "マテリアル参照を切り替えるアニメーション。" },
+      { "id": "shader", "reason": "質感の表現方法そのもの。" },
+      { "id": "ma-mesh-settings", "reason": "衣装と本体の明るさを揃える。" }
+    ]
+  },
+  {
+    "id": "condition", "label": "特定の条件で動作させたい", "icon": "GitBranch",
+    "description": "ハンドサイン・接触・距離・状態などの条件でギミックを動かす。",
+    "keywords": ["条件", "したら", "ときに", "時に", "場合", "自動", "ハンドサイン", "ジェスチャー", "ランダム"],
+    "techs": [
+      { "id": "animator-controller", "reason": "条件分岐を遷移で表現する。" },
+      { "id": "animator-parameters", "reason": "条件の材料となる値（ビルトインパラメータ含む）。" },
+      { "id": "vrc-parameter-driver", "reason": "条件を満たしたら別のパラメータを書き換える。" },
+      { "id": "vrc-contact-receiver", "reason": "接触を条件にする。" },
+      { "id": "vrc-raycast", "reason": "距離や当たりを条件にする。" },
+      { "id": "gesture-layer", "reason": "ハンドサインを条件にする。" }
+    ],
+    "gimmicks": ["conditional-effect", "state-change", "face-link"]
+  },
+  {
+    "id": "sync-others", "label": "他のアバターと連動させたい", "icon": "Users",
+    "description": "他の人のアバターと接触したり、状態を他の人にも見せたりする。",
+    "keywords": ["他の人", "他人", "相手", "連動", "同期", "みんな", "フレンド", "一緒に"],
+    "techs": [
+      { "id": "vrc-contact-sender", "reason": "相手のアバターに検知される判定。" },
+      { "id": "vrc-contact-receiver", "reason": "相手のアバターの判定を検知する。" },
+      { "id": "expression-parameters", "reason": "値を他の人に同期する。" },
+      { "id": "vrc-parameter-driver", "reason": "ローカルの判定結果を同期パラメータにコピーする。" },
+      { "id": "ma-parameters", "reason": "同期設定を宣言する。" }
+    ],
+    "gimmicks": ["touch-reaction"]
+  }
+]
