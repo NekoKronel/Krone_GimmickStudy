@@ -13,6 +13,7 @@ import { ComparePage } from './pages/ComparePage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { DataPage } from './pages/DataPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { AboutPage } from './pages/AboutPage';
 
 // HashRouter: サーバー設定なしで dist をどこに置いても（ファイル直開き以外）動くようにする
 createRoot(document.getElementById('root')!).render(
@@ -33,6 +34,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="compare" element={<ComparePage />} />
             <Route path="favorites" element={<FavoritesPage />} />
             <Route path="data" element={<DataPage />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

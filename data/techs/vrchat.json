@@ -3,589 +3,2637 @@
     "id": "vrc-avatar-descriptor",
     "name": "VRC Avatar Descriptor",
     "officialName": "VRCAvatarDescriptor",
-    "aliases": ["アバターディスクリプター", "Descriptor", "ディスクリプタ"],
+    "aliases": [
+      "アバターディスクリプター",
+      "Descriptor",
+      "ディスクリプタ"
+    ],
     "category": "vrchat",
-    "kinds": ["structure", "parameter"],
+    "kinds": [
+      "structure",
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "IdCard",
     "summary": "アバターの「本体設定」。視点・口パク・Playable Layers・メニュー・パラメータを登録する。",
     "description": "VRC Avatar Descriptor はアバターのルートに付ける必須コンポーネントです。View Position（視点位置）、Lip Sync、Eye Look、Playable Layers（FX など）、Expressions（メニューとパラメータ）、Colliders（標準コライダー）などを設定します。ギミックは最終的にここに登録されたコントローラーやメニューを通じて動作します。",
-    "capabilities": ["視点位置・口パク・目の動きの設定", "Playable Layers へのコントローラー登録", "Expressions Menu / Parameters の登録", "標準コライダー（Head / Hand / Finger など）の調整"],
-    "examples": ["FX レイヤーにトグル用コントローラーを設定", "メニューとパラメータを登録"],
-    "purposes": ["button-switch", "condition"],
-    "keywords": ["アバター設定", "アップロード", "視点", "口パク"],
-    "tags": ["必須", "設定", "基本"],
+    "capabilities": [
+      "視点位置・口パク・目の動きの設定",
+      "Playable Layers へのコントローラー登録",
+      "Expressions Menu / Parameters の登録",
+      "標準コライダー（Head / Hand / Finger など）の調整"
+    ],
+    "examples": [
+      "FX レイヤーにトグル用コントローラーを設定",
+      "メニューとパラメータを登録"
+    ],
+    "purposes": [
+      "button-switch",
+      "condition"
+    ],
+    "keywords": [
+      "アバター設定",
+      "アップロード",
+      "視点",
+      "口パク"
+    ],
+    "tags": [
+      "必須",
+      "設定",
+      "基本"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "View Position", "type": "Vector3", "description": "一人称視点の位置。" },
-      { "name": "Lip Sync", "type": "enum", "description": "口パクの方式（Viseme BlendShape など）。" },
-      { "name": "Playable Layers", "type": "list", "description": "Base / Additive / Gesture / Action / FX などのコントローラー。" },
-      { "name": "Expressions", "type": "object", "description": "Expressions Menu と Expression Parameters。" },
-      { "name": "Colliders", "type": "list", "description": "標準コライダー（Contact の送信元・PhysBone 用）。パフォーマンスランクに影響しない。" },
-      { "name": "Face Tracking", "type": "object", "description": "SDK 3.10.6 で追加されたネイティブ・フェイストラッキングの設定欄。Enable で有効化し、Face Tracking Meshes・Blendshapes Sets・Parameter Behaviors などを設定する（詳細は VRC Face Tracking の項目）。" }
+      {
+        "name": "View Position",
+        "type": "Vector3",
+        "description": "一人称視点の位置。"
+      },
+      {
+        "name": "Lip Sync",
+        "type": "enum",
+        "description": "口パクの方式（Viseme BlendShape など）。"
+      },
+      {
+        "name": "Playable Layers",
+        "type": "list",
+        "description": "Base / Additive / Gesture / Action / FX などのコントローラー。"
+      },
+      {
+        "name": "Expressions",
+        "type": "object",
+        "description": "Expressions Menu と Expression Parameters。"
+      },
+      {
+        "name": "Colliders",
+        "type": "list",
+        "description": "標準コライダー（Contact の送信元・PhysBone 用）。パフォーマンスランクに影響しない。"
+      },
+      {
+        "name": "Face Tracking",
+        "type": "object",
+        "description": "SDK 3.10.6 で追加されたネイティブ・フェイストラッキングの設定欄。Enable で有効化し、Face Tracking Meshes・Blendshapes Sets・Parameter Behaviors などを設定する（詳細は VRC Face Tracking の項目）。"
+      }
     ],
-    "cautions": ["MA を使う場合、メニュー・パラメータ・FX はビルド時に自動で統合されるため、Descriptor を直接編集しなくてよいことが多い", "SDK 3.10.6 から、Playable Layers の枠の設定が正しくない場合に検証（Validations）で警告が出るようになった"],
-    "related": ["playable-layers", "expressions-menu", "expression-parameters", "fx-layer", "vrc-contact-sender", "vrc-face-tracking"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Creating Your First Avatar", "url": "https://creators.vrchat.com/avatars/creating-your-first-avatar/" }],
-    "flow": [[{ "label": "VRC Avatar Descriptor" }], [{ "label": "Playable Layers", "techId": "playable-layers" }, { "label": "Expressions Menu", "techId": "expressions-menu" }, { "label": "Expression Parameters", "techId": "expression-parameters" }], [{ "label": "FX レイヤーの Animator", "techId": "fx-layer" }]],
-    "demo": { "type": "layers" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Allowed Avatar Components", "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components" }, { "label": "VRChat: Contacts（Standard Colliders）", "url": "https://creators.vrchat.com/common-components/contacts" }, { "label": "VRChat: Face Tracking", "url": "https://creators.vrchat.com/avatars/face-tracking" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "標準コライダーの仕様、Face Tracking 欄、Playable Layers 枠の検証警告（3.10.6）を公式で確認。その他の項目は一般的な知識に基づく。" },
+    "cautions": [
+      "MA を使う場合、メニュー・パラメータ・FX はビルド時に自動で統合されるため、Descriptor を直接編集しなくてよいことが多い",
+      "SDK 3.10.6 から、Playable Layers の枠の設定が正しくない場合に検証（Validations）で警告が出るようになった"
+    ],
+    "related": [
+      "playable-layers",
+      "expressions-menu",
+      "expression-parameters",
+      "fx-layer",
+      "vrc-contact-sender",
+      "vrc-face-tracking"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Creating Your First Avatar",
+        "url": "https://creators.vrchat.com/avatars/creating-your-first-avatar/"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "VRC Avatar Descriptor"
+        }
+      ],
+      [
+        {
+          "label": "Playable Layers",
+          "techId": "playable-layers"
+        },
+        {
+          "label": "Expressions Menu",
+          "techId": "expressions-menu"
+        },
+        {
+          "label": "Expression Parameters",
+          "techId": "expression-parameters"
+        }
+      ],
+      [
+        {
+          "label": "FX レイヤーの Animator",
+          "techId": "fx-layer"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "layers"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Contacts（Standard Colliders）",
+          "url": "https://creators.vrchat.com/common-components/contacts"
+        },
+        {
+          "label": "VRChat: Face Tracking",
+          "url": "https://creators.vrchat.com/avatars/face-tracking"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "標準コライダーの仕様、Face Tracking 欄、Playable Layers 枠の検証警告（3.10.6）を公式で確認。その他の項目は一般的な知識に基づく。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    }
   },
   {
     "id": "vrc-physbone",
     "name": "VRC PhysBone",
     "officialName": "VRCPhysBone",
-    "aliases": ["フィズボーン", "PhysBone", "PB", "揺れもの", "揺れ物"],
+    "aliases": [
+      "フィズボーン",
+      "PhysBone",
+      "PB",
+      "揺れもの",
+      "揺れ物"
+    ],
     "category": "vrchat",
-    "kinds": ["physics"],
+    "kinds": [
+      "physics"
+    ],
     "provider": "VRChat",
     "icon": "Wind",
     "summary": "髪・尻尾・スカートなどのボーンを揺らす。他人が掴んだり、ポーズを付けたりもできる。",
     "description": "VRC PhysBone は、ボーンのチェーンに物理的な揺れを付ける VRChat 公式コンポーネントです。Pull（元に戻る力）・Spring/Momentum（揺れ）・Gravity（重力）などで揺れ方を調整し、Limits で動く範囲を制限します。掴む（Grab）・ポーズ（Pose）を許可したり、Parameter を設定して『掴まれている』『角度』などを Animator に送ることもできます。",
-    "capabilities": ["ボーンチェーンを揺らす", "他プレイヤーや自分が掴む・ポーズを付ける", "Collider との衝突", "_IsGrabbed / _Angle / _Stretch などのパラメータを出力"],
-    "limitations": ["メッシュそのものではなくボーンを動かす（ボーンが必要）"],
-    "examples": ["髪・尻尾・耳の揺れ", "スカートの揺れ（Collider で脚に貫通しにくくする）", "掴むと鳴るベル（_IsGrabbed を利用）"],
-    "useCases": ["揺れもの", "掴めるギミック", "角度センサー"],
-    "purposes": ["sway", "grab", "condition"],
-    "keywords": ["揺らす", "揺れ", "ゆらゆら", "髪", "尻尾", "しっぽ", "耳", "スカート", "胸", "掴む", "つかむ", "引っ張る", "ふわふわ"],
-    "tags": ["揺れもの", "物理", "掴む"],
+    "capabilities": [
+      "ボーンチェーンを揺らす",
+      "他プレイヤーや自分が掴む・ポーズを付ける",
+      "Collider との衝突",
+      "_IsGrabbed / _Angle / _Stretch などのパラメータを出力"
+    ],
+    "limitations": [
+      "メッシュそのものではなくボーンを動かす（ボーンが必要）"
+    ],
+    "examples": [
+      "髪・尻尾・耳の揺れ",
+      "スカートの揺れ（Collider で脚に貫通しにくくする）",
+      "掴むと鳴るベル（_IsGrabbed を利用）"
+    ],
+    "useCases": [
+      "揺れもの",
+      "掴めるギミック",
+      "角度センサー"
+    ],
+    "purposes": [
+      "sway",
+      "grab",
+      "condition"
+    ],
+    "keywords": [
+      "揺らす",
+      "揺れ",
+      "ゆらゆら",
+      "髪",
+      "尻尾",
+      "しっぽ",
+      "耳",
+      "スカート",
+      "胸",
+      "掴む",
+      "つかむ",
+      "引っ張る",
+      "ふわふわ"
+    ],
+    "tags": [
+      "揺れもの",
+      "物理",
+      "掴む"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Version", "type": "enum", "description": "1.0 / 1.1。1.1 では伸縮（Squish）などが追加され、Gravity・Stiffness の意味が比率になっている。" },
-      { "name": "Root Transform", "type": "object", "description": "揺れを開始するボーン。空ならこの GameObject。" },
-      { "name": "Endpoint Position", "type": "Vector3", "description": "末端に仮想ボーンを追加する。単一ボーンなどでは設定が必須。" },
-      { "name": "Multi-Child Type", "type": "enum", "description": "ルートの子が複数ある場合の扱い（Ignore / First / Average）。" },
-      { "name": "Integration Type", "type": "enum", "description": "Simplified（安定）/ Advanced（反応が良いが不安定）。" },
-      { "name": "Pull", "type": "float", "description": "元の位置に戻ろうとする力。", "effect": "大きいとすぐ戻り、小さいとふにゃっとする。", "inDemo": true },
-      { "name": "Spring", "type": "float", "description": "元の位置に戻る際の揺れ（Simplified のみ。Advanced では Momentum）。", "effect": "大きいとビヨンビヨンと揺れ続ける。", "inDemo": true },
-      { "name": "Stiffness", "type": "float", "description": "直前の向きを保とうとする度合い（Advanced のみ）。" },
-      { "name": "Gravity", "type": "float", "description": "重力。正で下、負で上に引っ張る。", "inDemo": true },
-      { "name": "Gravity Falloff", "type": "float", "description": "静止姿勢での重力の効きを減らす（1 で静止時は重力なし）。" },
-      { "name": "Immobile", "type": "float", "description": "移動による揺れをどれだけ打ち消すか。" },
-      { "name": "Limit Type", "type": "enum", "description": "None / Angle / Hinge / Polar。動く範囲を制限する。コライダーより軽い。", "inDemo": true },
-      { "name": "Radius", "type": "float", "description": "ボーンの当たり判定の太さ。" },
-      { "name": "Allow Collision / Grabbing / Posing", "type": "enum", "description": "衝突・掴み・ポーズを誰に許可するか。" },
-      { "name": "Parameter", "type": "string", "description": "設定すると {Parameter}_IsGrabbed などを Animator に送る。" }
+      {
+        "name": "Version",
+        "type": "enum",
+        "description": "1.0 / 1.1。1.1 では伸縮（Squish）などが追加され、Gravity・Stiffness の意味が比率になっている。"
+      },
+      {
+        "name": "Root Transform",
+        "type": "object",
+        "description": "揺れを開始するボーン。空ならこの GameObject。"
+      },
+      {
+        "name": "Endpoint Position",
+        "type": "Vector3",
+        "description": "末端に仮想ボーンを追加する。単一ボーンなどでは設定が必須。"
+      },
+      {
+        "name": "Multi-Child Type",
+        "type": "enum",
+        "description": "ルートの子が複数ある場合の扱い（Ignore / First / Average）。"
+      },
+      {
+        "name": "Integration Type",
+        "type": "enum",
+        "description": "Simplified（安定）/ Advanced（反応が良いが不安定）。"
+      },
+      {
+        "name": "Pull",
+        "type": "float",
+        "description": "元の位置に戻ろうとする力。",
+        "effect": "大きいとすぐ戻り、小さいとふにゃっとする。",
+        "inDemo": true
+      },
+      {
+        "name": "Spring",
+        "type": "float",
+        "description": "元の位置に戻る際の揺れ（Simplified のみ。Advanced では Momentum）。",
+        "effect": "大きいとビヨンビヨンと揺れ続ける。",
+        "inDemo": true
+      },
+      {
+        "name": "Stiffness",
+        "type": "float",
+        "description": "直前の向きを保とうとする度合い（Advanced のみ）。"
+      },
+      {
+        "name": "Gravity",
+        "type": "float",
+        "description": "重力。正で下、負で上に引っ張る。",
+        "inDemo": true
+      },
+      {
+        "name": "Gravity Falloff",
+        "type": "float",
+        "description": "静止姿勢での重力の効きを減らす（1 で静止時は重力なし）。"
+      },
+      {
+        "name": "Immobile",
+        "type": "float",
+        "description": "移動による揺れをどれだけ打ち消すか。"
+      },
+      {
+        "name": "Limit Type",
+        "type": "enum",
+        "description": "None / Angle / Hinge / Polar。動く範囲を制限する。コライダーより軽い。",
+        "inDemo": true
+      },
+      {
+        "name": "Radius",
+        "type": "float",
+        "description": "ボーンの当たり判定の太さ。"
+      },
+      {
+        "name": "Allow Collision / Grabbing / Posing",
+        "type": "enum",
+        "description": "衝突・掴み・ポーズを誰に許可するか。"
+      },
+      {
+        "name": "Parameter",
+        "type": "string",
+        "description": "設定すると {Parameter}_IsGrabbed などを Animator に送る。"
+      }
     ],
-    "cautions": ["Multi-Child Type や Endpoint Position を正しく設定しないと根元が揺れない／揺れないことがある", "Ignore Other Phys Bones は既定で ON。OFF は非推奨動作になり得る", "一つのボーンに複数の PhysBone を重ねない", "SDK 3.10.5 以降、Reset When Disabled が ON の PhysBone は、無効化されたときに Animator のパラメータ（_IsGrabbed など）もリセットする", "不均一なスケール（X・Y・Z で倍率が違う）のボーンでの安定性は SDK 3.10.6 で改善されたが、公式は『まだ完全にはサポートされておらず推奨しない』としている"],
-    "performance": ["PhysBone コンポーネント数・影響ボーン数・コライダー数・衝突チェック数がパフォーマンスランクの評価対象", "Limits はコライダーより軽く、貫通対策として推奨される"],
-    "related": ["vrc-physbone-collider", "animator-parameters", "vrc-contact-receiver"],
-    "alternatives": ["joint"],
-    "environment": ["PC", "Android（制限・ランク影響あり）", "iOS"],
-    "docs": [{ "label": "VRChat: PhysBones", "url": "https://creators.vrchat.com/common-components/physbones" }],
-    "flow": [[{ "label": "アバターが動く / 他人が掴む" }], [{ "label": "VRC PhysBone が揺れを計算" }], [{ "label": "ボーンが回転", "techId": "transform" }, { "label": "_IsGrabbed 等のパラメータ", "techId": "animator-parameters" }], [{ "label": "髪・尻尾が揺れる" }, { "label": "Animator で反応（音・表情）", "techId": "animator" }]],
-    "demo": { "type": "physbone" },
-    "beforeAfter": { "before": "ボーンはモデルの形のまま固定され、動いても髪が硬い板のように付いてくる。", "after": "動きに遅れて髪がなびき、止まると元の形に戻る。掴んで引っ張ることもできる。" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: PhysBones", "url": "https://creators.vrchat.com/common-components/physbones" }, { "label": "VRChat SDK 3.10.5 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-5" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "主要設定（Pull / Spring / Momentum / Stiffness / Gravity / Gravity Falloff / Limits / Multi-Child Type / Endpoint Position / Version 1.1）の説明を公式ページと照合。Reset When Disabled 時のパラメータリセット（3.10.5）と不均一スケールの注記（3.10.6）はリリースノートで確認。" },
+    "cautions": [
+      "Multi-Child Type や Endpoint Position を正しく設定しないと根元が揺れない／揺れないことがある",
+      "Ignore Other Phys Bones は既定で ON。OFF は非推奨動作になり得る",
+      "一つのボーンに複数の PhysBone を重ねない",
+      "SDK 3.10.5 以降、Reset When Disabled が ON の PhysBone は、無効化されたときに Animator のパラメータ（_IsGrabbed など）もリセットする",
+      "不均一なスケール（X・Y・Z で倍率が違う）のボーンでの安定性は SDK 3.10.6 で改善されたが、公式は『まだ完全にはサポートされておらず推奨しない』としている"
+    ],
+    "performance": [
+      "PhysBone コンポーネント数・影響ボーン数・コライダー数・衝突チェック数がパフォーマンスランクの評価対象",
+      "Limits はコライダーより軽く、貫通対策として推奨される"
+    ],
+    "related": [
+      "vrc-physbone-collider",
+      "animator-parameters",
+      "vrc-contact-receiver"
+    ],
+    "alternatives": [
+      "joint"
+    ],
+    "environment": [
+      "PC",
+      "Android（制限・ランク影響あり）",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: PhysBones",
+        "url": "https://creators.vrchat.com/common-components/physbones"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "アバターが動く / 他人が掴む"
+        }
+      ],
+      [
+        {
+          "label": "VRC PhysBone が揺れを計算"
+        }
+      ],
+      [
+        {
+          "label": "ボーンが回転",
+          "techId": "transform"
+        },
+        {
+          "label": "_IsGrabbed 等のパラメータ",
+          "techId": "animator-parameters"
+        }
+      ],
+      [
+        {
+          "label": "髪・尻尾が揺れる"
+        },
+        {
+          "label": "Animator で反応（音・表情）",
+          "techId": "animator"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "physbone"
+    },
+    "beforeAfter": {
+      "before": "ボーンはモデルの形のまま固定され、動いても髪が硬い板のように付いてくる。",
+      "after": "動きに遅れて髪がなびき、止まると元の形に戻る。掴んで引っ張ることもできる。"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: PhysBones",
+          "url": "https://creators.vrchat.com/common-components/physbones"
+        },
+        {
+          "label": "VRChat SDK 3.10.5 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-5"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "主要設定（Pull / Spring / Momentum / Stiffness / Gravity / Gravity Falloff / Limits / Multi-Child Type / Endpoint Position / Version 1.1）の説明を公式ページと照合。Reset When Disabled 時のパラメータリセット（3.10.5）と不均一スケールの注記（3.10.6）はリリースノートで確認。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    },
+    "beginner": "髪・尻尾・スカートなどを、動きに合わせて自然に揺らすための VRChat 公式機能です。揺らしたい部分の根元のボーンに付けるだけで揺れ、他の人が掴んで引っ張れるようにもできます。",
+    "howItWorks": "PhysBone は指定したボーンから先のボーンのつながり（チェーン）を毎フレーム計算し、元の形に戻る力（Pull）・揺れ（Spring / Momentum）・重力（Gravity）などに応じてボーンを回転させます。メッシュはボーンに合わせて変形するため、髪や尻尾が揺れて見えます。",
+    "merits": [
+      "ボーンに付けるだけで揺れものが作れる",
+      "掴む・ポーズを付けるといった操作や、その状態をパラメータとして取得できる",
+      "Limits で動く範囲を制限でき、コライダーより軽く貫通を防げる"
+    ],
+    "demerits": [
+      "ボーンが入っていない部分は揺らせない",
+      "数や影響ボーン数が増えるとパフォーマンスランクが下がる",
+      "理想の揺れにするには数値の調整が必要"
+    ],
+    "requirements": [
+      "VRChat SDK（Avatars）",
+      "揺らしたい部分にボーンが入ったモデル"
+    ],
+    "setupSteps": [
+      "揺らしたい部分の根元のボーン（髪の根元・尻尾の付け根など）を探す",
+      "そのボーン（または親）に VRC PhysBone を追加し、Root Transform を設定する",
+      "まず Pull・Spring（Advanced では Momentum）・Gravity だけを調整する",
+      "顔に刺さるなら Limits（Angle など）で動く範囲を制限する",
+      "他の人に掴ませたいなら Allow Grabbing を設定する",
+      "Play モード（Gesture Manager など）で揺れを確認する"
+    ],
+    "misconceptions": [
+      "Unity の Collider には当たらない。当たらせたい形は VRC PhysBone Collider で作り、PhysBone の Colliders に登録する",
+      "単一ボーンや子が 1 段しかない構造では Endpoint Position を設定しないと揺れない",
+      "値を大きくすれば良く揺れるわけではなく、Pull・Spring・Gravity の組み合わせで揺れ方が決まる"
+    ]
   },
   {
     "id": "vrc-physbone-collider",
     "name": "VRC PhysBone Collider",
     "officialName": "VRCPhysBoneCollider",
-    "aliases": ["フィズボーンコライダー", "PBコライダー"],
+    "aliases": [
+      "フィズボーンコライダー",
+      "PBコライダー"
+    ],
     "category": "vrchat",
-    "kinds": ["physics"],
+    "kinds": [
+      "physics"
+    ],
     "provider": "VRChat",
     "icon": "Shield",
     "summary": "PhysBone が貫通しないように押し返す当たり判定。",
     "description": "VRC PhysBone Collider は、PhysBone のボーンがぶつかる形（球・カプセル・平面）を定義します。PhysBone 側の Colliders リストに登録して使います。スカートが脚を貫通しないようにする、髪が肩に埋まらないようにする、といった用途です。なお、標準コライダーの手・指は他人の PhysBone に触れるためのグローバルコライダーとしても使われます。",
-    "capabilities": ["PhysBone の貫通防止", "Inside Bounds で内側に閉じ込める"],
-    "examples": ["太ももにカプセルを付けてスカートの貫通防止", "床面（Plane）で髪が床を突き抜けないようにする"],
-    "purposes": ["sway"],
-    "keywords": ["貫通", "めり込み", "スカート", "当たり判定", "揺れもの"],
-    "tags": ["揺れもの", "物理", "当たり判定"],
+    "capabilities": [
+      "PhysBone の貫通防止",
+      "Inside Bounds で内側に閉じ込める"
+    ],
+    "examples": [
+      "太ももにカプセルを付けてスカートの貫通防止",
+      "床面（Plane）で髪が床を突き抜けないようにする"
+    ],
+    "purposes": [
+      "sway"
+    ],
+    "keywords": [
+      "貫通",
+      "めり込み",
+      "スカート",
+      "当たり判定",
+      "揺れもの"
+    ],
+    "tags": [
+      "揺れもの",
+      "物理",
+      "当たり判定"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Shape Type", "type": "enum", "description": "Sphere / Capsule / Plane。", "inDemo": true },
-      { "name": "Radius / Height", "type": "float", "description": "大きさ。", "inDemo": true },
-      { "name": "Inside Bounds", "type": "bool", "description": "ボーンを内側に閉じ込める。" },
-      { "name": "Bones As Spheres", "type": "bool", "description": "ボーンをカプセルではなく球として判定する。" },
-      { "name": "Allow Self / Allow Others（グローバルコライダー）", "type": "bool", "description": "SDK 3.10.5 で追加。アバター上のグローバル PhysBone コライダーを、このアバター自身の PhysBone／他の人のアバターの PhysBone と衝突させないよう選べる。" }
+      {
+        "name": "Shape Type",
+        "type": "enum",
+        "description": "Sphere / Capsule / Plane。",
+        "inDemo": true
+      },
+      {
+        "name": "Radius / Height",
+        "type": "float",
+        "description": "大きさ。",
+        "inDemo": true
+      },
+      {
+        "name": "Inside Bounds",
+        "type": "bool",
+        "description": "ボーンを内側に閉じ込める。"
+      },
+      {
+        "name": "Bones As Spheres",
+        "type": "bool",
+        "description": "ボーンをカプセルではなく球として判定する。"
+      },
+      {
+        "name": "Allow Self / Allow Others（グローバルコライダー）",
+        "type": "bool",
+        "description": "SDK 3.10.5 で追加。アバター上のグローバル PhysBone コライダーを、このアバター自身の PhysBone／他の人のアバターの PhysBone と衝突させないよう選べる。"
+      }
     ],
-    "cautions": ["PhysBone 側の Colliders に登録しないと効かない", "貫通対策は Limits の方が軽い場合が多い", "自動生成される手・指の Contact / PhysBone コライダーの Transform を手動で付け替えることは公式にはサポートされていない。別の場所にグローバルコライダーが欲しい場合、公式はグローバル PhysBone コライダーの使用を推奨している（SDK 3.10.5 リリースノート）"],
-    "performance": ["コライダー数・衝突チェック数がパフォーマンスランクの評価対象"],
-    "related": ["vrc-physbone", "collider"],
-    "environment": ["PC", "Android（制限・ランク影響あり）", "iOS"],
-    "docs": [{ "label": "VRChat: PhysBones", "url": "https://creators.vrchat.com/common-components/physbones" }],
-    "demo": { "type": "physbone", "config": { "collider": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: PhysBones", "url": "https://creators.vrchat.com/common-components/physbones" }, { "label": "VRChat: Contacts（Standard Colliders）", "url": "https://creators.vrchat.com/common-components/contacts" }, { "label": "VRChat SDK 3.10.5 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-5" }], "note": "コンポーネントの存在と標準コライダーとの関係を確認。グローバルコライダーの Allow Self / Allow Others はリリースノートで確認（ドキュメント側の記載・既定値は未確認）。その他の個別設定名は要確認。" },
+    "cautions": [
+      "PhysBone 側の Colliders に登録しないと効かない",
+      "貫通対策は Limits の方が軽い場合が多い",
+      "自動生成される手・指の Contact / PhysBone コライダーの Transform を手動で付け替えることは公式にはサポートされていない。別の場所にグローバルコライダーが欲しい場合、公式はグローバル PhysBone コライダーの使用を推奨している（SDK 3.10.5 リリースノート）"
+    ],
+    "performance": [
+      "コライダー数・衝突チェック数がパフォーマンスランクの評価対象"
+    ],
+    "related": [
+      "vrc-physbone",
+      "collider"
+    ],
+    "environment": [
+      "PC",
+      "Android（制限・ランク影響あり）",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: PhysBones",
+        "url": "https://creators.vrchat.com/common-components/physbones"
+      }
+    ],
+    "demo": {
+      "type": "physbone",
+      "config": {
+        "collider": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: PhysBones",
+          "url": "https://creators.vrchat.com/common-components/physbones"
+        },
+        {
+          "label": "VRChat: Contacts（Standard Colliders）",
+          "url": "https://creators.vrchat.com/common-components/contacts"
+        },
+        {
+          "label": "VRChat SDK 3.10.5 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-5"
+        }
+      ],
+      "note": "コンポーネントの存在と標準コライダーとの関係を確認。グローバルコライダーの Allow Self / Allow Others はリリースノートで確認（ドキュメント側の記載・既定値は未確認）。その他の個別設定名は要確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    },
+    "beginner": "揺れものが体にめり込まないように押し返す「見えない壁」です。PhysBone 側のリストに登録して初めて効きます。",
+    "setupSteps": [
+      "押し返したい部位（太ももなど）のボーンの子に空の GameObject を作る",
+      "VRC PhysBone Collider を追加し、Shape Type と Radius / Height で大きさを合わせる",
+      "揺れもの側の VRC PhysBone の Colliders リストにこのコライダーを登録する"
+    ],
+    "misconceptions": [
+      "コライダーを置いただけでは効かない（PhysBone の Colliders に登録が必要）",
+      "髪が顔に刺さる程度の問題なら、コライダーより Limits の方が軽く確実なことが多い"
+    ]
   },
   {
     "id": "vrc-contact-sender",
     "name": "VRC Contact Sender",
     "officialName": "VRCContactSender",
-    "aliases": ["コンタクトセンダー", "コンタクト", "Contact", "送信側"],
+    "aliases": [
+      "コンタクトセンダー",
+      "コンタクト",
+      "Contact",
+      "送信側"
+    ],
     "category": "vrchat",
-    "kinds": ["interaction"],
+    "kinds": [
+      "interaction"
+    ],
     "provider": "VRChat",
     "icon": "Send",
     "summary": "「ここに触れたよ」という信号を出す接触判定。Receiver に検知される側。",
-    "description": "VRC Contact Sender は、Contact Receiver に検知されるための形（球・カプセル・ボックス）を定義します。Sender 自体は何もせず「存在して検知されるだけ」です。Collision Tags が Receiver と一つ以上一致したときに接触が成立します。アバターの頭・手・指などには標準の Sender（標準コライダー）が自動で用意されています。",
-    "capabilities": ["Receiver に接触を伝える", "Collision Tags で相手を絞る", "剣先や拳などに付けて攻撃判定にする"],
-    "examples": ["剣の刃に Sender（タグ: Sword）を付け、相手の Receiver で反応", "魔法弾に Sender を付ける"],
-    "purposes": ["detect-contact", "attack", "sync-others", "weapon-swing"],
-    "keywords": ["触る", "触れる", "接触", "当たる", "攻撃判定", "タッチ", "送る"],
-    "tags": ["接触", "Contact", "判定"],
+    "description": "VRC Contact Sender は、Contact Receiver に検知されるための形（球・カプセル・ボックス）を定義します。Sender 自体は何もせず「存在して検知されるだけ」です。Collision Tags が Receiver と一つ以上一致したときに接触が成立し、Receiver を持つ側のアバターのパラメータが変わります。アバターの頭・手・指などには標準の Sender（Avatar Descriptor の標準コライダー）が自動で用意されています。Contact は「触れた」ことを伝える仕組みであり、ゲームのような攻撃判定・ダメージ計算の機能はありません。",
+    "capabilities": [
+      "タグが一致する Receiver に「触れた」ことを検知させる",
+      "Collision Tags で反応させる相手を絞る",
+      "剣先や拳に付けて、相手のアバターの Receiver に接触を伝える（相手側に対応する Receiver が必要）"
+    ],
+    "examples": [
+      "剣の刃に Sender（タグ: Sword）を付け、同じタグの Receiver を持つアバターで反応させる",
+      "魔法弾の見た目に Sender を付け、対応したアバターに当たったことを伝える"
+    ],
+    "purposes": [
+      "detect-contact",
+      "attack",
+      "sync-others",
+      "weapon-swing"
+    ],
+    "keywords": [
+      "触る",
+      "触れる",
+      "接触",
+      "当たる",
+      "攻撃判定",
+      "タッチ",
+      "送る"
+    ],
+    "tags": [
+      "接触",
+      "Contact",
+      "判定"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Root Transform", "type": "object", "description": "判定の基準位置。" },
-      { "name": "Shape Type", "type": "enum", "description": "Sphere / Capsule / Box。", "inDemo": true },
-      { "name": "Radius / Height / Size", "type": "float", "description": "大きさ（最大半径 3m、最大幅 6m）。", "inDemo": true },
-      { "name": "Local Only", "type": "bool", "description": "自分の画面でのみ有効。パフォーマンスランクを下げない。" },
-      { "name": "Collision Tags", "type": "list", "description": "Receiver と最低 1 つ一致する必要がある。大文字・小文字を区別、最大 16 個。", "inDemo": true }
+      {
+        "name": "Root Transform",
+        "type": "object",
+        "description": "判定の基準位置。"
+      },
+      {
+        "name": "Shape Type",
+        "type": "enum",
+        "description": "Sphere / Capsule / Box。",
+        "inDemo": true
+      },
+      {
+        "name": "Radius / Height / Size",
+        "type": "float",
+        "description": "大きさ（最大半径 3m、最大幅 6m）。",
+        "inDemo": true
+      },
+      {
+        "name": "Local Only",
+        "type": "bool",
+        "description": "自分の画面でのみ有効。パフォーマンスランクを下げない。"
+      },
+      {
+        "name": "Collision Tags",
+        "type": "list",
+        "description": "Receiver と最低 1 つ一致する必要がある。大文字・小文字を区別、最大 16 個。",
+        "inDemo": true
+      }
     ],
-    "cautions": ["タグは大文字・小文字を区別する（Face と face は別）", "標準タグ（Head / Hand / Finger など）を使うと他人のアバターとも連動しやすい"],
-    "performance": ["Contact の数はパフォーマンスランクの評価対象（Local Only を除く）"],
-    "related": ["vrc-contact-receiver", "animator-parameters", "vrc-avatar-descriptor"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Contacts", "url": "https://creators.vrchat.com/common-components/contacts" }],
-    "flow": [[{ "label": "Contact Sender（剣・手など）" }], [{ "label": "Contact Receiver が検知", "techId": "vrc-contact-receiver" }], [{ "label": "Animator Parameter が変化", "techId": "animator-parameters" }], [{ "label": "Animator", "techId": "animator" }], [{ "label": "Particle System", "techId": "particle-system" }, { "label": "Object Toggle", "techId": "ma-object-toggle" }]],
-    "demo": { "type": "contact" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: Contacts", "url": "https://creators.vrchat.com/common-components/contacts" }], "note": "Shape Type（Sphere/Capsule/Box）、サイズ上限、Local Only、Collision Tags（大小区別・最大16）を公式ページと照合。" },
+    "cautions": [
+      "タグは大文字・小文字を区別する（Face と face は別）",
+      "標準タグ（Head / Hand / Finger など）を使うと他人のアバターとも連動しやすい"
+    ],
+    "performance": [
+      "Contact の数はパフォーマンスランクの評価対象（Local Only を除く）"
+    ],
+    "related": [
+      "vrc-contact-receiver",
+      "animator-parameters",
+      "vrc-avatar-descriptor"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Contacts",
+        "url": "https://creators.vrchat.com/common-components/contacts"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "Contact Sender（剣・手など）"
+        }
+      ],
+      [
+        {
+          "label": "Contact Receiver が検知",
+          "techId": "vrc-contact-receiver"
+        }
+      ],
+      [
+        {
+          "label": "Animator Parameter が変化",
+          "techId": "animator-parameters"
+        }
+      ],
+      [
+        {
+          "label": "Animator",
+          "techId": "animator"
+        }
+      ],
+      [
+        {
+          "label": "Particle System",
+          "techId": "particle-system"
+        },
+        {
+          "label": "Object Toggle",
+          "techId": "ma-object-toggle"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "contact"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: Contacts",
+          "url": "https://creators.vrchat.com/common-components/contacts"
+        }
+      ],
+      "note": "Shape Type（Sphere/Capsule/Box）、サイズ上限、Local Only、Collision Tags（大小区別・最大16）を公式ページと照合。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 4
+    },
+    "beginner": "「ここに触れたよ」という目印を、手や剣などに付けるコンポーネントです。Sender だけでは何も起きず、誰かのアバターに付いた Receiver（受信側）がそれを見つけたときに、Receiver 側のアバターのパラメータが変わります。",
+    "howItWorks": "Sender は形と Collision Tags を持つだけの「検知される側」です。Receiver の範囲と Sender の範囲が重なり、タグが 1 つ以上一致すると接触が成立して、Receiver が自分のアバターの Animator Parameter に値を書き込みます。Sender 側のアバターには何も起きません（自分側でも反応させたい場合は、自分にも Receiver を用意します）。",
+    "merits": [
+      "設定項目が少なく、付けるだけで検知される側になれる",
+      "手・頭・指などは標準コライダーが Sender として自動で用意されている",
+      "Collision Tags を共通にすれば、他人のアバターのギミックとも連動できる"
+    ],
+    "demerits": [
+      "Sender だけでは何も起きない（受け取る側の Receiver と Animator が必要）",
+      "相手のアバターが対応する Receiver を持っていなければ、相手側では何も起きない",
+      "Contact の数はパフォーマンスランクに影響する（Local Only を除く）"
+    ],
+    "requirements": [
+      "VRChat SDK（Avatars）",
+      "反応させたい側に、タグが一致する VRC Contact Receiver"
+    ],
+    "setupSteps": [
+      "Sender を付けたい位置（剣先など）に空の GameObject を作る",
+      "VRC Contact Sender を追加し、Shape Type と Radius で大きさを決める",
+      "Collision Tags に、反応させたい Receiver と同じタグ（例: Sword）を入れる（大文字・小文字を区別）",
+      "振っている間だけ有効にしたい場合は、アニメーションでこの GameObject を ON/OFF する"
+    ],
+    "misconceptions": [
+      "Contact は「触れた」ことを検知してパラメータを変えるだけで、相手の HP を減らす・吹き飛ばすといったダメージやゲームの攻撃判定の仕組みはない",
+      "Sender を当てても、相手が対応する Receiver を設定していなければ相手側には何も起きない",
+      "Unity の Collider / Rigidbody とは別の仕組みで、互いに反応しない"
+    ]
   },
   {
     "id": "vrc-contact-receiver",
     "name": "VRC Contact Receiver",
     "officialName": "VRCContactReceiver",
-    "aliases": ["コンタクトレシーバー", "コンタクト", "Contact", "受信側", "タッチ判定"],
+    "aliases": [
+      "コンタクトレシーバー",
+      "コンタクト",
+      "Contact",
+      "受信側",
+      "タッチ判定"
+    ],
     "category": "vrchat",
-    "kinds": ["interaction", "parameter"],
+    "kinds": [
+      "interaction",
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "Radar",
     "summary": "Sender が触れたことを検知し、Animator のパラメータを書き換える。",
     "description": "VRC Contact Receiver は、Sender との接触を検知してアバターの Animator Parameter を設定します。Receiver Type で動作が変わり、Constant（触れている間 ON）、OnEnter（触れた瞬間だけ ON）、Proximity（近さを 0〜1 の Float で出力）から選びます。Allow Self / Allow Others で自分・他人どちらに反応するかを決められます。",
-    "capabilities": ["接触の検知", "近さを 0〜1 で取得（Proximity）", "自分 / 他人の区別", "Receiver のパラメータは Expression Parameters への登録不要"],
-    "examples": ["頭をなでられたら照れ顔", "握手（手と手の接触）でエフェクト", "剣の Sender が当たったらダメージ演出"],
-    "purposes": ["detect-contact", "attack", "sync-others", "condition"],
-    "keywords": ["触られたら", "なでる", "撫でる", "タッチ", "反応", "接触", "検知", "当たったら", "他の人", "握手", "ハイタッチ"],
-    "tags": ["接触", "Contact", "判定", "パラメータ"],
+    "capabilities": [
+      "接触の検知",
+      "近さを 0〜1 で取得（Proximity）",
+      "自分 / 他人の区別",
+      "Receiver のパラメータは Expression Parameters への登録不要"
+    ],
+    "examples": [
+      "頭をなでられたら照れ顔",
+      "握手（手と手の接触）でエフェクト",
+      "剣の Sender が当たったらダメージ演出"
+    ],
+    "purposes": [
+      "detect-contact",
+      "attack",
+      "sync-others",
+      "condition"
+    ],
+    "keywords": [
+      "触られたら",
+      "なでる",
+      "撫でる",
+      "タッチ",
+      "反応",
+      "接触",
+      "検知",
+      "当たったら",
+      "他の人",
+      "握手",
+      "ハイタッチ"
+    ],
+    "tags": [
+      "接触",
+      "Contact",
+      "判定",
+      "パラメータ"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Shape Type", "type": "enum", "description": "Sphere / Capsule / Box。", "inDemo": true },
-      { "name": "Radius / Height / Size", "type": "float", "description": "検知範囲の大きさ。", "inDemo": true },
-      { "name": "Allow Self", "type": "bool", "description": "自分の Sender に反応する。", "inDemo": true },
-      { "name": "Allow Others", "type": "bool", "description": "他人の Sender に反応する。", "inDemo": true },
-      { "name": "Local Only", "type": "bool", "description": "自分の画面でのみ有効。ランクを下げない。" },
-      { "name": "Collision Tags", "type": "list", "description": "Sender と 1 つ以上一致で接触成立。", "inDemo": true },
-      { "name": "Receiver Type", "type": "enum", "description": "Constant / OnEnter / Proximity。", "effect": "Constant: 触れている間 1。OnEnter: 触れたフレームだけ 1。Proximity: 中心に近いほど 1 に近づく Float。", "inDemo": true },
-      { "name": "Parameter", "type": "string", "description": "書き込む Animator Parameter 名。" },
-      { "name": "Value", "type": "float", "description": "接触時に設定する値。非接触時は 0 に戻る。" },
-      { "name": "Min Velocity", "type": "float", "description": "OnEnter で必要な最低速度（叩いた時だけ反応など）。" },
-      { "name": "Advanced Parameters", "type": "multiselect", "description": "SDK 3.10.6 で追加。一番近い接触相手の追加情報を {Parameter}_SenderType（相手の種類: 1 自分のアバター / 2 他のアバター / 3 ワールド など）、_SenderLocalPositionX/Y/Z、_SenderVelocityX/Y/Z、_SenderVelocityMagnitude、_SenderLossyScaleX/Y/Z、_PointSeparation、_CollisionTag_{タグ名} などのパラメータとして受け取れる。必要なものだけ選んで生成する。" },
-      { "name": "Material Contacts（Write to Shaders）", "type": "list", "description": "SDK 3.10.6 で追加されたシェーダー制作者向け機能。最大 4 つのレンダラーのマテリアルへ、近い 8 つの Sender とこの Receiver の位置・データを毎フレーム書き込む。シェーダー側で VRCContacts.cginc の VRC_CONTACT_DECLARE(); を使う。" }
+      {
+        "name": "Shape Type",
+        "type": "enum",
+        "description": "Sphere / Capsule / Box。",
+        "inDemo": true
+      },
+      {
+        "name": "Radius / Height / Size",
+        "type": "float",
+        "description": "検知範囲の大きさ。",
+        "inDemo": true
+      },
+      {
+        "name": "Allow Self",
+        "type": "bool",
+        "description": "自分の Sender に反応する。",
+        "inDemo": true
+      },
+      {
+        "name": "Allow Others",
+        "type": "bool",
+        "description": "他人の Sender に反応する。",
+        "inDemo": true
+      },
+      {
+        "name": "Local Only",
+        "type": "bool",
+        "description": "自分の画面でのみ有効。ランクを下げない。"
+      },
+      {
+        "name": "Collision Tags",
+        "type": "list",
+        "description": "Sender と 1 つ以上一致で接触成立。",
+        "inDemo": true
+      },
+      {
+        "name": "Receiver Type",
+        "type": "enum",
+        "description": "Constant / OnEnter / Proximity。",
+        "effect": "Constant: 触れている間 1。OnEnter: 触れたフレームだけ 1。Proximity: 中心に近いほど 1 に近づく Float。",
+        "inDemo": true
+      },
+      {
+        "name": "Parameter",
+        "type": "string",
+        "description": "書き込む Animator Parameter 名。"
+      },
+      {
+        "name": "Value",
+        "type": "float",
+        "description": "接触時に設定する値。非接触時は 0 に戻る。"
+      },
+      {
+        "name": "Min Velocity",
+        "type": "float",
+        "description": "OnEnter で必要な最低速度（叩いた時だけ反応など）。"
+      },
+      {
+        "name": "Advanced Parameters",
+        "type": "multiselect",
+        "description": "SDK 3.10.6 で追加。一番近い接触相手の追加情報を {Parameter}_SenderType（相手の種類: 1 自分のアバター / 2 他のアバター / 3 ワールド など）、_SenderLocalPositionX/Y/Z、_SenderVelocityX/Y/Z、_SenderVelocityMagnitude、_SenderLossyScaleX/Y/Z、_PointSeparation、_CollisionTag_{タグ名} などのパラメータとして受け取れる。必要なものだけ選んで生成する。"
+      },
+      {
+        "name": "Material Contacts（Write to Shaders）",
+        "type": "list",
+        "description": "SDK 3.10.6 で追加されたシェーダー制作者向け機能。最大 4 つのレンダラーのマテリアルへ、近い 8 つの Sender とこの Receiver の位置・データを毎フレーム書き込む。シェーダー側で VRCContacts.cginc の VRC_CONTACT_DECLARE(); を使う。"
+      }
     ],
-    "cautions": ["Proximity は Float パラメータが必須", "Advanced Parameters は計算コストが高くなり得る（公式の注記）","Receiver は各自の画面で判定されるため、結果を全員に揃えたい場合は同期パラメータへのコピー（Parameter Driver など）を検討する"],
-    "performance": ["Contact の数はパフォーマンスランクの評価対象（Local Only を除く）"],
-    "related": ["vrc-contact-sender", "animator-parameters", "vrc-parameter-driver", "animator"],
-    "alternatives": ["vrc-physbone"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Contacts", "url": "https://creators.vrchat.com/common-components/contacts" }],
-    "flow": [[{ "label": "Contact Sender", "techId": "vrc-contact-sender" }], [{ "label": "Contact Receiver（タグ一致）" }], [{ "label": "Animator Parameter", "techId": "animator-parameters" }], [{ "label": "Animator", "techId": "animator" }], [{ "label": "Particle System", "techId": "particle-system" }, { "label": "Object Toggle", "techId": "ma-object-toggle" }, { "label": "BlendShape（表情）", "techId": "blendshape" }]],
-    "demo": { "type": "contact" },
-    "beforeAfter": { "before": "相手が頭をなでても、アバターは何も反応しない。", "after": "頭の Receiver がなでる手（Hand / Finger）を検知し、Animator が照れ顔に切り替える。" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Contacts", "url": "https://creators.vrchat.com/common-components/contacts" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "Receiver Type（Constant/OnEnter/Proximity）、Allow Self/Others、Local Only、Min Velocity、パラメータの同期登録不要、Advanced Parameters の接尾辞一覧、Material Contacts（4 レンダラー・8 Sender）を公式ページと照合。" },
+    "cautions": [
+      "Proximity は Float パラメータが必須",
+      "Advanced Parameters は計算コストが高くなり得る（公式の注記）",
+      "Receiver は各自の画面で判定されるため、結果を全員に揃えたい場合は同期パラメータへのコピー（Parameter Driver など）を検討する"
+    ],
+    "performance": [
+      "Contact の数はパフォーマンスランクの評価対象（Local Only を除く）"
+    ],
+    "related": [
+      "vrc-contact-sender",
+      "animator-parameters",
+      "vrc-parameter-driver",
+      "animator"
+    ],
+    "alternatives": [
+      "vrc-physbone"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Contacts",
+        "url": "https://creators.vrchat.com/common-components/contacts"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "Contact Sender",
+          "techId": "vrc-contact-sender"
+        }
+      ],
+      [
+        {
+          "label": "Contact Receiver（タグ一致）"
+        }
+      ],
+      [
+        {
+          "label": "Animator Parameter",
+          "techId": "animator-parameters"
+        }
+      ],
+      [
+        {
+          "label": "Animator",
+          "techId": "animator"
+        }
+      ],
+      [
+        {
+          "label": "Particle System",
+          "techId": "particle-system"
+        },
+        {
+          "label": "Object Toggle",
+          "techId": "ma-object-toggle"
+        },
+        {
+          "label": "BlendShape（表情）",
+          "techId": "blendshape"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "contact"
+    },
+    "beforeAfter": {
+      "before": "相手が頭をなでても、アバターは何も反応しない。",
+      "after": "頭の Receiver がなでる手（Hand / Finger）を検知し、Animator が照れ顔に切り替える。"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Contacts",
+          "url": "https://creators.vrchat.com/common-components/contacts"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "Receiver Type（Constant/OnEnter/Proximity）、Allow Self/Others、Local Only、Min Velocity、パラメータの同期登録不要、Advanced Parameters の接尾辞一覧、Material Contacts（4 レンダラー・8 Sender）を公式ページと照合。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 4
+    },
+    "beginner": "「触れられたか」を見張るセンサーです。手やタグの一致する Sender が範囲に入ると、自分のアバターの Animator Parameter（変数）が変わります。その値を Animator が見て、表情を変える・エフェクトを出すなどの反応をします。",
+    "howItWorks": "Receiver は範囲（形）と Collision Tags を持ち、タグが一致する Sender と範囲が重なると、Receiver Type に応じて Parameter に値を書き込みます。Constant は触れている間 1、OnEnter は触れた瞬間の 1 フレームだけ 1、Proximity は近さを 0〜1 の Float で出力します。見た目の変化は、その値を使う Animator 側で作ります。",
+    "merits": [
+      "他人の手（標準コライダー）にも反応でき、なでる・ハイタッチなどのギミックが作れる",
+      "Proximity で距離を 0〜1 の値として取得できる",
+      "Receiver が書き込むパラメータは Expression Parameters に登録しなくてよい"
+    ],
+    "demerits": [
+      "Receiver だけでは見た目は変わらない（Animator で反応を作る必要がある）",
+      "判定は各プレイヤーの画面で行われるため、結果を全員に揃えたい場合は同期パラメータへのコピーなど工夫が必要",
+      "Contact の数はパフォーマンスランクに影響する（Local Only を除く）"
+    ],
+    "requirements": [
+      "VRChat SDK（Avatars）",
+      "受け取ったパラメータで反応を作る Animator（FX レイヤーなど）"
+    ],
+    "setupSteps": [
+      "反応させたい場所（例: Head ボーンの子）に空の GameObject を作り、VRC Contact Receiver を追加する",
+      "Radius などで範囲を決め、Collision Tags に Hand / Finger など反応させたいタグを入れる",
+      "Allow Self / Allow Others で、自分の手・他人の手のどちらに反応するかを選ぶ",
+      "Receiver Type（触れている間なら Constant）と Parameter 名を設定する",
+      "FX レイヤーに同名・同型のパラメータを作り、値に応じて表情やエフェクトのステートへ遷移させる"
+    ],
+    "misconceptions": [
+      "変わるのは Receiver を持つアバター自身のパラメータだけで、相手に何かを起こす仕組みではない",
+      "パラメータを Animator 側に作らないと、検知しても何も起きない",
+      "OnEnter は 1 フレームだけ値が入るため、そのまま表示切替に使うと一瞬で戻ってしまう"
+    ]
   },
   {
     "id": "vrc-constraints",
     "name": "VRC Constraints",
     "officialName": "VRCParentConstraint / VRCPositionConstraint / VRCRotationConstraint / VRCScaleConstraint / VRCAimConstraint / VRCLookAtConstraint",
-    "aliases": ["VRCコンストレイント", "コンストレイント", "VRC Parent Constraint", "追従"],
+    "aliases": [
+      "VRCコンストレイント",
+      "コンストレイント",
+      "VRC Parent Constraint",
+      "追従"
+    ],
     "category": "vrchat",
-    "kinds": ["constraint"],
+    "kinds": [
+      "constraint"
+    ],
     "provider": "VRChat",
     "icon": "Link2",
     "summary": "VRChat 版のコンストレイント。Unity Constraint の置き換えで、アバターではこちらが推奨。",
     "description": "VRC Constraints は Unity の 6 種類のコンストレイントと同等の機能を持つ VRChat 独自の実装です。アバター上の Unity Constraint は読み込み時に自動変換されるため、最初から VRC Constraints を使うと挙動とパフォーマンスランクが正確になります。Target Transform、Smoothing Factor、Solve In Local Space、Freeze To World などの追加機能があります。",
-    "capabilities": ["Parent / Position / Rotation / Scale / Aim / Look At の追従", "Freeze To World でワールド固定", "Solve In Local Space でローカル値を合わせる", "Smoothing Factor で遅れてついてくる動き"],
-    "examples": ["剣の持ち替え（Source の Weight をアニメーションで切替）", "ワールド固定オブジェクト（Freeze To World）", "ふわっと遅れて付いてくるペット（Smoothing）"],
-    "purposes": ["follow", "hold-item", "weapon-switch", "move-position", "rotate"],
-    "keywords": ["追従", "ついてくる", "持ち替え", "ワールド固定", "置く", "設置", "持たせる", "遅れて"],
-    "tags": ["追従", "コンストレイント", "持ち替え", "ワールド固定"],
+    "capabilities": [
+      "Parent / Position / Rotation / Scale / Aim / Look At の追従",
+      "Freeze To World でワールド固定",
+      "Solve In Local Space でローカル値を合わせる",
+      "Smoothing Factor で遅れてついてくる動き"
+    ],
+    "examples": [
+      "剣の持ち替え（Source の Weight をアニメーションで切替）",
+      "ワールド固定オブジェクト（Freeze To World）",
+      "ふわっと遅れて付いてくるペット（Smoothing）"
+    ],
+    "purposes": [
+      "follow",
+      "hold-item",
+      "weapon-switch",
+      "move-position",
+      "rotate"
+    ],
+    "keywords": [
+      "追従",
+      "ついてくる",
+      "持ち替え",
+      "ワールド固定",
+      "置く",
+      "設置",
+      "持たせる",
+      "遅れて"
+    ],
+    "tags": [
+      "追従",
+      "コンストレイント",
+      "持ち替え",
+      "ワールド固定"
+    ],
     "difficulty": 3,
     "settings": [
-      { "name": "Is Active", "type": "bool", "description": "コンストレイントの有効化。", "inDemo": true },
-      { "name": "Weight", "type": "float", "description": "全体の効き具合。", "inDemo": true },
-      { "name": "Sources", "type": "list", "description": "追従先と Weight。", "inDemo": true },
-      { "name": "Target Transform", "type": "object", "description": "動かす対象（空ならこの GameObject）。アニメーションでは変更不可。" },
-      { "name": "Smoothing Factor", "type": "float", "description": "0 で即時、値を上げると遅れて滑らかに追従。エディタでは Play 中のみ反映。", "inDemo": true },
-      { "name": "Solve In Local Space", "type": "bool", "description": "ワールドではなくローカル値を合わせる。" },
-      { "name": "Freeze To World", "type": "bool", "description": "その場で固定する（ワールド固定ギミック）。" },
-      { "name": "Rebake Offsets When Unfrozen", "type": "bool", "description": "固定解除時にオフセットを再計算する。" }
+      {
+        "name": "Is Active",
+        "type": "bool",
+        "description": "コンストレイントの有効化。",
+        "inDemo": true
+      },
+      {
+        "name": "Weight",
+        "type": "float",
+        "description": "全体の効き具合。",
+        "inDemo": true
+      },
+      {
+        "name": "Sources",
+        "type": "list",
+        "description": "追従先と Weight。",
+        "inDemo": true
+      },
+      {
+        "name": "Target Transform",
+        "type": "object",
+        "description": "動かす対象（空ならこの GameObject）。アニメーションでは変更不可。"
+      },
+      {
+        "name": "Smoothing Factor",
+        "type": "float",
+        "description": "0 で即時、値を上げると遅れて滑らかに追従。エディタでは Play 中のみ反映。",
+        "inDemo": true
+      },
+      {
+        "name": "Solve In Local Space",
+        "type": "bool",
+        "description": "ワールドではなくローカル値を合わせる。"
+      },
+      {
+        "name": "Freeze To World",
+        "type": "bool",
+        "description": "その場で固定する（ワールド固定ギミック）。"
+      },
+      {
+        "name": "Rebake Offsets When Unfrozen",
+        "type": "bool",
+        "description": "固定解除時にオフセットを再計算する。"
+      }
     ],
-    "cautions": ["Target Transform はアニメーションで変更できない", "Freeze To World は確実なワールド位置固定を保証するものではない（公式の注記あり）"],
-    "performance": ["Constraint 数・深さはパフォーマンスランクの評価対象"],
-    "related": ["constraint", "parent-constraint", "ma-convert-constraints", "animation-clip"],
-    "alternatives": ["parent-child", "ma-bone-proxy"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Constraints", "url": "https://creators.vrchat.com/common-components/constraints" }],
-    "flow": [[{ "label": "メニューで持ち替え", "techId": "expressions-menu" }], [{ "label": "Animator がクリップ再生", "techId": "animator" }], [{ "label": "Source の Weight を切替", "techId": "animation-clip" }], [{ "label": "VRC Parent Constraint" }], [{ "label": "剣が手⇄背中へ移動" }]],
-    "demo": { "type": "constraint", "config": { "mode": "parent", "vrc": true } },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: Constraints", "url": "https://creators.vrchat.com/common-components/constraints" }], "note": "6 種類の構成、Unity Constraint の自動変換、Target Transform / Smoothing Factor / Solve In Local Space / Freeze To World / Rebake Offsets を公式ページと照合。" },
+    "cautions": [
+      "Target Transform はアニメーションで変更できない",
+      "Freeze To World は確実なワールド位置固定を保証するものではない（公式の注記あり）"
+    ],
+    "performance": [
+      "Constraint 数・深さはパフォーマンスランクの評価対象"
+    ],
+    "related": [
+      "constraint",
+      "parent-constraint",
+      "ma-convert-constraints",
+      "animation-clip"
+    ],
+    "alternatives": [
+      "parent-child",
+      "ma-bone-proxy"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Constraints",
+        "url": "https://creators.vrchat.com/common-components/constraints"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "メニューで持ち替え",
+          "techId": "expressions-menu"
+        }
+      ],
+      [
+        {
+          "label": "Animator がクリップ再生",
+          "techId": "animator"
+        }
+      ],
+      [
+        {
+          "label": "Source の Weight を切替",
+          "techId": "animation-clip"
+        }
+      ],
+      [
+        {
+          "label": "VRC Parent Constraint"
+        }
+      ],
+      [
+        {
+          "label": "剣が手⇄背中へ移動"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "constraint",
+      "config": {
+        "mode": "parent",
+        "vrc": true
+      }
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: Constraints",
+          "url": "https://creators.vrchat.com/common-components/constraints"
+        }
+      ],
+      "note": "6 種類の構成、Unity Constraint の自動変換、Target Transform / Smoothing Factor / Solve In Local Space / Freeze To World / Rebake Offsets を公式ページと照合。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 3,
+      "application": 4
+    },
+    "beginner": "あるオブジェクトを、別のオブジェクトの位置や向きに「くっつける」機能です。親子関係を変えずに追従させられるので、手⇄背中の持ち替えや、その場に置いておく（ワールド固定）ギミックに使います。",
+    "howItWorks": "コンストレイントは毎フレーム、Sources に登録したオブジェクトの位置・回転などを読み取り、Weight の割合で対象（Target）に反映します。複数の Source の Weight をアニメーションで切り替えると、追従先を切り替えられます。",
+    "merits": [
+      "親子関係を変えずに追従させられる",
+      "Source の Weight をアニメーションで切り替えて持ち替えができる",
+      "Freeze To World・Smoothing など、アバター向けの追加機能がある"
+    ],
+    "demerits": [
+      "単に手に付けるだけなら、親子関係や MA Bone Proxy の方が簡単",
+      "数が多いとパフォーマンスランクに影響する"
+    ],
+    "requirements": [
+      "VRC Constraints を含む VRChat SDK（Avatars）"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクト（例: 剣）に VRC Parent Constraint を追加する",
+      "持ち替え先（右手・背中など）に空の GameObject を置き、Sources に登録する",
+      "剣を各位置に合わせた状態でオフセットを記録する（Activate / Zero などの操作は公式ドキュメント参照）",
+      "Source ごとの Weight を切り替える Animation Clip を作り、メニューのパラメータで切り替える"
+    ],
+    "misconceptions": [
+      "物理的に「掴む」機能ではなく、指定した場所に合わせて動かすだけ",
+      "Freeze To World は確実なワールド位置固定を保証するものではない（公式の注記）",
+      "Target Transform はアニメーションで変更できない"
+    ]
   },
   {
     "id": "vrc-head-chop",
     "name": "VRC Head Chop",
     "officialName": "VRCHeadChop",
-    "aliases": ["ヘッドチョップ", "一人称", "髪が見える"],
+    "aliases": [
+      "ヘッドチョップ",
+      "一人称",
+      "髪が見える"
+    ],
     "category": "vrchat",
-    "kinds": ["rendering", "structure"],
+    "kinds": [
+      "rendering",
+      "structure"
+    ],
     "provider": "VRChat",
     "icon": "ScanFace",
     "summary": "一人称視点で縮めて隠す頭のボーンを、個別に選べる（髪を見せる・フードを隠す）。",
     "description": "VRChat は通常、自分の視点で頭が邪魔にならないよう Head ボーンのスケールをほぼ 0 にします。VRC Head Chop を使うと、どのボーンをどれだけ縮めるかを指定でき、髪や耳を一人称でも見えるようにしたり、頭の子ではないフードを隠したりできます。ミラーや他の人からの見た目には影響しません。",
-    "capabilities": ["一人称で特定ボーンを表示/非表示", "VR のみ / 非 VR のみの条件指定", "アニメーションでコンポーネントの有効/無効を切り替え"],
-    "examples": ["前髪を一人称で見えるようにする", "頭に追従しないフードを一人称で隠す"],
-    "purposes": ["toggle-visibility"],
-    "keywords": ["一人称", "自分の髪", "髪が見えない", "視界", "フード", "頭が邪魔"],
-    "tags": ["一人称", "表示"],
+    "capabilities": [
+      "一人称で特定ボーンを表示/非表示",
+      "VR のみ / 非 VR のみの条件指定",
+      "アニメーションでコンポーネントの有効/無効を切り替え"
+    ],
+    "examples": [
+      "前髪を一人称で見えるようにする",
+      "頭に追従しないフードを一人称で隠す"
+    ],
+    "purposes": [
+      "toggle-visibility"
+    ],
+    "keywords": [
+      "一人称",
+      "自分の髪",
+      "髪が見えない",
+      "視界",
+      "フード",
+      "頭が邪魔"
+    ],
+    "tags": [
+      "一人称",
+      "表示"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Target Bones", "type": "list", "description": "最大 32 ボーン。各ボーンに Scale Factor と Apply Condition を設定。", "inDemo": true },
-      { "name": "Scale Factor", "type": "float", "description": "0 で完全に隠す、1 で完全に表示（既定）。", "inDemo": true },
-      { "name": "Apply Condition", "type": "enum", "description": "Always apply / VR only / Non-VR only。" },
-      { "name": "Global Scale Factor", "type": "float", "description": "全ターゲットの Scale Factor に掛ける値。" }
+      {
+        "name": "Target Bones",
+        "type": "list",
+        "description": "最大 32 ボーン。各ボーンに Scale Factor と Apply Condition を設定。",
+        "inDemo": true
+      },
+      {
+        "name": "Scale Factor",
+        "type": "float",
+        "description": "0 で完全に隠す、1 で完全に表示（既定）。",
+        "inDemo": true
+      },
+      {
+        "name": "Apply Condition",
+        "type": "enum",
+        "description": "Always apply / VR only / Non-VR only。"
+      },
+      {
+        "name": "Global Scale Factor",
+        "type": "float",
+        "description": "全ターゲットの Scale Factor に掛ける値。"
+      }
     ],
-    "cautions": ["1 アバターあたり最大 16 個まで", "Lock Hip 使用時に頭が視界を塞ぐ場合がある", "見せる機能はユーザーが OFF にできるよう、メニューで切り替えられるようにすることが推奨されている"],
-    "related": ["vrc-avatar-descriptor", "transform"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Head Chop", "url": "https://creators.vrchat.com/avatars/avatar-components/vrc-headchop" }],
-    "demo": { "type": "headchop" },
-    "beforeAfter": { "before": "一人称視点では頭ごと縮められ、自分の前髪が見えない。", "after": "前髪のボーンを Scale Factor 1 に指定し、自分の視界に前髪が映る（目などは隠れたまま）。" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: Head Chop", "url": "https://creators.vrchat.com/avatars/avatar-components/vrc-headchop" }], "note": "最大 32 ボーン・最大 16 コンポーネント、Apply Condition、Global Scale Factor を公式ページと照合。" },
+    "cautions": [
+      "1 アバターあたり最大 16 個まで",
+      "Lock Hip 使用時に頭が視界を塞ぐ場合がある",
+      "見せる機能はユーザーが OFF にできるよう、メニューで切り替えられるようにすることが推奨されている"
+    ],
+    "related": [
+      "vrc-avatar-descriptor",
+      "transform"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Head Chop",
+        "url": "https://creators.vrchat.com/avatars/avatar-components/vrc-headchop"
+      }
+    ],
+    "demo": {
+      "type": "headchop"
+    },
+    "beforeAfter": {
+      "before": "一人称視点では頭ごと縮められ、自分の前髪が見えない。",
+      "after": "前髪のボーンを Scale Factor 1 に指定し、自分の視界に前髪が映る（目などは隠れたまま）。"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: Head Chop",
+          "url": "https://creators.vrchat.com/avatars/avatar-components/vrc-headchop"
+        }
+      ],
+      "note": "最大 32 ボーン・最大 16 コンポーネント、Apply Condition、Global Scale Factor を公式ページと照合。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    }
   },
   {
     "id": "vrc-raycast",
     "name": "VRC Raycast",
     "officialName": "VRCRaycast",
-    "aliases": ["レイキャスト", "VRCRaycast", "距離センサー"],
+    "aliases": [
+      "レイキャスト",
+      "VRCRaycast",
+      "距離センサー"
+    ],
     "category": "vrchat",
-    "kinds": ["interaction", "parameter"],
+    "kinds": [
+      "interaction",
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "ArrowRightToLine",
     "summary": "アバターから光線を飛ばし、当たった位置にオブジェクトを移動・当たり判定をパラメータで受け取る。",
     "description": "VRC Raycast はアバターからレイ（光線）を飛ばし、ワールドやプレイヤーのコライダーに当たった点へ Result Transform を移動させます。Parameter に名前を入れると {Parameter}_Hit（Bool）、_Ratio（0〜1）、_Distance（距離）が Animator に設定されます。地面への着地点表示や、視線の先にマーカーを置くギミックに使えます。",
-    "capabilities": ["レイの当たり位置に Transform を移動", "当たった面の向きに回転（Apply Rotation）", "_Hit / _Ratio / _Distance パラメータの出力", "ワールド / プレイヤー / カスタムレイヤーの判定"],
-    "examples": ["足元から下に飛ばして地面に影や魔法陣を置く", "手から前方に飛ばしてレーザーポインター", "壁との距離で表情を変える"],
-    "purposes": ["detect-contact", "move-position", "condition", "magic"],
-    "keywords": ["レイ", "光線", "距離", "地面", "壁", "視線", "レーザー", "着地点"],
-    "tags": ["判定", "距離", "パラメータ"],
+    "capabilities": [
+      "レイの当たり位置に Transform を移動",
+      "当たった面の向きに回転（Apply Rotation）",
+      "_Hit / _Ratio / _Distance パラメータの出力",
+      "ワールド / プレイヤー / カスタムレイヤーの判定"
+    ],
+    "examples": [
+      "足元から下に飛ばして地面に影や魔法陣を置く",
+      "手から前方に飛ばしてレーザーポインター",
+      "壁との距離で表情を変える"
+    ],
+    "purposes": [
+      "detect-contact",
+      "move-position",
+      "condition",
+      "magic"
+    ],
+    "keywords": [
+      "レイ",
+      "光線",
+      "距離",
+      "地面",
+      "壁",
+      "視線",
+      "レーザー",
+      "着地点"
+    ],
+    "tags": [
+      "判定",
+      "距離",
+      "パラメータ"
+    ],
     "difficulty": 3,
     "settings": [
-      { "name": "Version", "type": "enum", "description": "1.0 / 1.1。1.1 で Result Transform が任意になり、Player レイヤーに当たるようになった。" },
-      { "name": "Root Transform", "type": "object", "description": "レイの開始位置。空ならこの GameObject。" },
-      { "name": "Raycast Direction", "type": "Vector3", "description": "飛ばす方向（ローカル空間）。", "inDemo": true },
-      { "name": "Distance", "type": "float", "description": "最大距離。0 で最大（1000）。", "inDemo": true },
-      { "name": "Collision Mode", "type": "enum", "description": "Hit Worlds / Hit Players / Hit Worlds And Players / Hit Custom Layers。" },
-      { "name": "Result Transform", "type": "object", "description": "当たった位置に移動させるオブジェクト。", "inDemo": true },
-      { "name": "Apply Rotation / Alignment Axis", "type": "bool/enum", "description": "当たった面の法線に向きを合わせる。" },
-      { "name": "Behavior On Miss", "type": "enum", "description": "Do Nothing / Snap To Start / Snap To End。", "inDemo": true },
-      { "name": "Parameter", "type": "string", "description": "接頭辞。{Parameter}_Hit / _Ratio / _Distance が設定される。", "inDemo": true }
+      {
+        "name": "Version",
+        "type": "enum",
+        "description": "1.0 / 1.1。1.1 で Result Transform が任意になり、Player レイヤーに当たるようになった。"
+      },
+      {
+        "name": "Root Transform",
+        "type": "object",
+        "description": "レイの開始位置。空ならこの GameObject。"
+      },
+      {
+        "name": "Raycast Direction",
+        "type": "Vector3",
+        "description": "飛ばす方向（ローカル空間）。",
+        "inDemo": true
+      },
+      {
+        "name": "Distance",
+        "type": "float",
+        "description": "最大距離。0 で最大（1000）。",
+        "inDemo": true
+      },
+      {
+        "name": "Collision Mode",
+        "type": "enum",
+        "description": "Hit Worlds / Hit Players / Hit Worlds And Players / Hit Custom Layers。"
+      },
+      {
+        "name": "Result Transform",
+        "type": "object",
+        "description": "当たった位置に移動させるオブジェクト。",
+        "inDemo": true
+      },
+      {
+        "name": "Apply Rotation / Alignment Axis",
+        "type": "bool/enum",
+        "description": "当たった面の法線に向きを合わせる。"
+      },
+      {
+        "name": "Behavior On Miss",
+        "type": "enum",
+        "description": "Do Nothing / Snap To Start / Snap To End。",
+        "inDemo": true
+      },
+      {
+        "name": "Parameter",
+        "type": "string",
+        "description": "接頭辞。{Parameter}_Hit / _Ratio / _Distance が設定される。",
+        "inDemo": true
+      }
     ],
-    "cautions": ["VRC Raycast と FinalIK コンポーネントは合計で 1 アバター最大 80 個まで", "SDK 3.10.5 以降、コンポーネントが無効化されるとパラメータは『外れた（Miss）』ときと同じ値に設定される（以前は無効化前の値のまま残っていた）", "Version 1.1 は SDK 3.10.6 で追加。既存のアバターは SDK プロジェクトでアップグレードするまで 1.0 のまま"],
-    "related": ["raycast", "vrc-constraints", "animator-parameters", "line-renderer"],
-    "alternatives": ["vrc-contact-receiver"],
-    "environment": ["PC", "Android", "iOS"],
+    "cautions": [
+      "VRC Raycast と FinalIK コンポーネントは合計で 1 アバター最大 80 個まで",
+      "SDK 3.10.5 以降、コンポーネントが無効化されるとパラメータは『外れた（Miss）』ときと同じ値に設定される（以前は無効化前の値のまま残っていた）",
+      "Version 1.1 は SDK 3.10.6 で追加。既存のアバターは SDK プロジェクトでアップグレードするまで 1.0 のまま"
+    ],
+    "related": [
+      "raycast",
+      "vrc-constraints",
+      "animator-parameters",
+      "line-renderer"
+    ],
+    "alternatives": [
+      "vrc-contact-receiver"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
     "vrchatConditions": "公式は『全プラットフォームで使え、公式にメンテナンスされている』として FinalIK よりこちらを推奨している。",
-    "docs": [{ "label": "VRChat: Raycast", "url": "https://creators.vrchat.com/avatars/avatar-components/raycast" }],
-    "flow": [[{ "label": "VRC Raycast がレイを発射" }], [{ "label": "ワールドのコライダーに命中", "techId": "collider" }], [{ "label": "Result Transform を移動", "techId": "transform" }, { "label": "_Hit / _Distance", "techId": "animator-parameters" }], [{ "label": "着地点にマーカー表示" }, { "label": "Animator で演出", "techId": "animator" }]],
-    "demo": { "type": "raycast" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Raycast", "url": "https://creators.vrchat.com/avatars/avatar-components/raycast" }, { "label": "VRChat: Allowed Avatar Components", "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components" }, { "label": "VRChat SDK 3.10.5 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-5" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "全プロパティ・パラメータ仕様・Version 1.1 の差分・上限 80 を公式ページと照合。無効化時の挙動（3.10.5）と Version 1.1 の追加（3.10.6）はリリースノートで確認。" },
+    "docs": [
+      {
+        "label": "VRChat: Raycast",
+        "url": "https://creators.vrchat.com/avatars/avatar-components/raycast"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "VRC Raycast がレイを発射"
+        }
+      ],
+      [
+        {
+          "label": "ワールドのコライダーに命中",
+          "techId": "collider"
+        }
+      ],
+      [
+        {
+          "label": "Result Transform を移動",
+          "techId": "transform"
+        },
+        {
+          "label": "_Hit / _Distance",
+          "techId": "animator-parameters"
+        }
+      ],
+      [
+        {
+          "label": "着地点にマーカー表示"
+        },
+        {
+          "label": "Animator で演出",
+          "techId": "animator"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "raycast"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Raycast",
+          "url": "https://creators.vrchat.com/avatars/avatar-components/raycast"
+        },
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat SDK 3.10.5 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-5"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "全プロパティ・パラメータ仕様・Version 1.1 の差分・上限 80 を公式ページと照合。無効化時の挙動（3.10.5）と Version 1.1 の追加（3.10.6）はリリースノートで確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 4
+    },
+    "beginner": "アバターから見えない光線を飛ばして、当たった場所を調べる VRChat 公式の部品です。当たった位置にオブジェクトを移動させたり、当たったかどうか・距離をパラメータで受け取ったりできます。",
+    "misconceptions": [
+      "レイ自体は見えない。見せたい場合は Line Renderer などを別に用意する"
+    ]
   },
   {
     "id": "vrc-station",
     "name": "VRC Station",
     "officialName": "VRCStation",
-    "aliases": ["ステーション", "椅子", "座る", "乗り物"],
+    "aliases": [
+      "ステーション",
+      "椅子",
+      "座る",
+      "乗り物"
+    ],
     "category": "vrchat",
-    "kinds": ["interaction"],
+    "kinds": [
+      "interaction"
+    ],
     "provider": "VRChat",
     "icon": "Armchair",
     "summary": "プレイヤーを座らせる（固定する）ための仕組み。アバターに付けると他人を座らせられる。",
     "description": "VRC Station はプレイヤーを特定の位置に座らせるコンポーネントです。アバターに付けると、他のプレイヤーがそれを使って座る（乗る）ことができます。肩車や乗り物系ギミックで使われますが、迷惑行為にならないよう配慮が必要です。",
-    "capabilities": ["プレイヤーを座らせる", "座ったプレイヤーの位置を固定"],
-    "examples": ["アバターに付けた椅子に友達を座らせる"],
-    "purposes": ["sync-others", "hold-item"],
-    "keywords": ["座る", "椅子", "乗せる", "乗り物", "肩車"],
-    "tags": ["インタラクション"],
+    "capabilities": [
+      "プレイヤーを座らせる",
+      "座ったプレイヤーの位置を固定"
+    ],
+    "examples": [
+      "アバターに付けた椅子に友達を座らせる"
+    ],
+    "purposes": [
+      "sync-others",
+      "hold-item"
+    ],
+    "keywords": [
+      "座る",
+      "椅子",
+      "乗せる",
+      "乗り物",
+      "肩車"
+    ],
+    "tags": [
+      "インタラクション"
+    ],
     "difficulty": 4,
-    "cautions": ["詳細な設定項目・制限は公式ドキュメントで確認すること"],
-    "related": ["vrc-avatar-descriptor", "vrc-constraints"],
-    "environment": ["PC", "Android（要確認）"],
-    "docs": [{ "label": "VRChat: Allowed Avatar Components", "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components" }],
-    "source": { "status": "unverified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: Allowed Avatar Components", "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components" }], "note": "許可コンポーネント一覧への掲載のみ確認。アバター上での挙動や設定項目は未照合。" },
+    "cautions": [
+      "詳細な設定項目・制限は公式ドキュメントで確認すること"
+    ],
+    "related": [
+      "vrc-avatar-descriptor",
+      "vrc-constraints"
+    ],
+    "environment": [
+      "PC",
+      "Android（要確認）"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Allowed Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      }
+    ],
+    "source": {
+      "status": "unverified",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        }
+      ],
+      "note": "許可コンポーネント一覧への掲載のみ確認。アバター上での挙動や設定項目は未照合。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 4,
+      "application": 4
+    }
   },
   {
     "id": "expressions-menu",
     "name": "Expressions Menu",
     "officialName": "VRCExpressionsMenu",
-    "aliases": ["エクスプレッションメニュー", "メニュー", "Expメニュー", "ラジアルメニュー", "Action Menu"],
+    "aliases": [
+      "エクスプレッションメニュー",
+      "メニュー",
+      "Expメニュー",
+      "ラジアルメニュー",
+      "Action Menu"
+    ],
     "category": "vrchat",
-    "kinds": ["parameter"],
+    "kinds": [
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "CircleDotDashed",
     "summary": "ゲーム内の円形メニュー。ボタン・トグル・ラジアルなどでパラメータを操作する。",
     "description": "Expressions Menu は VRChat 内で開く円形メニューの定義です。各項目（Control）は Button / Toggle / Sub Menu / Two Axis Puppet / Four Axis Puppet / Radial Puppet のいずれかで、押すと Expression Parameters に登録したパラメータの値を変えます。Animator はその値を見てギミックを動かします。",
-    "capabilities": ["Toggle で ON/OFF", "Button で押している間だけ", "Radial Puppet で 0〜1 の連続値", "Sub Menu で階層化", "Two/Four Axis Puppet でスティック操作"],
-    "examples": ["衣装の ON/OFF トグル", "ラジアルで髪色を変える", "サブメニューで武器を選ぶ"],
-    "purposes": ["button-switch", "toggle-visibility", "switch-outfit", "change-color"],
-    "keywords": ["メニュー", "ボタン", "スイッチ", "切り替え", "トグル", "ラジアル", "選ぶ", "オンオフ"],
-    "tags": ["メニュー", "操作", "パラメータ"],
+    "capabilities": [
+      "Toggle で ON/OFF を切り替えて保持",
+      "Button で一時的に値を入れる（約 1 秒後に自動で戻る。押し続けることはできない）",
+      "Radial Puppet で 0〜1 の連続値",
+      "Sub Menu で階層化",
+      "Two/Four Axis Puppet でスティック操作"
+    ],
+    "examples": [
+      "衣装の ON/OFF トグル",
+      "ラジアルで髪色を変える",
+      "サブメニューで武器を選ぶ"
+    ],
+    "purposes": [
+      "button-switch",
+      "toggle-visibility",
+      "switch-outfit",
+      "change-color"
+    ],
+    "keywords": [
+      "メニュー",
+      "ボタン",
+      "スイッチ",
+      "切り替え",
+      "トグル",
+      "ラジアル",
+      "選ぶ",
+      "オンオフ"
+    ],
+    "tags": [
+      "メニュー",
+      "操作",
+      "パラメータ"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Controls", "type": "list", "description": "メニュー項目の一覧。", "inDemo": true },
-      { "name": "Type", "type": "enum", "description": "Button / Toggle / Sub Menu / Two Axis Puppet / Four Axis Puppet / Radial Puppet。", "inDemo": true },
-      { "name": "Parameter", "type": "string", "description": "操作するパラメータ。", "inDemo": true },
-      { "name": "Value", "type": "float", "description": "ON 時に設定する値（Int で衣装番号を指定する等）。" }
+      {
+        "name": "Controls",
+        "type": "list",
+        "description": "メニュー項目の一覧。",
+        "inDemo": true
+      },
+      {
+        "name": "Type",
+        "type": "enum",
+        "description": "Button / Toggle / Sub Menu / Two Axis Puppet / Four Axis Puppet / Radial Puppet。",
+        "inDemo": true
+      },
+      {
+        "name": "Parameter",
+        "type": "string",
+        "description": "操作するパラメータ。",
+        "inDemo": true
+      },
+      {
+        "name": "Value",
+        "type": "float",
+        "description": "ON 時に設定する値（Int で衣装番号を指定する等）。"
+      }
     ],
-    "cautions": ["Toggle は ON で値を設定し、OFF で戻す。Button は押した後に自動でリセットされる", "Radial Puppet は 0.0〜1.0、Two Axis Puppet は -1.0〜1.0", "Bool パラメータを操作する項目の Value 指定は SDK 3.10.2 で削除され、3.10.6 で再追加された。ただし SDK は警告を出し、公式は『排他的な状態には Int パラメータを使う』ことを推奨している", "SDK 3.10.5 以降、項目の Type を Sub Menu から別の種類に変えると、サブメニューの参照が自動で外れる"],
-    "related": ["expression-parameters", "animator-parameters", "fx-layer", "ma-menu-item", "ma-menu-installer"],
-    "alternatives": ["ma-menu-item"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Expression Menu and Controls", "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/" }],
-    "flow": [[{ "label": "Expressions Menu で Toggle を押す" }], [{ "label": "Expression Parameter が変化", "techId": "expression-parameters" }], [{ "label": "FX レイヤーの遷移", "techId": "fx-layer" }], [{ "label": "Animation Clip", "techId": "animation-clip" }], [{ "label": "衣装が表示される", "techId": "gameobject" }]],
-    "demo": { "type": "menu-toggle" },
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Expression Menu and Controls", "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/" }, { "label": "VRChat SDK 3.10.5 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-5" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "コントロールの種類・値の範囲を公式ページと照合。Bool の Value 再追加（3.10.6）とサブメニュー参照の自動解除（3.10.5）はリリースノートで確認。" },
+    "cautions": [
+      "Toggle は ON で値を設定し、OFF で戻す。Button は押した後に自動でリセットされる",
+      "Radial Puppet は 0.0〜1.0、Two Axis Puppet は -1.0〜1.0",
+      "Bool パラメータを操作する項目の Value 指定は SDK 3.10.2 で削除され、3.10.6 で再追加された。ただし SDK は警告を出し、公式は『排他的な状態には Int パラメータを使う』ことを推奨している",
+      "SDK 3.10.5 以降、項目の Type を Sub Menu から別の種類に変えると、サブメニューの参照が自動で外れる"
+    ],
+    "related": [
+      "expression-parameters",
+      "animator-parameters",
+      "fx-layer",
+      "ma-menu-item",
+      "ma-menu-installer"
+    ],
+    "alternatives": [
+      "ma-menu-item"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Expression Menu and Controls",
+        "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "Expressions Menu で Toggle を押す"
+        }
+      ],
+      [
+        {
+          "label": "Expression Parameter が変化",
+          "techId": "expression-parameters"
+        }
+      ],
+      [
+        {
+          "label": "FX レイヤーの遷移",
+          "techId": "fx-layer"
+        }
+      ],
+      [
+        {
+          "label": "Animation Clip",
+          "techId": "animation-clip"
+        }
+      ],
+      [
+        {
+          "label": "衣装が表示される",
+          "techId": "gameobject"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "menu-toggle"
+    },
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Expression Menu and Controls",
+          "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+        },
+        {
+          "label": "VRChat SDK 3.10.5 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-5"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "コントロールの種類・値の範囲を公式ページと照合。Bool の Value 再追加（3.10.6）とサブメニュー参照の自動解除（3.10.5）はリリースノートで確認。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    },
+    "beginner": "VRChat の中で開く円形のメニューです。ボタンを押すと、登録したパラメータの値が変わり、その値で Animator がギミックを動かします。",
+    "setupSteps": [
+      "Project で Expressions Menu アセットを作成する（Create → VRChat → Avatars → Expressions Menu）",
+      "Controls に項目を追加し、Type（Toggle など）と Parameter を設定する",
+      "Avatar Descriptor の Expressions に登録する（MA を使う場合は MA Menu Item / Menu Installer でも可）"
+    ],
+    "misconceptions": [
+      "メニューを作っただけでは何も動かない（パラメータを見て動く Animator が必要）",
+      "Button は押している間だけ ON になるボタンではない（押すと一定時間値が入り、自動で戻る）"
+    ]
   },
   {
     "id": "expression-parameters",
     "name": "Expression Parameters",
     "officialName": "VRCExpressionParameters",
-    "aliases": ["エクスプレッションパラメータ", "同期パラメータ", "Expパラメータ", "Synced"],
+    "aliases": [
+      "エクスプレッションパラメータ",
+      "同期パラメータ",
+      "Expパラメータ",
+      "Synced"
+    ],
     "category": "vrchat",
-    "kinds": ["parameter"],
+    "kinds": [
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "ListChecks",
     "summary": "メニューから操作し、他プレイヤーへ同期・保存するパラメータの一覧。",
     "description": "Expression Parameters は、メニューで操作したり他のプレイヤーと同期したりするパラメータを登録するアセットです。各パラメータに型（Bool / Int / Float）、既定値、保存（Saved）、同期（Network Synced）を設定します。同期パラメータには使用ビット数の上限があり、Inspector に使用量が表示されます。",
-    "capabilities": ["パラメータを他プレイヤーへ同期", "アバター切替後も値を保存（Saved）", "既定値の設定"],
-    "examples": ["衣装 ON/OFF の Bool を同期・保存", "髪色の Float をラジアルで操作"],
-    "purposes": ["button-switch", "sync-others", "toggle-visibility", "switch-outfit"],
-    "keywords": ["同期", "保存", "他の人にも見える", "パラメータ", "メニュー"],
-    "tags": ["パラメータ", "同期", "メニュー"],
+    "capabilities": [
+      "パラメータを他プレイヤーへ同期",
+      "アバター切替後も値を保存（Saved）",
+      "既定値の設定"
+    ],
+    "examples": [
+      "衣装 ON/OFF の Bool を同期・保存",
+      "髪色の Float をラジアルで操作"
+    ],
+    "purposes": [
+      "button-switch",
+      "sync-others",
+      "toggle-visibility",
+      "switch-outfit"
+    ],
+    "keywords": [
+      "同期",
+      "保存",
+      "他の人にも見える",
+      "パラメータ",
+      "メニュー"
+    ],
+    "tags": [
+      "パラメータ",
+      "同期",
+      "メニュー"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Name", "type": "string", "description": "Animator のパラメータ名と一致させる。", "inDemo": true },
-      { "name": "Type", "type": "enum", "description": "Bool / Int / Float。Bool は 1bit、Int（既定 0〜255）・Float（既定 -1.0〜1.0）は既定で 8bit。", "inDemo": true },
-      { "name": "Default", "type": "value", "description": "初期値。" },
-      { "name": "Saved", "type": "bool", "description": "アバター切替・再ログイン後も値を保持。" },
-      { "name": "Network Synced", "type": "bool", "description": "他プレイヤーへ同期するか。OFF ならビット数を消費しない。", "inDemo": true },
-      { "name": "Show Advanced Options（ビット幅・符号）", "type": "bool", "description": "SDK 3.10.6 で追加。ON にすると Int / Float のビット幅（最小 2bit）と表現（符号あり／なし）を変えられる。ビットを減らすと同期の容量を節約できる代わりに精度・範囲が下がる。Float を符号なしにすると 0〜1 の精度が上がり、Int を符号ありにすると -128〜127 になる。許される範囲はラベルに表示される。" },
-      { "name": "Lerp Duration（補間）", "type": "float", "description": "SDK 3.10.6 で追加。新しい値が来たとき、指定時間をかけて値を直線的に変化させる（ローカル・リモート両方）。0 なら即座に変わる。" }
+      {
+        "name": "Name",
+        "type": "string",
+        "description": "Animator のパラメータ名と一致させる。",
+        "inDemo": true
+      },
+      {
+        "name": "Type",
+        "type": "enum",
+        "description": "Bool / Int / Float。Bool は 1bit、Int（既定 0〜255）・Float（既定 -1.0〜1.0）は既定で 8bit。",
+        "inDemo": true
+      },
+      {
+        "name": "Default",
+        "type": "value",
+        "description": "初期値。"
+      },
+      {
+        "name": "Saved",
+        "type": "bool",
+        "description": "アバター切替・再ログイン後も値を保持。"
+      },
+      {
+        "name": "Network Synced",
+        "type": "bool",
+        "description": "他プレイヤーへ同期するか。OFF ならビット数を消費しない。",
+        "inDemo": true
+      },
+      {
+        "name": "Show Advanced Options（ビット幅・符号）",
+        "type": "bool",
+        "description": "SDK 3.10.6 で追加。ON にすると Int / Float のビット幅（最小 2bit）と表現（符号あり／なし）を変えられる。ビットを減らすと同期の容量を節約できる代わりに精度・範囲が下がる。Float を符号なしにすると 0〜1 の精度が上がり、Int を符号ありにすると -128〜127 になる。許される範囲はラベルに表示される。"
+      },
+      {
+        "name": "Lerp Duration（補間）",
+        "type": "float",
+        "description": "SDK 3.10.6 で追加。新しい値が来たとき、指定時間をかけて値を直線的に変化させる（ローカル・リモート両方）。0 なら即座に変わる。"
+      }
     ],
-    "cautions": ["Animator 側にも同名・同型のパラメータが必要", "同期できるカスタムパラメータは合計 256 bit まで。上限を超えるとアップロードできない。MA は不要な同期を自動で整理する機能を持つ", "カスタム Expression Parameters は同期・非同期あわせて 1 アバター 8192 個まで", "PC と Quest（Android）の間の同期は名前ではなくリスト内の順番と型で対応付けられるため、両プラットフォームで同じ Expression Parameters アセットを使う"],
-    "related": ["expressions-menu", "animator-parameters", "ma-parameters", "vrc-parameter-driver"],
-    "alternatives": ["ma-parameters", "ma-menu-item"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Expression Menu and Controls", "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/" }, { "label": "VRChat: Animator Parameters", "url": "https://creators.vrchat.com/avatars/animator-parameters/" }],
-    "demo": { "type": "menu-toggle", "config": { "showBits": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Expression Menu and Controls", "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/" }, { "label": "VRChat: Animator Parameters", "url": "https://creators.vrchat.com/avatars/animator-parameters/" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }], "note": "型ごとの範囲・既定 8bit、同期上限 256 bit・総数 8192、Show Advanced Options（ビット幅・符号）、補間（Lerp）、PC/Quest 間の対応付けを公式ページとリリースノートで確認。Lerp Duration の UI 上の名称・単位はリリースノートの表記に基づき、ドキュメント側では未確認。" },
+    "cautions": [
+      "Animator 側にも同名・同型のパラメータが必要",
+      "同期できるカスタムパラメータは合計 256 bit まで。上限を超えるとアップロードできない。MA は不要な同期を自動で整理する機能を持つ",
+      "カスタム Expression Parameters は同期・非同期あわせて 1 アバター 8192 個まで",
+      "PC と Quest（Android）の間の同期は名前ではなくリスト内の順番と型で対応付けられるため、両プラットフォームで同じ Expression Parameters アセットを使う"
+    ],
+    "related": [
+      "expressions-menu",
+      "animator-parameters",
+      "ma-parameters",
+      "vrc-parameter-driver"
+    ],
+    "alternatives": [
+      "ma-parameters",
+      "ma-menu-item"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Expression Menu and Controls",
+        "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+      },
+      {
+        "label": "VRChat: Animator Parameters",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+      }
+    ],
+    "demo": {
+      "type": "menu-toggle",
+      "config": {
+        "showBits": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Expression Menu and Controls",
+          "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+        },
+        {
+          "label": "VRChat: Animator Parameters",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        }
+      ],
+      "note": "型ごとの範囲・既定 8bit、同期上限 256 bit・総数 8192、Show Advanced Options（ビット幅・符号）、補間（Lerp）、PC/Quest 間の対応付けを公式ページとリリースノートで確認。Lerp Duration の UI 上の名称・単位はリリースノートの表記に基づき、ドキュメント側では未確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 4
+    },
+    "beginner": "メニューで操作する値の「登録簿」です。ここに登録した値は、他の人の画面にも同期され、アバターを切り替えても保存できます。",
+    "setupSteps": [
+      "Project で Expression Parameters アセットを作成する",
+      "パラメータ名・型（Bool / Int / Float）・初期値・Saved・Network Synced を設定する",
+      "Animator 側にも同じ名前・同じ型のパラメータを作る",
+      "Avatar Descriptor の Expressions に登録する（MA Parameters / MA Menu Item なら自動で登録される）"
+    ],
+    "misconceptions": [
+      "Animator Parameters とは別物。両方に同じ名前で作る必要がある",
+      "Contact Receiver や PhysBone が書き込むパラメータは、ここに登録しなくても動く",
+      "同期できる量には上限があり、使用量は Inspector に表示される"
+    ]
   },
   {
     "id": "playable-layers",
     "name": "Playable Layers",
     "officialName": "Playable Layers（Base / Additive / Gesture / Action / FX など）",
-    "aliases": ["プレイアブルレイヤー", "レイヤー", "Base", "Additive", "Action", "Locomotion"],
+    "aliases": [
+      "プレイアブルレイヤー",
+      "レイヤー",
+      "Base",
+      "Additive",
+      "Action",
+      "Locomotion"
+    ],
     "category": "vrchat",
-    "kinds": ["animator"],
+    "kinds": [
+      "animator"
+    ],
     "provider": "VRChat",
     "icon": "Layers3",
     "summary": "VRChat が重ねて実行する複数の Animator Controller の枠。用途ごとに役割が決まっている。",
     "description": "Playable Layers は Avatar Descriptor に登録する Animator Controller の枠です。Base（移動・ロコモーション）、Additive、Gesture（手の形）、Action（エモートなど全身動作）、FX（ボーン以外のすべて：表示切替・シェイプキー・マテリアルなど）があり、上から順に合成されます。ギミックの大半は FX レイヤーに作ります。",
-    "capabilities": ["役割ごとにコントローラーを分ける", "ボーンの動き（Base / Gesture / Action）とそれ以外（FX）を分離"],
-    "examples": ["FX: 衣装トグル", "Gesture: ハンドサインの手の形", "Action: 座りエモート"],
-    "purposes": ["animate", "condition"],
-    "keywords": ["レイヤー", "FX", "ジェスチャー", "アクション", "ロコモーション", "エモート"],
-    "tags": ["アニメーション", "レイヤー", "構造"],
+    "capabilities": [
+      "役割ごとにコントローラーを分ける",
+      "ボーンの動き（Base / Gesture / Action）とそれ以外（FX）を分離"
+    ],
+    "examples": [
+      "FX: 衣装トグル",
+      "Gesture: ハンドサインの手の形",
+      "Action: 座りエモート"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "レイヤー",
+      "FX",
+      "ジェスチャー",
+      "アクション",
+      "ロコモーション",
+      "エモート"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "構造"
+    ],
     "difficulty": 3,
     "settings": [
-      { "name": "Base（Locomotion）", "type": "controller", "description": "歩く・走る・しゃがむなどの移動。", "inDemo": true },
-      { "name": "Additive", "type": "controller", "description": "Base に加算するアニメーション（呼吸など）。", "inDemo": true },
-      { "name": "Gesture", "type": "controller", "description": "手の形などボーンのアニメーション。", "inDemo": true },
-      { "name": "Action", "type": "controller", "description": "エモートなど全身を上書きする動作。", "inDemo": true },
-      { "name": "FX", "type": "controller", "description": "Humanoid ボーン以外のすべて（表示・表情・マテリアル・コンポーネント）。", "inDemo": true }
+      {
+        "name": "Base（Locomotion）",
+        "type": "controller",
+        "description": "歩く・走る・しゃがむなどの移動。",
+        "inDemo": true
+      },
+      {
+        "name": "Additive",
+        "type": "controller",
+        "description": "Base に加算するアニメーション（呼吸など）。",
+        "inDemo": true
+      },
+      {
+        "name": "Gesture",
+        "type": "controller",
+        "description": "手の形などボーンのアニメーション。",
+        "inDemo": true
+      },
+      {
+        "name": "Action",
+        "type": "controller",
+        "description": "エモートなど全身を上書きする動作。",
+        "inDemo": true
+      },
+      {
+        "name": "FX",
+        "type": "controller",
+        "description": "Humanoid ボーン以外のすべて（表示・表情・マテリアル・コンポーネント）。",
+        "inDemo": true
+      }
     ],
-    "cautions": ["Humanoid のボーン以外のアニメーション（表示切替・シェイプキーなど）は FX に置くのが基本", "MA Merge Animator を使うと、ギミックごとのコントローラーを自動で各レイヤーへ統合できる"],
-    "related": ["fx-layer", "gesture-layer", "vrc-avatar-descriptor", "animator-controller", "ma-merge-animator"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }],
-    "demo": { "type": "layers" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "sources": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }], "note": "公式ページの存在を確認。各レイヤーの役割は一般的な知識に基づく（本文は公式ページでの再確認を推奨）。" },
+    "cautions": [
+      "Humanoid のボーン以外のアニメーション（表示切替・シェイプキーなど）は FX に置くのが基本",
+      "MA Merge Animator を使うと、ギミックごとのコントローラーを自動で各レイヤーへ統合できる"
+    ],
+    "related": [
+      "fx-layer",
+      "gesture-layer",
+      "vrc-avatar-descriptor",
+      "animator-controller",
+      "ma-merge-animator"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "demo": {
+      "type": "layers"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページの存在を確認。各レイヤーの役割は一般的な知識に基づく（本文は公式ページでの再確認を推奨）。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 4
+    }
   },
   {
     "id": "fx-layer",
     "name": "FX Layer",
     "officialName": "FX Playable Layer",
-    "aliases": ["FXレイヤー", "FX"],
+    "aliases": [
+      "FXレイヤー",
+      "FX"
+    ],
     "category": "vrchat",
-    "kinds": ["animator"],
+    "kinds": [
+      "animator"
+    ],
     "provider": "VRChat",
     "icon": "Wand2",
     "summary": "ボーン以外のほぼすべてのギミックを動かす Playable Layer。",
     "description": "FX レイヤーは、オブジェクトの表示切替・シェイプキー（表情）・マテリアル・コンポーネントの有効/無効など、Humanoid ボーンの動き以外を担当するレイヤーです。トグル・表情・エフェクトなど、ギミックの大部分はここに作ります。",
-    "capabilities": ["表示切替", "表情（BlendShape）", "マテリアル変更", "コンポーネントの ON/OFF"],
-    "examples": ["衣装トグル", "表情切り替え", "パーティクル再生"],
-    "purposes": ["toggle-visibility", "animate", "change-color", "effect", "switch-outfit"],
-    "keywords": ["FX", "トグル", "表示切替", "表情"],
-    "tags": ["アニメーション", "レイヤー", "トグル"],
+    "capabilities": [
+      "表示切替",
+      "表情（BlendShape）",
+      "マテリアル変更",
+      "コンポーネントの ON/OFF"
+    ],
+    "examples": [
+      "衣装トグル",
+      "表情切り替え",
+      "パーティクル再生"
+    ],
+    "purposes": [
+      "toggle-visibility",
+      "animate",
+      "change-color",
+      "effect",
+      "switch-outfit"
+    ],
+    "keywords": [
+      "FX",
+      "トグル",
+      "表示切替",
+      "表情"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "トグル"
+    ],
     "difficulty": 3,
-    "cautions": ["Write Defaults をレイヤー間で統一する", "最初のレイヤーのマスク設定に注意（既定の構成を崩さない）"],
-    "related": ["playable-layers", "animator-controller", "gesture-layer", "ma-merge-animator", "ma-object-toggle"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }],
-    "demo": { "type": "layers", "config": { "highlight": "FX" } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "sources": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }], "note": "公式ページの存在を確認。役割の説明は一般的な知識に基づく。" },
+    "cautions": [
+      "Write Defaults をレイヤー間で統一する",
+      "Humanoid のボーンの曲げ（マッスル）を動かすアニメーションは、一般に FX ではなく Gesture / Action / Base で扱う（詳細は公式の Playable Layers を参照）"
+    ],
+    "related": [
+      "playable-layers",
+      "animator-controller",
+      "gesture-layer",
+      "ma-merge-animator",
+      "ma-object-toggle"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "demo": {
+      "type": "layers",
+      "config": {
+        "highlight": "FX"
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページの存在を確認。役割の説明は一般的な知識に基づく。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 4
+    },
+    "beginner": "アバターのギミックの大部分（表示切替・表情・色変え・エフェクトの ON/OFF）を動かすための、Animator の置き場所です。",
+    "misconceptions": [
+      "FX レイヤーにコントローラーを登録しただけでは、メニューから操作できない（Expressions Menu / Parameters も必要）"
+    ]
   },
   {
     "id": "gesture-layer",
     "name": "Gesture Layer",
     "officialName": "Gesture Playable Layer",
-    "aliases": ["ジェスチャーレイヤー", "ハンドサイン", "手の形"],
+    "aliases": [
+      "ジェスチャーレイヤー",
+      "ハンドサイン",
+      "手の形"
+    ],
     "category": "vrchat",
-    "kinds": ["animator"],
+    "kinds": [
+      "animator"
+    ],
     "provider": "VRChat",
     "icon": "Hand",
     "summary": "手の形（ハンドサイン）など、ボーンのアニメーションを担当する Playable Layer。",
     "description": "Gesture レイヤーは主に手の指の形を制御します。GestureLeft / GestureRight（0〜7 のハンドサイン番号）などのビルトインパラメータを使って手の形を切り替えます。ハンドサインで表情を変える場合、表情（シェイプキー）自体は FX レイヤーで制御するのが一般的です。",
-    "capabilities": ["ハンドサインに応じた手の形", "アバターマスクで特定部位のみ制御"],
-    "examples": ["グーで拳、ピースでピースサイン", "（FX と組み合わせ）ハンドサインで表情変更"],
-    "purposes": ["animate", "condition"],
-    "keywords": ["ハンドサイン", "ジェスチャー", "手", "指", "表情"],
-    "tags": ["アニメーション", "レイヤー", "ハンドサイン"],
+    "capabilities": [
+      "ハンドサインに応じた手の形",
+      "アバターマスクで特定部位のみ制御"
+    ],
+    "examples": [
+      "グーで拳、ピースでピースサイン",
+      "（FX と組み合わせ）ハンドサインで表情変更"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "ハンドサイン",
+      "ジェスチャー",
+      "手",
+      "指",
+      "表情"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "ハンドサイン"
+    ],
     "difficulty": 3,
-    "cautions": ["マスクの設定を誤ると手以外も動かしてしまう"],
-    "related": ["playable-layers", "fx-layer", "animator-parameters", "face-emo"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }, { "label": "VRChat: Animator Parameters", "url": "https://creators.vrchat.com/avatars/animator-parameters/" }],
-    "demo": { "type": "layers", "config": { "highlight": "Gesture" } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "sources": [{ "label": "VRChat: Playable Layers", "url": "https://creators.vrchat.com/avatars/playable-layers/" }], "note": "公式ページの存在を確認。説明は一般的な知識に基づく。" },
+    "cautions": [
+      "マスクの設定を誤ると手以外も動かしてしまう"
+    ],
+    "related": [
+      "playable-layers",
+      "fx-layer",
+      "animator-parameters",
+      "face-emo"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      },
+      {
+        "label": "VRChat: Animator Parameters",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+      }
+    ],
+    "demo": {
+      "type": "layers",
+      "config": {
+        "highlight": "Gesture"
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページの存在を確認。説明は一般的な知識に基づく。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 3
+    }
   },
   {
     "id": "vrc-parameter-driver",
     "name": "VRC Parameter Driver",
     "officialName": "VRCAvatarParameterDriver（State Behaviour）",
-    "aliases": ["パラメータドライバー", "Parameter Driver", "ドライバー", "State Behaviour", "ステートビヘイビア"],
+    "aliases": [
+      "パラメータドライバー",
+      "Parameter Driver",
+      "ドライバー",
+      "State Behaviour",
+      "ステートビヘイビア"
+    ],
     "category": "vrchat",
-    "kinds": ["animator", "parameter"],
+    "kinds": [
+      "animator",
+      "parameter"
+    ],
     "provider": "VRChat",
     "icon": "Cog",
     "summary": "ステートに入ったときにパラメータの値を書き換える State Behaviour。",
     "description": "VRC Avatar Parameter Driver は Animator のステートに付ける State Behaviour で、そのステートに入ったときにパラメータを Set（代入）・Add（加算）・Random（ランダム）・Copy（コピー）します。『衣装 A を着たら衣装 B を OFF にする』『ランダムに表情を選ぶ』『Contact の結果を同期パラメータにコピーする』などに使います。",
-    "capabilities": ["パラメータを代入・加算・ランダム・コピー", "Local Only でオーナーのみ実行"],
-    "examples": ["衣装の排他制御（A を ON にしたら B を OFF）", "ランダムな表情", "ローカルの判定結果を同期パラメータへコピー"],
-    "purposes": ["condition", "sync-others", "button-switch"],
-    "keywords": ["自動で", "ランダム", "排他", "コピー", "値を変える", "連動"],
-    "tags": ["パラメータ", "条件分岐", "State Behaviour"],
-    "difficulty": 4,
-    "prerequisites": ["animator-controller", "animator-parameters", "expression-parameters"],
-    "settings": [
-      { "name": "Local Only", "type": "bool", "description": "アバターの所有者（ローカル）でのみ実行する。", "inDemo": true },
-      { "name": "Parameters（Type）", "type": "enum", "description": "Set / Add / Random / Copy。", "inDemo": true }
+    "capabilities": [
+      "パラメータを代入・加算・ランダム・コピー",
+      "Local Only でオーナーのみ実行"
     ],
-    "cautions": ["同期パラメータを書き換えるときは Local Only を ON にし、オーナー側だけで実行するのが基本", "ステートに入るたびに実行されるので、ループ遷移に注意"],
-    "related": ["animator-controller", "animator-parameters", "expression-parameters", "tracking-control"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: State Behaviors", "url": "https://creators.vrchat.com/avatars/state-behaviors/" }],
-    "demo": { "type": "parameter-driver" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: State Behaviors", "url": "https://creators.vrchat.com/avatars/state-behaviors/" }], "note": "SDK 3.10.4 に VRCAvatarParameterDriver クラスが存在することを確認。動作種別の詳細は公式ページで再確認を推奨。" },
+    "examples": [
+      "衣装の排他制御（A を ON にしたら B を OFF）",
+      "ランダムな表情",
+      "ローカルの判定結果を同期パラメータへコピー"
+    ],
+    "purposes": [
+      "condition",
+      "sync-others",
+      "button-switch"
+    ],
+    "keywords": [
+      "自動で",
+      "ランダム",
+      "排他",
+      "コピー",
+      "値を変える",
+      "連動"
+    ],
+    "tags": [
+      "パラメータ",
+      "条件分岐",
+      "State Behaviour"
+    ],
+    "difficulty": 4,
+    "prerequisites": [
+      "animator-controller",
+      "animator-parameters",
+      "expression-parameters"
+    ],
+    "settings": [
+      {
+        "name": "Local Only",
+        "type": "bool",
+        "description": "アバターの所有者（ローカル）でのみ実行する。",
+        "inDemo": true
+      },
+      {
+        "name": "Parameters（Type）",
+        "type": "enum",
+        "description": "Set / Add / Random / Copy。",
+        "inDemo": true
+      }
+    ],
+    "cautions": [
+      "同期パラメータを書き換えるときは Local Only を ON にし、オーナー側だけで実行するのが基本",
+      "ステートに入るたびに実行されるので、ループ遷移に注意"
+    ],
+    "related": [
+      "animator-controller",
+      "animator-parameters",
+      "expression-parameters",
+      "tracking-control"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "demo": {
+      "type": "parameter-driver"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "SDK 3.10.4 に VRCAvatarParameterDriver クラスが存在することを確認。動作種別の詳細は公式ページで再確認を推奨。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 3,
+      "application": 4
+    },
+    "beginner": "Animator の状態（ステート）に入ったときに、別のパラメータの値を自動で書き換える機能です。「衣装 A を着たら衣装 B を脱ぐ」のような連動に使います。",
+    "misconceptions": [
+      "同期パラメータを書き換えるときは Local Only を ON にし、持ち主の画面だけで実行するのが基本（全員の画面で実行されると結果が食い違うことがある）"
+    ]
   },
   {
     "id": "tracking-control",
     "name": "Tracking Control",
     "officialName": "VRCAnimatorTrackingControl（State Behaviour）",
-    "aliases": ["トラッキングコントロール", "Tracking Control", "トラッキング"],
+    "aliases": [
+      "トラッキングコントロール",
+      "Tracking Control",
+      "トラッキング"
+    ],
     "category": "vrchat",
-    "kinds": ["animator"],
+    "kinds": [
+      "animator"
+    ],
     "provider": "VRChat",
     "icon": "Activity",
     "summary": "部位ごとに「トラッキング（実際の体の動き）」と「アニメーション」のどちらを使うか切り替える。",
     "description": "VRC Animator Tracking Control は State Behaviour の一種で、頭・手・足・指・目・口などの部位ごとに、VR のトラッキングを使うかアニメーションを使うかを切り替えます。エモート中に全身をアニメーションに任せたり、ハンドサイン中に指をアニメーションで固定したりするのに使います。",
-    "capabilities": ["部位ごとにトラッキング/アニメーションを切り替え"],
-    "examples": ["座りポーズ中は脚をアニメーションで固定", "まばたきアニメーション中は Eye Look を無効化"],
-    "purposes": ["animate", "condition"],
-    "keywords": ["トラッキング", "固定", "ポーズ", "エモート", "目", "まばたき"],
-    "tags": ["State Behaviour", "トラッキング"],
+    "capabilities": [
+      "部位ごとにトラッキング/アニメーションを切り替え"
+    ],
+    "examples": [
+      "座りポーズ中は脚をアニメーションで固定",
+      "まばたきアニメーション中は Eye Look を無効化"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "トラッキング",
+      "固定",
+      "ポーズ",
+      "エモート",
+      "目",
+      "まばたき"
+    ],
+    "tags": [
+      "State Behaviour",
+      "トラッキング"
+    ],
     "difficulty": 4,
-    "settings": [{ "name": "Head / Left Hand / Right Hand / Hip / Left Foot / Right Foot / Fingers / Eyes / Mouth", "type": "enum", "description": "No Change / Tracking / Animation。" }],
-    "cautions": ["Animation に切り替えたまま戻し忘れると体が動かなくなる"],
-    "related": ["vrc-parameter-driver", "playable-layers", "animator-controller"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "VRChat: State Behaviors", "url": "https://creators.vrchat.com/avatars/state-behaviors/" }],
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.4", "sources": [{ "label": "VRChat: State Behaviors", "url": "https://creators.vrchat.com/avatars/state-behaviors/" }], "note": "SDK 3.10.4 に VRCAnimatorTrackingControl クラスが存在することを確認。部位一覧は公式ページで再確認を推奨。" },
+    "settings": [
+      {
+        "name": "Head / Left Hand / Right Hand / Hip / Left Foot / Right Foot / Fingers / Eyes / Mouth",
+        "type": "enum",
+        "description": "No Change / Tracking / Animation。"
+      }
+    ],
+    "cautions": [
+      "Animation に切り替えたまま戻し忘れると体が動かなくなる"
+    ],
+    "related": [
+      "vrc-parameter-driver",
+      "playable-layers",
+      "animator-controller"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.4",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "SDK 3.10.4 に VRCAnimatorTrackingControl クラスが存在することを確認。部位一覧は公式ページで再確認を推奨。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 4
+    }
   },
   {
     "id": "vrc-face-tracking",
     "name": "VRC Face Tracking（ネイティブ・フェイストラッキング）",
     "officialName": "Avatar Descriptor: Face Tracking",
-    "aliases": ["フェイストラッキング", "Face Tracking", "FT", "表情トラッキング", "Unified Expressions", "Selfie Expression"],
+    "aliases": [
+      "フェイストラッキング",
+      "Face Tracking",
+      "FT",
+      "表情トラッキング",
+      "Unified Expressions",
+      "Selfie Expression"
+    ],
     "category": "vrchat",
-    "kinds": ["parameter", "rendering"],
+    "kinds": [
+      "parameter",
+      "rendering"
+    ],
     "provider": "VRChat",
     "icon": "ScanFace",
     "summary": "顔の動き（目・口・眉など）のトラッキングを、VRChat 標準機能だけでアバターのシェイプキーに反映する。",
     "description": "SDK 3.10.6 で追加された、VRChat 標準のフェイストラッキング機能です。Avatar Descriptor の Face Tracking 欄で有効にし、トラッキングのキー（VRCFT が定めた Unified Expressions 規格に基づく）を、どのメッシュのどのシェイプキー（BlendShape）に反映するかを設定します。Blendshapes Sets（対応表）を重ねたり、Parameter Behaviors で入力を組み合わせて Animator に送ったりできます。トラッキング情報の同期は、自分で使える同期パラメータの容量（256 bit）を消費しません。",
-    "capabilities": ["トラッキングのキーをシェイプキーに対応付ける（複数メッシュ可）", "口パク（Viseme）とトラッキングの口の動きのバランス調整（Viseme Dampen）", "Blendshapes Sets の重みを Animator やステートから変更", "Parameter Behaviors で入力を組み合わせ、シェイプキーの駆動・制限や Animator への転送", "同期パラメータの容量を使わずに表情を同期"],
-    "limitations": ["同期は距離に応じて精度が下がる非可逆（lossy）方式。正確な値が必要なら Animator に転送した同期パラメータを使う（通常の容量を消費）"],
-    "examples": ["Webカメラ（Selfie Expression）で口や目の動きをアバターに反映", "舌を出したら Animator 経由でエフェクトを出す（Forward to Animator）", "表情メニューの状態に応じて Blendshapes Set の重みを切り替える"],
-    "purposes": ["animate", "condition"],
-    "keywords": ["フェイストラッキング", "表情", "顔の動き", "口の動き", "目の動き", "まばたき", "Webカメラ", "カメラ", "表情を同期"],
-    "tags": ["表情", "トラッキング", "シェイプキー"],
-    "difficulty": 4,
-    "prerequisites": ["vrc-avatar-descriptor", "blendshape"],
-    "settings": [
-      { "name": "Enable / Use All Tracking Keys", "type": "bool", "description": "Face Tracking を有効化。Use All Tracking Keys を ON にすると Unified Expressions の全キーを使え、フルフェイストラッキング対応アバターとして扱われる（口パク・目の動きだけなら OFF）。" },
-      { "name": "Face Tracking Meshes", "type": "list", "description": "シェイプキーを更新する Skinned Mesh Renderer（インスペクタで最大 16）。シェイプキーは名前の完全一致で対応付けられる。" },
-      { "name": "Blendshapes Sets", "type": "list", "description": "トラッキングキー／Viseme とシェイプキー名の対応表。Default Weight（0〜1、0 で無効）と各対応の Multiplier を持つ。複数のセットが同じシェイプキーを動かす場合は加算ではなく最大値が採用される。" },
-      { "name": "Parameter Behaviors", "type": "list", "description": "入力を Max / Min / Add / Multiply / Custom（数式）で組み合わせ、Forward to Animator・Apply Blend Set Weight・Apply to Blendshape・Limit Blendshape (Min/Max) のいずれかに適用する。" },
-      { "name": "Viseme Dampen", "type": "enum", "description": "None / Dampen Visemes / Dampen Tracking。音声の口パクとトラッキングの口の動きのどちらを弱めるか（Dampen Amount 0〜1）。Use All Tracking Keys と LipSync の Viseme Blend Shape Face Tracking が必要。" },
-      { "name": "Eye Gaze Mode / Eyelids Type", "type": "enum", "description": "視線をボーン回転・Face Tracking・両方のどれで動かすか。まぶたを Face Tracking（EyeClosedLeft / EyeClosedRight）で動かすこともできる。" }
+    "capabilities": [
+      "トラッキングのキーをシェイプキーに対応付ける（複数メッシュ可）",
+      "口パク（Viseme）とトラッキングの口の動きのバランス調整（Viseme Dampen）",
+      "Blendshapes Sets の重みを Animator やステートから変更",
+      "Parameter Behaviors で入力を組み合わせ、シェイプキーの駆動・制限や Animator への転送",
+      "同期パラメータの容量を使わずに表情を同期"
     ],
-    "cautions": ["シェイプキー名は完全一致が必要", "Custom（数式）の Parameter Behavior には上限がある: 1 式あたり 1024 文字・256 トークン・256 命令、アバター全体で 2048 命令。超えた Behavior は無視される", "複数の Blendshapes Sets が同じシェイプキーを動かすと、値は足されず一番大きい値になる", "Forward to Animator のパラメータは通常 Synced にしなくてよい（公式）", "口パクの Dampen Amount は話しながら確かめて決めるよう公式が勧めている"],
-    "performance": ["Face Tracking Operations と Forwarded Parameters の 2 つの統計がパフォーマンスランクの評価対象（しきい値は公式の Performance Ranks ページ参照）"],
-    "related": ["vrc-avatar-descriptor", "blendshape", "skinned-mesh-renderer", "animator-parameters", "expression-parameters", "face-emo"],
-    "environment": ["PC", "Android"],
+    "limitations": [
+      "同期は距離に応じて精度が下がる非可逆（lossy）方式。正確な値が必要なら Animator に転送した同期パラメータを使う（通常の容量を消費）"
+    ],
+    "examples": [
+      "Webカメラ（Selfie Expression）で口や目の動きをアバターに反映",
+      "舌を出したら Animator 経由でエフェクトを出す（Forward to Animator）",
+      "表情メニューの状態に応じて Blendshapes Set の重みを切り替える"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "フェイストラッキング",
+      "表情",
+      "顔の動き",
+      "口の動き",
+      "目の動き",
+      "まばたき",
+      "Webカメラ",
+      "カメラ",
+      "表情を同期"
+    ],
+    "tags": [
+      "表情",
+      "トラッキング",
+      "シェイプキー"
+    ],
+    "difficulty": 4,
+    "prerequisites": [
+      "vrc-avatar-descriptor",
+      "blendshape"
+    ],
+    "settings": [
+      {
+        "name": "Enable / Use All Tracking Keys",
+        "type": "bool",
+        "description": "Face Tracking を有効化。Use All Tracking Keys を ON にすると Unified Expressions の全キーを使え、フルフェイストラッキング対応アバターとして扱われる（口パク・目の動きだけなら OFF）。"
+      },
+      {
+        "name": "Face Tracking Meshes",
+        "type": "list",
+        "description": "シェイプキーを更新する Skinned Mesh Renderer（インスペクタで最大 16）。シェイプキーは名前の完全一致で対応付けられる。"
+      },
+      {
+        "name": "Blendshapes Sets",
+        "type": "list",
+        "description": "トラッキングキー／Viseme とシェイプキー名の対応表。Default Weight（0〜1、0 で無効）と各対応の Multiplier を持つ。複数のセットが同じシェイプキーを動かす場合は加算ではなく最大値が採用される。"
+      },
+      {
+        "name": "Parameter Behaviors",
+        "type": "list",
+        "description": "入力を Max / Min / Add / Multiply / Custom（数式）で組み合わせ、Forward to Animator・Apply Blend Set Weight・Apply to Blendshape・Limit Blendshape (Min/Max) のいずれかに適用する。"
+      },
+      {
+        "name": "Viseme Dampen",
+        "type": "enum",
+        "description": "None / Dampen Visemes / Dampen Tracking。音声の口パクとトラッキングの口の動きのどちらを弱めるか（Dampen Amount 0〜1）。Use All Tracking Keys と LipSync の Viseme Blend Shape Face Tracking が必要。"
+      },
+      {
+        "name": "Eye Gaze Mode / Eyelids Type",
+        "type": "enum",
+        "description": "視線をボーン回転・Face Tracking・両方のどれで動かすか。まぶたを Face Tracking（EyeClosedLeft / EyeClosedRight）で動かすこともできる。"
+      }
+    ],
+    "cautions": [
+      "シェイプキー名は完全一致が必要",
+      "Custom（数式）の Parameter Behavior には上限がある: 1 式あたり 1024 文字・256 トークン・256 命令、アバター全体で 2048 命令。超えた Behavior は無視される",
+      "複数の Blendshapes Sets が同じシェイプキーを動かすと、値は足されず一番大きい値になる",
+      "Forward to Animator のパラメータは通常 Synced にしなくてよい（公式）",
+      "口パクの Dampen Amount は話しながら確かめて決めるよう公式が勧めている"
+    ],
+    "performance": [
+      "Face Tracking Operations と Forwarded Parameters の 2 つの統計がパフォーマンスランクの評価対象（しきい値は公式の Performance Ranks ページ参照）"
+    ],
+    "related": [
+      "vrc-avatar-descriptor",
+      "blendshape",
+      "skinned-mesh-renderer",
+      "animator-parameters",
+      "expression-parameters",
+      "face-emo"
+    ],
+    "environment": [
+      "PC",
+      "Android"
+    ],
     "vrchatConditions": "入力は Selfie Expression（デスクトップ PC の Webカメラ、Android のスマホ・タブレットのカメラ）や OSC（/tracking/face/v1）など。iOS での対応は公式ページに記載がないため未確認。",
-    "docs": [{ "label": "VRChat: Face Tracking", "url": "https://creators.vrchat.com/avatars/face-tracking" }],
-    "flow": [[{ "label": "カメラ / OSC からトラッキング入力" }], [{ "label": "Blendshapes Sets / Parameter Behaviors" }], [{ "label": "シェイプキーが動く", "techId": "blendshape" }, { "label": "Animator へ転送", "techId": "animator-parameters" }]],
-    "source": { "status": "verified", "checkedAt": "2026-12-01", "version": "VRChat SDK 3.10.6", "sources": [{ "label": "VRChat: Face Tracking", "url": "https://creators.vrchat.com/avatars/face-tracking" }, { "label": "VRChat SDK 3.10.6 リリースノート", "url": "https://creators.vrchat.com/releases/release-3-10-6" }, { "label": "VRChat: Animator Parameters", "url": "https://creators.vrchat.com/avatars/animator-parameters/" }], "note": "設定項目・同期方式・上限値・パフォーマンス統計を公式ページとリリースノートで照合。環境欄は公式ページに記載のある入力手段（デスクトップ PC・Android）のみ記載。" },
+    "docs": [
+      {
+        "label": "VRChat: Face Tracking",
+        "url": "https://creators.vrchat.com/avatars/face-tracking"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "カメラ / OSC からトラッキング入力"
+        }
+      ],
+      [
+        {
+          "label": "Blendshapes Sets / Parameter Behaviors"
+        }
+      ],
+      [
+        {
+          "label": "シェイプキーが動く",
+          "techId": "blendshape"
+        },
+        {
+          "label": "Animator へ転送",
+          "techId": "animator-parameters"
+        }
+      ]
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: Face Tracking",
+          "url": "https://creators.vrchat.com/avatars/face-tracking"
+        },
+        {
+          "label": "VRChat SDK 3.10.6 リリースノート",
+          "url": "https://creators.vrchat.com/releases/release-3-10-6"
+        },
+        {
+          "label": "VRChat: Animator Parameters",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+        }
+      ],
+      "note": "設定項目・同期方式・上限値・パフォーマンス統計を公式ページとリリースノートで照合。環境欄は公式ページに記載のある入力手段（デスクトップ PC・Android）のみ記載。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 4,
+      "application": 4
+    }
   }
 ]

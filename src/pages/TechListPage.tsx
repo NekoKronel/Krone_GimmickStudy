@@ -1,5 +1,6 @@
 // 技術図鑑（一覧 + 検索結果）。フィルタ条件はすべて URL クエリに保持する。
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { RecommendationPanel } from '../components/Recommendations';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowUpDown, Filter, Heart, Play, RotateCcw, X } from 'lucide-react';
 import { useStore } from '../lib/store';
@@ -64,6 +65,12 @@ export function TechListPage() {
     return sorted;
   }, [result, cats.join(), kinds.join(), tags.join(), diffs.join(), favOnly, demoOnly, relatedTech, sort, favorites, db]); // eslint-disable-line
 
+  // 検索時は関連度の高い候補だけを先に見せ、残りは折りたたむ（候補の出しすぎを防ぐ）
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => setShowAll(false), [q]);
+  const topScore = hits[0]?.score ?? 0;
+  const strongCount = q && sort === 'relevance' ? Math.max(Math.min(hits.length, 3), hits.filter((h) => h.score >= topScore * 0.25 && h.score >= 25).length) : hits.length;
+
   const activeCount = cats.length + kinds.length + tags.length + diffs.length + (favOnly ? 1 : 0) + (demoOnly ? 1 : 0) + (related ? 1 : 0);
 
   const filters = (
@@ -109,23 +116,7 @@ export function TechListPage() {
         <div className="flex-1"><SearchBox initial={q} /></div>
       </div>
 
-      {result.purposes.length > 0 && (
-        <div className="panel mb-4 p-3">
-          <p className="mb-2 text-xs text-ink-400">「{q}」は次の目的に関係していそうです:</p>
-          <div className="flex flex-wrap gap-2">
-            {result.purposes.map((p) => (
-              <Link key={p.id} to={`/purposes/${p.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/15 px-3 py-1.5 text-sm font-semibold text-violet-100 hover:bg-violet-500/30">
-                <Icon name={p.icon} size={14} /> {p.label}
-              </Link>
-            ))}
-            {result.gimmicks.slice(0, 4).map((g) => (
-              <Link key={g.id} to={`/gimmicks/${g.id}`} className="inline-flex items-center gap-1.5 rounded-lg bg-pink-500/12 px-3 py-1.5 text-sm text-pink-100 hover:bg-pink-500/25">
-                <Icon name={g.icon} size={14} /> 構成例: {g.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
+      {q && <RecommendationPanel result={result} />}
 
       <div className="flex gap-6">
         <aside className="hidden w-60 shrink-0 lg:block">
@@ -175,9 +166,17 @@ export function TechListPage() {
           {showFilters && <div className="panel fade-up mb-4 p-4 lg:hidden">{filters}</div>}
 
           {hits.length ? (
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {hits.map((h) => <TechCard key={h.tech.id} tech={h.tech} reasons={q ? h.reasons : undefined} />)}
-            </div>
+            <>
+              {q && <h2 className="mb-2 text-sm font-bold text-ink-300">{strongCount < hits.length ? `関連度の高い技術（${strongCount} 件）` : 'すべての候補'}</h2>}
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {(showAll ? hits : hits.slice(0, strongCount)).map((h) => <TechCard key={h.tech.id} tech={h.tech} reasons={q ? h.reasons : undefined} />)}
+              </div>
+              {!showAll && strongCount < hits.length && (
+                <button type="button" onClick={() => setShowAll(true)} className="mt-4 w-full rounded-xl border border-dashed border-ink-600 py-2.5 text-sm text-ink-300 hover:border-violet-400 hover:text-ink-100">
+                  関連の薄い候補もあと {hits.length - strongCount} 件表示する
+                </button>
+              )}
+            </>
           ) : (
             <Empty>
               該当する技術が見つかりませんでした。

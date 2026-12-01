@@ -1,16 +1,27 @@
 // data/ 配下の JSON を読み込んでデータベースを組み立てる。
 // data/techs/*.json は自動で読み込まれるので、ファイルを追加するだけで技術を増やせる。
-import type { Category, DataError, Gimmick, Kind, Purpose, Tech } from '../types';
+import type { Category, DataError, Gimmick, Kind, Meta, Purpose, SourceStatus, StatusDef, Tech } from '../types';
 import categoriesJson from '../../data/categories.json';
 import purposesJson from '../../data/purposes.json';
 import gimmicksJson from '../../data/gimmicks.json';
+import metaJson from '../../data/meta.json';
 import { validateData } from './validate';
 
 const techModules = import.meta.glob('../../data/techs/*.json', { eager: true, import: 'default' }) as Record<string, Tech[]>;
 
+/** 旧形式の互換処理（status: "verified" → "spec"） */
+export function normalizeTech(t: Tech): Tech {
+  if (t?.source?.status === 'verified') return { ...t, source: { ...t.source, status: 'spec' } };
+  return t;
+}
+
+export const META = metaJson as unknown as Meta;
+export const STATUS: Record<SourceStatus, StatusDef> = Object.fromEntries(META.statuses.map((s) => [s.id, s])) as Record<SourceStatus, StatusDef>;
+export const statusOf = (t: Tech): StatusDef => STATUS[(t.source?.status === 'verified' ? 'spec' : t.source?.status) as SourceStatus] ?? STATUS.unverified;
+
 export const BASE_TECH_FILES = Object.entries(techModules).map(([path, items]) => ({
   file: path.replace('../../data/', ''),
-  items,
+  items: items.map(normalizeTech),
 }));
 export const BASE_TECHS: Tech[] = BASE_TECH_FILES.flatMap((f) => f.items);
 export const CATEGORIES = categoriesJson.categories as Category[];
@@ -44,7 +55,8 @@ export function buildDb(userTechs: Tech[], customGimmicks: Gimmick[]): Db {
   const map = new Map<string, Tech>();
   for (const t of BASE_TECHS) map.set(t.id, t);
   const editedIds = new Set<string>();
-  for (const t of userTechs) {
+  for (const raw of userTechs) {
+    const t = normalizeTech(raw);
     map.set(t.id, t);
     editedIds.add(t.id);
   }
@@ -84,9 +96,3 @@ export function buildDb(userTechs: Tech[], customGimmicks: Gimmick[]): Db {
 }
 
 export const DIFFICULTY_LABEL: Record<number, string> = { 1: 'やさしい', 2: 'ふつう', 3: 'ややむずかしい', 4: 'むずかしい', 5: '上級' };
-
-export const SOURCE_LABEL = {
-  verified: { label: '公式照合済み', color: '#22c55e', desc: '主要な記述を公式ドキュメントと照合しています。' },
-  partial: { label: '一部確認済み', color: '#eab308', desc: 'コンポーネントの存在や一部の設定を確認済みです。その他の記述は公式ドキュメントで確認してください。' },
-  unverified: { label: '未確認', color: '#f97316', desc: '公式情報との照合ができていません。確定情報として扱わず、必ず公式情報を確認してください。' },
-} as const;

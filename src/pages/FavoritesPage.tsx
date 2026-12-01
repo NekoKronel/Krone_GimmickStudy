@@ -9,7 +9,7 @@ import { Empty, SectionTitle, hexA } from '../components/ui';
 import { MiniTech } from './HomePage';
 
 export function FavoritesPage() {
-  const { db, favorites, history, clearHistory, setCompare, showToast } = useStore();
+  const { db, favorites, history, clearHistory, setCompare, showToast, lastBackup } = useStore();
   const [group, setGroup] = useState<'category' | 'kind'>('category');
   const favs = favorites.map((id) => db.techMap.get(id)).filter((t) => !!t);
   const groups =
@@ -20,6 +20,12 @@ export function FavoritesPage() {
   return (
     <div className="space-y-10">
       <h1 className="text-2xl font-black text-ink-100">お気に入り・閲覧履歴</h1>
+      {favs.length > 0 && (!lastBackup || Date.now() - Date.parse(lastBackup) > 14 * 86400000) && (
+        <p className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-100" role="note">
+          お気に入りはこのブラウザにだけ保存されています。{lastBackup ? `最後のバックアップから 2 週間以上経っています。` : 'まだバックアップがありません。'}
+          <Link to="/data?tab=io" className="font-semibold text-amber-200 underline">バックアップする</Link>
+        </p>
+      )}
       <section>
         <SectionTitle
           icon={<Heart size={18} />}

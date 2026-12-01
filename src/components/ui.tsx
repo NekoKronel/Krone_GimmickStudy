@@ -1,10 +1,10 @@
 // 小さな共通 UI 部品
 import { Link } from 'react-router-dom';
-import { GitCompare, Heart, ShieldAlert, ShieldCheck, ShieldQuestion } from 'lucide-react';
+import { GitCompare, Heart } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { SourceInfo, Tech } from '../types';
 import { useStore } from '../lib/store';
-import { DIFFICULTY_LABEL, SOURCE_LABEL } from '../lib/data';
+import { DIFFICULTY_LABEL, META, STATUS } from '../lib/data';
 import { Icon } from '../lib/icons';
 
 export function hexA(hex: string, a: number) {
@@ -65,26 +65,52 @@ export function TagChip({ tag, active, onClick }: { tag: string; active?: boolea
 
 export function Difficulty({ value, showLabel }: { value: number; showLabel?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5" title={`難易度 ${value} / 5（${DIFFICULTY_LABEL[value]}）`}>
+    // relative: 読み上げ用の sr-only（絶対配置）が横スクロール領域の外へはみ出さないようにする
+    <span className="relative inline-flex items-center gap-1.5" title={`難易度 ${value} / 5（${DIFFICULTY_LABEL[value]}）`}>
       <span className="flex gap-0.5" aria-hidden>
         {[1, 2, 3, 4, 5].map((i) => (
           <span key={i} className="h-2.5 w-1.5 rounded-sm" style={{ background: i <= value ? ['#22c55e', '#84cc16', '#eab308', '#f97316', '#ef4444'][value - 1] : '#2a3756' }} />
         ))}
       </span>
-      {showLabel && <span className="text-xs text-ink-300">{DIFFICULTY_LABEL[value]}</span>}
-      <span className="sr-only">難易度 {value}</span>
+      {showLabel ? <span className="text-xs text-ink-300">{DIFFICULTY_LABEL[value]}</span> : <span className="text-[11px] text-ink-400" aria-hidden>{value}/5</span>}
+      <span className="sr-only">難易度 5段階中 {value}</span>
     </span>
   );
 }
 
-export function SourceBadge({ source, withText }: { source: SourceInfo; withText?: boolean }) {
-  const s = SOURCE_LABEL[source.status];
-  const I = source.status === 'verified' ? ShieldCheck : source.status === 'partial' ? ShieldQuestion : ShieldAlert;
+/** 情報の確認状態。色だけで伝えないよう、常にアイコンとテキストを併記する */
+export function SourceBadge({ source, short }: { source: SourceInfo; short?: boolean; withText?: boolean }) {
+  const s = STATUS[source.status === 'verified' ? 'spec' : source.status] ?? STATUS.unverified;
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] font-medium" style={{ color: s.color }} title={s.desc}>
-      <I size={12} />
-      {withText !== false && s.label}
+    <span className="inline-flex items-center gap-1 rounded border px-1.5 py-px text-[11px] font-medium" style={{ color: s.color, borderColor: hexA(s.color, 0.4) }} title={`${s.label}: ${s.description}`}>
+      <Icon name={s.icon} size={12} />
+      {short ? s.short : s.label}
     </span>
+  );
+}
+
+/** 3 軸の難易度。基準は data/meta.json の difficultyAxes */
+export function DifficultyDetail({ tech }: { tech: Tech }) {
+  const d = tech.difficultyDetail;
+  if (!d) return <Difficulty value={tech.difficulty} showLabel />;
+  return (
+    <div className="grid gap-2 sm:grid-cols-3">
+      {META.difficultyAxes.map((ax) => {
+        const v = d[ax.id];
+        return (
+          <div key={ax.id} className="rounded-lg border border-ink-700 bg-ink-900/60 p-3">
+            <p className="flex items-center justify-between text-xs font-bold text-ink-300">
+              {ax.label}
+              <span className="font-mono tracking-wider text-amber-300" aria-label={`${ax.label} 5段階中 ${v}`}>
+                {'★'.repeat(v)}<span className="text-ink-600">{'☆'.repeat(5 - v)}</span>
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] text-ink-400">{ax.description}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-100">{ax.levels[v - 1]}</p>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

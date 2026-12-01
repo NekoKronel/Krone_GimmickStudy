@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BookOpen, Database, GitCompare, Heart, Home, Lightbulb, Menu, Route, X } from 'lucide-react';
 import { useStore } from '../lib/store';
+import { ErrorBoundary } from './ErrorBoundary';
 
 const NAV = [
   { to: '/', label: 'ホーム', icon: Home, end: true },
@@ -14,7 +15,7 @@ const NAV = [
 ];
 
 export function Layout() {
-  const { compare, favorites, toast, db } = useStore();
+  const { compare, favorites, toast, db, adminMode, setAdminMode } = useStore();
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => {
@@ -22,6 +23,8 @@ export function Layout() {
     window.scrollTo(0, 0);
   }, [loc.pathname]);
   const errorCount = db.errors.filter((e) => e.level === 'error').length;
+  // データ管理は一般の閲覧では使わないため、データ管理モードのとき（または表示中）だけメニューに出す
+  const nav = NAV.filter((n) => n.to !== '/data' || adminMode || loc.pathname === '/data');
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -36,7 +39,7 @@ export function Layout() {
             </span>
           </Link>
           <nav className="ml-auto hidden items-center gap-0.5 xl:flex" aria-label="メインメニュー">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <NavLink
                 key={n.to}
                 to={n.to}
@@ -55,7 +58,7 @@ export function Layout() {
         </div>
         {open && (
           <nav className="fade-up grid grid-cols-2 gap-1 border-t border-ink-700 p-3 sm:grid-cols-4 xl:hidden" aria-label="モバイルメニュー">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-ink-800 text-white' : 'text-ink-300'}`}>
                 <n.icon size={16} />
                 {n.label}
@@ -67,7 +70,9 @@ export function Layout() {
       </header>
 
       <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
-        <Outlet />
+        <ErrorBoundary resetKey={loc.pathname + loc.search}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <footer className="border-t border-ink-700/80 py-6 text-xs text-ink-400">
@@ -75,7 +80,14 @@ export function Layout() {
           <p>
             本サイトは非公式の学習用図鑑です。VRChat・Unity・Modular Avatar などは各権利者の商標です。仕様は変更されることがあるため、各項目の「情報の確認状態」と公式ドキュメントを必ず確認してください。
           </p>
-          <p>データ: 技術 {db.techs.length} 件 / 目的 {db.purposes.length} 件 / 構成例 {db.gimmicks.length} 件</p>
+          <p>データ: 技術 {db.techs.length} 件 / 目的 {db.purposes.length} 件 / 構成例 {db.gimmicks.length} 件 ・ <Link to="/about" className="underline hover:text-ink-100">確認状態と難易度の基準</Link></p>
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <label className="inline-flex cursor-pointer items-center gap-2">
+              <input type="checkbox" checked={adminMode} onChange={(e) => setAdminMode(e.target.checked)} />
+              データ管理モード（図鑑データの編集・インポート/エクスポートをメニューに表示）
+            </label>
+            <Link to="/data?tab=io" className="underline hover:text-ink-100">データのバックアップ</Link>
+          </div>
         </div>
       </footer>
 

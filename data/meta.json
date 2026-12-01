@@ -1,0 +1,62 @@
+{
+  "statuses": [
+    { "id": "behavior-tested", "label": "動作検証済み", "short": "動作検証", "icon": "BadgeCheck", "color": "#10b981", "description": "実際に Unity / VRChat で動作を確認した情報です。" },
+    { "id": "setup-tested", "label": "設定検証済み", "short": "設定検証", "icon": "Wrench", "color": "#22c55e", "description": "Unity 上で設定方法を検証した情報です（VRChat 上の動作確認は未実施の場合があります）。" },
+    { "id": "spec", "label": "仕様確認済み", "short": "仕様確認", "icon": "ShieldCheck", "color": "#84cc16", "description": "具体的な機能・設定項目まで公式ドキュメントと照合しています。Unity 上での検証は行っていません。" },
+    { "id": "official", "label": "公式情報確認済み", "short": "公式確認", "icon": "BookCheck", "color": "#eab308", "description": "公式ドキュメントで基本的な仕様を確認しています。設定項目の細部は未照合の場合があります。" },
+    { "id": "partial", "label": "一部確認済み", "short": "一部確認", "icon": "ShieldQuestion", "color": "#f59e0b", "description": "情報の一部（コンポーネントの存在・一部の設定名など）のみ確認しています。その他の記述は公式ドキュメントで確認してください。" },
+    { "id": "unverified", "label": "未確認", "short": "未確認", "icon": "ShieldAlert", "color": "#f97316", "description": "公式情報との照合ができていません。確定情報として扱わず、必ず公式情報を確認してください。" }
+  ],
+  "difficultyAxes": [
+    {
+      "id": "concept",
+      "label": "概念理解",
+      "description": "仕組みを理解する難しさ",
+      "levels": [
+        "用語を知れば直感的にわかる（ON/OFF・親子関係など）",
+        "1 つの仕組みを理解すれば使える",
+        "パラメータ・遷移など複数の概念の関係を理解する必要がある",
+        "同期（自分と他人の画面の違い）やローカル実行などネットワークの理解が必要",
+        "内部仕様や制約の深い理解が必要"
+      ]
+    },
+    {
+      "id": "setup",
+      "label": "セットアップ",
+      "description": "Unity 上で実際に設定する難しさ",
+      "levels": [
+        "コンポーネントを付けるだけ／ツールで自動設定できる",
+        "数個の項目を設定・調整する",
+        "アニメーションなど複数のアセットを作る必要がある",
+        "複数のコンポーネントを連携させ、調整が必要",
+        "試行錯誤や細かな調整が前提"
+      ]
+    },
+    {
+      "id": "application",
+      "label": "応用",
+      "description": "他の技術と組み合わせて複雑なギミックを作る難しさ",
+      "levels": [
+        "単体で完結する",
+        "他の技術 1 つと組み合わせて使う",
+        "3 つ以上の技術を連携させる",
+        "同期・条件分岐を含む設計が必要",
+        "独自の仕組み・高度な最適化が必要"
+      ]
+    }
+  ],
+  "qualityFields": [
+    { "key": "beginner", "label": "初心者向け説明" },
+    { "key": "description", "label": "詳細説明" },
+    { "key": "capabilities", "label": "主な機能" },
+    { "key": "examples", "label": "使用例" },
+    { "key": "merits", "label": "メリット" },
+    { "key": "demerits", "label": "デメリット" },
+    { "key": "limitations", "label": "制限事項" },
+    { "key": "environment", "label": "必要な環境" },
+    { "key": "setupSteps", "label": "設定手順" },
+    { "key": "related", "label": "関連技術" },
+    { "key": "docs", "label": "公式資料" },
+    { "key": "keywords", "label": "検索用キーワード" }
+  ]
+}

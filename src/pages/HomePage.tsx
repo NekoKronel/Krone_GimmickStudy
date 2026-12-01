@@ -7,7 +7,7 @@ import { Logo } from '../components/Layout';
 import { Icon } from '../lib/icons';
 import { Difficulty, Empty, SectionTitle, TechIcon, hexA } from '../components/ui';
 
-const EXAMPLES = ['髪を揺らしたい', '武器を振ったときに斬撃を出したい', '手にアイテムを持たせたい', 'ボタンで衣装を切り替えたい', '他の人に触られたら反応したい'];
+const EXAMPLES = ['しっぽを揺らしたい', '武器を振ると斬撃が出る', '手に剣を持たせたい', 'ボタンで服を切り替えたい', '頭を撫でられたら表情を変える', 'ワールドに物を固定したい', 'Animatorがわからない'];
 
 export function HomePage() {
   const { db, favorites, history } = useStore();
@@ -52,7 +52,7 @@ export function HomePage() {
           やりたいことから探す
         </SectionTitle>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
-          {db.purposes.slice(0, 12).map((p) => (
+          {db.purposes.filter((p) => !p.parent).slice(0, 12).map((p) => (
             <Link key={p.id} to={`/purposes/${p.id}`} className="panel flex items-center gap-2 px-3 py-3 text-sm font-semibold text-ink-100 transition hover:border-violet-400/60">
               <span className="rounded-lg bg-violet-500/15 p-1.5 text-violet-300"><Icon name={p.icon} size={16} /></span>
               {p.label}
@@ -164,7 +164,7 @@ export function MiniTech({ id, date }: { id: string; date?: boolean }) {
   const t = db.techMap.get(id);
   if (!t) return null;
   return (
-    <Link to={`/tech/${t.id}`} className="panel flex items-center gap-3 p-2.5 transition hover:border-violet-400/50">
+    <Link to={`/tech/${t.id}`} className="panel flex min-w-0 items-center gap-3 p-2.5 transition hover:border-violet-400/50">
       <TechIcon tech={t} size={34} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-ink-100">{t.name}</span>

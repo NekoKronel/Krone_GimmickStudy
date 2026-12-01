@@ -18,6 +18,9 @@ interface Input {
   gimmicks: Gimmick[];
 }
 
+/** 確認状態（verified は旧形式。spec として扱う） */
+export const STATUSES: string[] = ['official', 'spec', 'setup-tested', 'behavior-tested', 'partial', 'unverified', 'verified'];
+
 const REQUIRED: (keyof Tech)[] = ['id', 'name', 'category', 'kinds', 'provider', 'summary', 'tags', 'difficulty', 'source', 'addedAt', 'updatedAt'];
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -74,14 +77,31 @@ export function validateData(input: Input): DataError[] {
     for (const l of links) if (!isValidUrl(l.url)) err(file, t.id, `URL の形式が不正です: ${l.url}`);
     for (const d of ['addedAt', 'updatedAt'] as const) if (t[d] && !DATE_RE.test(t[d])) err(file, t.id, `${d} は YYYY-MM-DD 形式で指定してください`);
     if (t.source?.checkedAt && !DATE_RE.test(t.source.checkedAt)) err(file, t.id, 'source.checkedAt は YYYY-MM-DD 形式で指定してください');
-    if (t.source && !['verified', 'partial', 'unverified'].includes(t.source.status)) err(file, t.id, 'source.status は verified / partial / unverified のいずれかです');
+    if (t.source && !STATUSES.includes(t.source.status)) err(file, t.id, `source.status は ${STATUSES.join(' / ')} のいずれかです`);
+    if (t.difficultyDetail) {
+      for (const k of ['concept', 'setup', 'application'] as const) {
+        if (![1, 2, 3, 4, 5].includes(t.difficultyDetail[k])) err(file, t.id, `difficultyDetail.${k} は 1〜5 の整数で指定してください`);
+      }
+    }
+    for (const k of ['merits', 'demerits', 'requirements', 'setupSteps', 'misconceptions', 'capabilities', 'limitations', 'cautions', 'tags'] as const) {
+      const v = t[k];
+      if (v !== undefined && (!Array.isArray(v) || v.some((x) => typeof x !== 'string'))) err(file, t.id, `${k} は文字列の配列で指定してください`);
+    }
     if (t.demo && !DEMO_TYPES.includes(t.demo.type)) err(file, t.id, `デモタイプ「${t.demo.type}」は未対応です`);
     if (!t.docs?.length) warn(file, t.id, '公式ドキュメントリンク（docs）がありません');
     for (const step of t.flow ?? []) for (const n of step) if (n.techId && !techIds.has(n.techId)) err(file, t.id, `flow のノード「${n.label}」の techId「${n.techId}」が存在しません`);
   }
 
+  const pIds = new Set<string>();
   for (const p of input.purposes) {
-    for (const r of p.techs) if (!techIds.has(r.id)) err('purposes.json', p.id, `技術 ID「${r.id}」が存在しません`);
+    if (pIds.has(p.id)) err('purposes.json', p.id, `目的 ID「${p.id}」が重複しています`);
+    pIds.add(p.id);
+    for (const r of p.techs) {
+      if (!techIds.has(r.id)) err('purposes.json', p.id, `技術 ID「${r.id}」が存在しません`);
+      if (r.tier && !['recommended', 'alternative', 'advanced'].includes(r.tier)) err('purposes.json', p.id, `tier「${r.tier}」は recommended / alternative / advanced のいずれかです`);
+    }
+    if (p.parent && !purposeIds.has(p.parent)) err('purposes.json', p.id, `親の目的「${p.parent}」が存在しません`);
+    for (const s of p.subPurposes ?? []) if (!purposeIds.has(s)) err('purposes.json', p.id, `子の目的「${s}」が存在しません`);
     for (const g of p.gimmicks ?? []) if (!input.gimmicks.some((x) => x.id === g)) err('purposes.json', p.id, `構成例 ID「${g}」が存在しません`);
   }
   const gIds = new Set<string>();

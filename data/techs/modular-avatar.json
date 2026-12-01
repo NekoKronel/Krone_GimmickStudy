@@ -3,450 +3,1802 @@
     "id": "ma-merge-armature",
     "name": "MA Merge Armature",
     "officialName": "ModularAvatarMergeArmature",
-    "aliases": ["マージアーマチュア", "衣装着せ替え", "ボーン統合", "着せ替え"],
+    "aliases": [
+      "マージアーマチュア",
+      "衣装着せ替え",
+      "ボーン統合",
+      "着せ替え"
+    ],
     "category": "ma",
-    "kinds": ["build", "structure"],
+    "kinds": [
+      "build",
+      "structure"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Shirt",
     "summary": "衣装のボーンを、アップロード時に自動でアバターのボーンへ統合する。",
     "description": "MA Merge Armature は衣装（プレハブ）の Armature に付け、Merge Target にアバターの Armature を指定するだけで、ビルド時に名前の一致するボーンを統合します。元のアバターを直接書き換えない『非破壊』方式なので、衣装の追加・削除が簡単です。衣装に付いた PhysBone などもそのまま動作します。通常は衣装を右クリック →『Setup Outfit』で自動設定されます。",
-    "capabilities": ["衣装ボーンのアバターボーンへの統合（非破壊）", "Prefix / Suffix の自動判定", "Armature Lock でエディタ上でも衣装を追従"],
-    "examples": ["購入した衣装をアバターに着せる", "アクセサリーのボーン構造ごと統合"],
-    "purposes": ["switch-outfit", "follow", "hold-item"],
-    "keywords": ["衣装", "着せ替え", "服", "着せる", "ボーン", "統合", "Setup Outfit"],
-    "tags": ["MA", "非破壊", "衣装"],
+    "capabilities": [
+      "衣装ボーンのアバターボーンへの統合（非破壊）",
+      "Prefix / Suffix の自動判定",
+      "Armature Lock でエディタ上でも衣装を追従"
+    ],
+    "examples": [
+      "購入した衣装をアバターに着せる",
+      "アクセサリーのボーン構造ごと統合"
+    ],
+    "purposes": [
+      "switch-outfit",
+      "follow",
+      "hold-item"
+    ],
+    "keywords": [
+      "衣装",
+      "着せ替え",
+      "服",
+      "着せる",
+      "ボーン",
+      "統合",
+      "Setup Outfit"
+    ],
+    "tags": [
+      "MA",
+      "非破壊",
+      "衣装"
+    ],
     "difficulty": 1,
     "settings": [
-      { "name": "Merge Target", "type": "object", "description": "統合先（アバターの Armature）。", "inDemo": true },
-      { "name": "Prefix / Suffix", "type": "string", "description": "衣装ボーン名の前後に付いた文字列（例: 『J_Bip_』）。", "inDemo": true },
-      { "name": "Lock Mode", "type": "enum", "description": "エディタ上でボーンを連動させるモード（NotLocked / BaseToMerge / BidirectionalExact など）。" },
-      { "name": "Mangle Names", "type": "bool", "description": "名前の衝突を避けるためにボーン名を変更する（既定 ON）。" }
+      {
+        "name": "Merge Target",
+        "type": "object",
+        "description": "統合先（アバターの Armature）。",
+        "inDemo": true
+      },
+      {
+        "name": "Prefix / Suffix",
+        "type": "string",
+        "description": "衣装ボーン名の前後に付いた文字列（例: 『J_Bip_』）。",
+        "inDemo": true
+      },
+      {
+        "name": "Lock Mode",
+        "type": "enum",
+        "description": "エディタ上でボーンを連動させるモード（NotLocked / BaseToMerge / BidirectionalExact など）。"
+      },
+      {
+        "name": "Mangle Names",
+        "type": "bool",
+        "description": "名前の衝突を避けるためにボーン名を変更する（既定 ON）。"
+      }
     ],
-    "cautions": ["ボーン名が一致しないと統合されない（Prefix / Suffix を確認）", "衣装のボーンの位置・向きがアバターと大きく異なると崩れる"],
-    "related": ["ma-bone-proxy", "ma-mesh-settings", "parent-child", "ndmf"],
-    "alternatives": ["parent-child", "ma-bone-proxy"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Merge Armature", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature" }],
-    "flow": [[{ "label": "衣装プレハブ（Armature）" }], [{ "label": "MA Merge Armature" }], [{ "label": "ビルド時（NDMF）", "techId": "ndmf" }], [{ "label": "アバターのボーンへ統合", "techId": "parent-child" }]],
-    "demo": { "type": "merge-armature" },
-    "beforeAfter": { "before": "衣装のボーンはアバターとは別の Armature のままで、アバターが動いても衣装が付いてこない。", "after": "ビルド時に同名ボーンが統合され、衣装がアバターの動きに追従する。" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Merge Armature", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature" }], "note": "MA 1.18.7 のソースでフィールド（mergeTarget / prefix / suffix / LockMode / mangleNames）を確認。" },
+    "cautions": [
+      "ボーン名が一致しないと統合されない（Prefix / Suffix を確認）",
+      "衣装のボーンの位置・向きがアバターと大きく異なると崩れる"
+    ],
+    "related": [
+      "ma-bone-proxy",
+      "ma-mesh-settings",
+      "parent-child",
+      "ndmf"
+    ],
+    "alternatives": [
+      "parent-child",
+      "ma-bone-proxy"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Merge Armature",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "衣装プレハブ（Armature）"
+        }
+      ],
+      [
+        {
+          "label": "MA Merge Armature"
+        }
+      ],
+      [
+        {
+          "label": "ビルド時（NDMF）",
+          "techId": "ndmf"
+        }
+      ],
+      [
+        {
+          "label": "アバターのボーンへ統合",
+          "techId": "parent-child"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "merge-armature"
+    },
+    "beforeAfter": {
+      "before": "衣装のボーンはアバターとは別の Armature のままで、アバターが動いても衣装が付いてこない。",
+      "after": "ビルド時に同名ボーンが統合され、衣装がアバターの動きに追従する。"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Merge Armature",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature"
+        }
+      ],
+      "note": "MA 1.18.7 のソースでフィールド（mergeTarget / prefix / suffix / LockMode / mangleNames）を確認。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 2
+    },
+    "beginner": "購入した衣装などを、アバターに「着せる」ための Modular Avatar の部品です。衣装のボーンを、アップロード時にアバターの同じ名前のボーンへ統合します。",
+    "setupSteps": [
+      "衣装のプレハブをアバターの子に入れる",
+      "衣装を右クリック →「ModularAvatar → Setup Outfit」を実行する（Merge Armature が自動設定される）",
+      "Play モードや NDMF のプレビューで、衣装が体に追従するか確認する"
+    ],
+    "misconceptions": [
+      "衣装とアバターでボーン名や形が大きく違うと、うまく統合されない（対応アバター向けの衣装を使う）"
+    ]
   },
   {
     "id": "ma-merge-animator",
     "name": "MA Merge Animator",
     "officialName": "ModularAvatarMergeAnimator",
-    "aliases": ["マージアニメーター", "アニメーター統合"],
+    "aliases": [
+      "マージアニメーター",
+      "アニメーター統合"
+    ],
     "category": "ma",
-    "kinds": ["build", "animator"],
+    "kinds": [
+      "build",
+      "animator"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "GitMerge",
     "summary": "ギミック用の Animator Controller を、ビルド時にアバターの FX などへ自動で追加する。",
     "description": "MA Merge Animator は、ギミックごとに作った Animator Controller をアバターの Playable Layer（既定は FX）に統合します。Path Mode を Relative にすると、ギミックのオブジェクトからの相対パスでアニメーションを書けるため、ギミックをプレハブとして配布・再利用しやすくなります。",
-    "capabilities": ["コントローラーを各 Playable Layer へ追加", "相対パスでのアニメーション", "Write Defaults をアバターに合わせる"],
-    "examples": ["ギミックプレハブに FX 用コントローラーを同梱", "既存アバターの FX を書き換えずにレイヤーを追加"],
-    "purposes": ["animate", "toggle-visibility", "condition"],
-    "keywords": ["アニメーター統合", "FXに追加", "プレハブ", "配布"],
-    "tags": ["MA", "非破壊", "アニメーション"],
-    "difficulty": 3,
-    "prerequisites": ["animator-controller", "playable-layers"],
-    "settings": [
-      { "name": "Animator", "type": "controller", "description": "統合するコントローラー。" },
-      { "name": "Layer Type", "type": "enum", "description": "統合先の Playable Layer（既定 FX）。" },
-      { "name": "Path Mode", "type": "enum", "description": "Relative（このオブジェクト基準）/ Absolute（アバター基準）。" },
-      { "name": "Delete Attached Animator", "type": "bool", "description": "同じオブジェクトの Animator を削除する。" },
-      { "name": "Match Avatar Write Defaults", "type": "bool", "description": "アバターの Write Defaults 設定に合わせる。" },
-      { "name": "Layer Priority", "type": "int", "description": "レイヤーの並び順の優先度。" },
-      { "name": "Merge Mode", "type": "enum", "description": "Append（追加）など。" }
+    "capabilities": [
+      "コントローラーを各 Playable Layer へ追加",
+      "相対パスでのアニメーション",
+      "Write Defaults をアバターに合わせる"
     ],
-    "cautions": ["Relative の場合、アニメーションのパスはこのオブジェクトからの相対パスで作る"],
-    "related": ["fx-layer", "playable-layers", "ma-parameters", "ma-menu-installer", "animator-controller"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Merge Animator", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-animator" }],
-    "flow": [[{ "label": "ギミック用 Animator Controller", "techId": "animator-controller" }], [{ "label": "MA Merge Animator" }], [{ "label": "ビルド時（NDMF）", "techId": "ndmf" }], [{ "label": "アバターの FX に追加", "techId": "fx-layer" }]],
-    "demo": { "type": "layers", "config": { "highlight": "FX", "merge": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Merge Animator", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-animator" }], "note": "MA 1.18.7 のソースでフィールド（layerType 既定 FX / pathMode / deleteAttachedAnimator / matchAvatarWriteDefaults / layerPriority / mergeAnimatorMode）を確認。" },
+    "examples": [
+      "ギミックプレハブに FX 用コントローラーを同梱",
+      "既存アバターの FX を書き換えずにレイヤーを追加"
+    ],
+    "purposes": [
+      "animate",
+      "toggle-visibility",
+      "condition"
+    ],
+    "keywords": [
+      "アニメーター統合",
+      "FXに追加",
+      "プレハブ",
+      "配布"
+    ],
+    "tags": [
+      "MA",
+      "非破壊",
+      "アニメーション"
+    ],
+    "difficulty": 3,
+    "prerequisites": [
+      "animator-controller",
+      "playable-layers"
+    ],
+    "settings": [
+      {
+        "name": "Animator",
+        "type": "controller",
+        "description": "統合するコントローラー。"
+      },
+      {
+        "name": "Layer Type",
+        "type": "enum",
+        "description": "統合先の Playable Layer（既定 FX）。"
+      },
+      {
+        "name": "Path Mode",
+        "type": "enum",
+        "description": "Relative（このオブジェクト基準）/ Absolute（アバター基準）。"
+      },
+      {
+        "name": "Delete Attached Animator",
+        "type": "bool",
+        "description": "同じオブジェクトの Animator を削除する。"
+      },
+      {
+        "name": "Match Avatar Write Defaults",
+        "type": "bool",
+        "description": "アバターの Write Defaults 設定に合わせる。"
+      },
+      {
+        "name": "Layer Priority",
+        "type": "int",
+        "description": "レイヤーの並び順の優先度。"
+      },
+      {
+        "name": "Merge Mode",
+        "type": "enum",
+        "description": "Append（追加）など。"
+      }
+    ],
+    "cautions": [
+      "Relative の場合、アニメーションのパスはこのオブジェクトからの相対パスで作る"
+    ],
+    "related": [
+      "fx-layer",
+      "playable-layers",
+      "ma-parameters",
+      "ma-menu-installer",
+      "animator-controller"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Merge Animator",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-animator"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "ギミック用 Animator Controller",
+          "techId": "animator-controller"
+        }
+      ],
+      [
+        {
+          "label": "MA Merge Animator"
+        }
+      ],
+      [
+        {
+          "label": "ビルド時（NDMF）",
+          "techId": "ndmf"
+        }
+      ],
+      [
+        {
+          "label": "アバターの FX に追加",
+          "techId": "fx-layer"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "layers",
+      "config": {
+        "highlight": "FX",
+        "merge": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Merge Animator",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-animator"
+        }
+      ],
+      "note": "MA 1.18.7 のソースでフィールド（layerType 既定 FX / pathMode / deleteAttachedAnimator / matchAvatarWriteDefaults / layerPriority / mergeAnimatorMode）を確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    }
   },
   {
     "id": "ma-object-toggle",
     "name": "MA Object Toggle",
     "officialName": "ModularAvatarObjectToggle",
-    "aliases": ["オブジェクトトグル", "トグル", "表示切替", "ON/OFF"],
+    "aliases": [
+      "オブジェクトトグル",
+      "トグル",
+      "表示切替",
+      "ON/OFF"
+    ],
     "category": "ma",
-    "kinds": ["build", "parameter"],
+    "kinds": [
+      "build",
+      "parameter"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "ToggleRight",
     "summary": "Animator を作らずに、メニュー操作でオブジェクトを ON/OFF する（Reactive Component）。",
     "description": "MA Object Toggle は Reactive Component の一つです。MA Menu Item と同じオブジェクト（または子）に置き、切り替えたいオブジェクトと状態（Active）を登録するだけで、メニューで ON/OFF するトグルが完成します。アニメーションや FX レイヤーを自分で作る必要がありません。",
-    "capabilities": ["アニメーション不要の表示切替", "複数オブジェクトをまとめて切替", "他の Reactive Component と組み合わせ"],
-    "examples": ["帽子の ON/OFF", "衣装 A を出すと同時に衣装 B を隠す"],
-    "purposes": ["toggle-visibility", "button-switch", "switch-outfit"],
-    "keywords": ["トグル", "表示", "非表示", "オンオフ", "ON/OFF", "衣装", "切り替え", "出し入れ", "簡単"],
-    "tags": ["MA", "トグル", "表示切替", "初心者向け"],
+    "capabilities": [
+      "アニメーション不要の表示切替",
+      "複数オブジェクトをまとめて切替",
+      "他の Reactive Component と組み合わせ"
+    ],
+    "examples": [
+      "帽子の ON/OFF",
+      "衣装 A を出すと同時に衣装 B を隠す"
+    ],
+    "purposes": [
+      "toggle-visibility",
+      "button-switch",
+      "switch-outfit"
+    ],
+    "keywords": [
+      "トグル",
+      "表示",
+      "非表示",
+      "オンオフ",
+      "ON/OFF",
+      "衣装",
+      "切り替え",
+      "出し入れ",
+      "簡単"
+    ],
+    "tags": [
+      "MA",
+      "トグル",
+      "表示切替",
+      "初心者向け"
+    ],
     "difficulty": 1,
     "settings": [
-      { "name": "Objects", "type": "list", "description": "切り替えるオブジェクトと、反応時の Active 状態。", "inDemo": true }
+      {
+        "name": "Objects",
+        "type": "list",
+        "description": "切り替えるオブジェクトと、反応時の Active 状態。",
+        "inDemo": true
+      }
     ],
-    "cautions": ["反応の条件はメニュー項目（MA Menu Item）や親オブジェクトの状態で決まる。詳細は公式の Reactive Components の説明を参照"],
-    "related": ["ma-menu-item", "ma-reactive-components", "gameobject", "expressions-menu"],
-    "alternatives": ["animation-clip", "fx-layer"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Object Toggle", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/object-toggle" }, { "label": "Modular Avatar: Reactive Components", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction" }],
-    "flow": [[{ "label": "MA Menu Item（Toggle）", "techId": "ma-menu-item" }], [{ "label": "MA Object Toggle" }], [{ "label": "ビルド時に FX を自動生成", "techId": "fx-layer" }], [{ "label": "オブジェクトが ON/OFF", "techId": "gameobject" }]],
-    "demo": { "type": "menu-toggle", "config": { "ma": true } },
-    "beforeAfter": { "before": "トグル 1 つに、パラメータ登録・メニュー作成・ON/OFF のアニメーション・FX レイヤーの遷移が必要。", "after": "Menu Item と Object Toggle を置くだけで、残りはビルド時に自動生成される。" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Object Toggle", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/object-toggle" }], "note": "MA 1.18.7 のソースで Objects（Object / Active）を確認。反応条件の詳細は公式ページ参照。" },
+    "cautions": [
+      "反応の条件はメニュー項目（MA Menu Item）や親オブジェクトの状態で決まる。詳細は公式の Reactive Components の説明を参照"
+    ],
+    "related": [
+      "ma-menu-item",
+      "ma-reactive-components",
+      "gameobject",
+      "expressions-menu"
+    ],
+    "alternatives": [
+      "animation-clip",
+      "fx-layer"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Object Toggle",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/object-toggle"
+      },
+      {
+        "label": "Modular Avatar: Reactive Components",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "MA Menu Item（Toggle）",
+          "techId": "ma-menu-item"
+        }
+      ],
+      [
+        {
+          "label": "MA Object Toggle"
+        }
+      ],
+      [
+        {
+          "label": "ビルド時に FX を自動生成",
+          "techId": "fx-layer"
+        }
+      ],
+      [
+        {
+          "label": "オブジェクトが ON/OFF",
+          "techId": "gameobject"
+        }
+      ]
+    ],
+    "demo": {
+      "type": "menu-toggle",
+      "config": {
+        "ma": true
+      }
+    },
+    "beforeAfter": {
+      "before": "トグル 1 つに、パラメータ登録・メニュー作成・ON/OFF のアニメーション・FX レイヤーの遷移が必要。",
+      "after": "Menu Item と Object Toggle を置くだけで、残りはビルド時に自動生成される。"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Object Toggle",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/object-toggle"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで Objects（Object / Active）を確認。反応条件の詳細は公式ページ参照。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 2
+    },
+    "beginner": "メニューのボタンでオブジェクトを出したり消したりする仕組みを、アニメーションを作らずに作れる Modular Avatar の部品です。",
+    "merits": [
+      "アニメーションも FX レイヤーも自分で作らずにトグルが作れる",
+      "非破壊なので、外すときはオブジェクトを消すだけ"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "表示切替以外の複雑な条件分岐は Animator で作る必要がある"
+    ],
+    "requirements": [
+      "Modular Avatar",
+      "反応のきっかけになる MA Menu Item"
+    ],
+    "setupSteps": [
+      "アバター内に空のオブジェクトを作り、MA Menu Item（Type: Toggle）を追加する",
+      "同じオブジェクトに MA Object Toggle を追加し、切り替えたいオブジェクトと状態を登録する",
+      "MA Menu Installer でアバターのメニューに追加する（詳しくは公式の Menu Installer を参照）",
+      "Play モード（Gesture Manager）で動作を確認する"
+    ],
+    "misconceptions": [
+      "Object Toggle 単体ではメニューは出ない（Menu Item と組み合わせる）"
+    ]
   },
   {
     "id": "ma-reactive-components",
     "name": "MA Reactive Components",
     "officialName": "Reactive Components（Object Toggle / Shape Changer / Material Setter / Material Swap / Mesh Cutter / Reactive Move など）",
-    "aliases": ["リアクティブコンポーネント", "反応コンポーネント"],
+    "aliases": [
+      "リアクティブコンポーネント",
+      "反応コンポーネント"
+    ],
     "category": "ma",
-    "kinds": ["build", "parameter"],
+    "kinds": [
+      "build",
+      "parameter"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Zap",
     "summary": "メニューやオブジェクトの状態に『反応』して、表示・シェイプキー・マテリアルを変える MA の仕組み。",
     "description": "Reactive Components は、MA Menu Item や GameObject の状態に応じて自動的に変化を適用するコンポーネント群です。Object Toggle（表示）、Shape Changer（シェイプキー）、Material Setter（マテリアル）、Material Swap、Mesh Cutter などがあり、アニメーションを作らずに多くのトグル系ギミックを実現できます。",
-    "capabilities": ["表示切替・シェイプキー・マテリアル変更をアニメーションなしで", "複数の反応の組み合わせ"],
-    "examples": ["上着を着たら体の貫通部分をシェイプキーで縮める", "カラーメニューでマテリアル変更"],
-    "purposes": ["toggle-visibility", "change-material", "change-color", "switch-outfit", "button-switch"],
-    "keywords": ["リアクティブ", "自動", "アニメーション不要", "簡単", "トグル"],
-    "tags": ["MA", "トグル", "初心者向け"],
+    "capabilities": [
+      "表示切替・シェイプキー・マテリアル変更をアニメーションなしで",
+      "複数の反応の組み合わせ"
+    ],
+    "examples": [
+      "上着を着たら体の貫通部分をシェイプキーで縮める",
+      "カラーメニューでマテリアル変更"
+    ],
+    "purposes": [
+      "toggle-visibility",
+      "change-material",
+      "change-color",
+      "switch-outfit",
+      "button-switch"
+    ],
+    "keywords": [
+      "リアクティブ",
+      "自動",
+      "アニメーション不要",
+      "簡単",
+      "トグル"
+    ],
+    "tags": [
+      "MA",
+      "トグル",
+      "初心者向け"
+    ],
     "difficulty": 2,
-    "cautions": ["反応には 1 フレームの遅れがあり、公式は『正確なタイミングに依存しないこと』としている", "競合した場合は Hierarchy で一番下にあるコンポーネントが優先される", "MA 1.19.0 で内部が Blend Tree 方式に作り直され、Animator の負荷が改善された。その影響で反応のタイミングが以前のバージョンとわずかに異なる場合がある", "MA 1.19.0 以降は VRCFury 1.1373 より古いバージョンとの併用に対応しない。MA を更新する前に VRCFury を更新する"],
-    "related": ["ma-object-toggle", "ma-shape-changer", "ma-material-setter", "ma-menu-item", "ma-reactive-move"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Reactive Components", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction" }],
-    "demo": { "type": "menu-toggle", "config": { "ma": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.19.1", "sources": [{ "label": "Modular Avatar: Reactive Components", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction" }, { "label": "Modular Avatar 1.19.0 リリース", "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0" }, { "label": "Modular Avatar 1.19.1 リリース", "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.1" }], "note": "MA 1.18.7 に ObjectToggle / ShapeChanger / MaterialSetter / MaterialSwap / MeshCutter が存在することをソースで確認。Reactive Move の追加・Blend Tree 化・VRCFury 互換性（1.19.0）はリリースノート、反応の遅れ・優先順位は公式ページで確認。" },
+    "cautions": [
+      "反応には 1 フレームの遅れがあり、公式は『正確なタイミングに依存しないこと』としている",
+      "競合した場合は Hierarchy で一番下にあるコンポーネントが優先される",
+      "MA 1.19.0 で内部が Blend Tree 方式に作り直され、Animator の負荷が改善された。その影響で反応のタイミングが以前のバージョンとわずかに異なる場合がある",
+      "MA 1.19.0 以降は VRCFury 1.1373 より古いバージョンとの併用に対応しない。MA を更新する前に VRCFury を更新する"
+    ],
+    "related": [
+      "ma-object-toggle",
+      "ma-shape-changer",
+      "ma-material-setter",
+      "ma-menu-item",
+      "ma-reactive-move"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Reactive Components",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction"
+      }
+    ],
+    "demo": {
+      "type": "menu-toggle",
+      "config": {
+        "ma": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.19.1",
+      "sources": [
+        {
+          "label": "Modular Avatar: Reactive Components",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction"
+        },
+        {
+          "label": "Modular Avatar 1.19.0 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        },
+        {
+          "label": "Modular Avatar 1.19.1 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.1"
+        }
+      ],
+      "note": "MA 1.18.7 に ObjectToggle / ShapeChanger / MaterialSetter / MaterialSwap / MeshCutter が存在することをソースで確認。Reactive Move の追加・Blend Tree 化・VRCFury 互換性（1.19.0）はリリースノート、反応の遅れ・優先順位は公式ページで確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 3
+    }
   },
   {
     "id": "ma-reactive-move",
     "name": "MA Reactive Move",
     "officialName": "MA Reactive Move",
-    "aliases": ["リアクティブムーブ", "Reactive Move", "位置切り替え", "ワールド固定"],
+    "aliases": [
+      "リアクティブムーブ",
+      "Reactive Move",
+      "位置切り替え",
+      "ワールド固定"
+    ],
     "category": "ma",
-    "kinds": ["build", "constraint"],
+    "kinds": [
+      "build",
+      "constraint"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Move3d",
     "summary": "メニューなどに反応して、オブジェクトの位置・回転・スケールを別のオブジェクトに合わせる（ワールド固定も可）Reactive Component。",
     "description": "MA Reactive Move は Modular Avatar 1.19.0 で追加された Reactive Component です。メニュー項目などの状態に応じて、オブジェクトを指定したターゲットの位置・回転・スケールに合わせたり、ワールド空間に固定したりします。VRChat ではビルド時に VRC Constraints が生成されます。『普段は手に付いているが、メニューでその場に置く』のように、追従の仕方を動的に切り替えたいときに向いています。",
-    "capabilities": ["メニューに応じてオブジェクトをターゲットの位置・回転・スケールへ移動", "Fix to world でワールド空間に固定", "位置・回転・スケールのどれを合わせるか選択", "Transition time で滑らかに移動"],
-    "limitations": ["常にターゲットに追従させるだけなら MA Bone Proxy の方が向いている（公式）"],
-    "examples": ["手に持ったアイテムをメニューでその場に置く（ワールド固定）", "メニューでアクセサリーの付け位置を頭⇄腰に切り替える"],
-    "purposes": ["follow", "move-position", "hold-item"],
-    "keywords": ["位置を変える", "移動", "ワールド固定", "置く", "設置", "付け替え", "追従切り替え"],
-    "tags": ["MA", "追従", "ワールド固定"],
+    "capabilities": [
+      "メニューに応じてオブジェクトをターゲットの位置・回転・スケールへ移動",
+      "Fix to world でワールド空間に固定",
+      "位置・回転・スケールのどれを合わせるか選択",
+      "Transition time で滑らかに移動"
+    ],
+    "limitations": [
+      "常にターゲットに追従させるだけなら MA Bone Proxy の方が向いている（公式）"
+    ],
+    "examples": [
+      "手に持ったアイテムをメニューでその場に置く（ワールド固定）",
+      "メニューでアクセサリーの付け位置を頭⇄腰に切り替える"
+    ],
+    "purposes": [
+      "follow",
+      "move-position",
+      "hold-item"
+    ],
+    "keywords": [
+      "位置を変える",
+      "移動",
+      "ワールド固定",
+      "置く",
+      "設置",
+      "付け替え",
+      "追従切り替え"
+    ],
+    "tags": [
+      "MA",
+      "追従",
+      "ワールド固定"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Object to Move", "type": "object", "description": "動かすオブジェクト。" },
-      { "name": "Target", "type": "object", "description": "移動先のオブジェクト。オフセットを付けたい場合はターゲットの子を使う。空（かつ Fix to world なし）なら元の Transform に戻る。" },
-      { "name": "Fix to world", "type": "bool", "description": "ワールド空間でその場に固定する。" },
-      { "name": "Set Position / Set Rotation / Set Scale", "type": "bool", "description": "位置・回転・スケールのどれをターゲットに合わせるか。" },
-      { "name": "Inverse Condition", "type": "bool", "description": "親のメニュー項目が選択されていないときだけ有効にする。" },
-      { "name": "Transition time", "type": "float", "description": "0 以外にすると、おおよそ指定秒数かけて滑らかに移動する。" }
+      {
+        "name": "Object to Move",
+        "type": "object",
+        "description": "動かすオブジェクト。"
+      },
+      {
+        "name": "Target",
+        "type": "object",
+        "description": "移動先のオブジェクト。オフセットを付けたい場合はターゲットの子を使う。空（かつ Fix to world なし）なら元の Transform に戻る。"
+      },
+      {
+        "name": "Fix to world",
+        "type": "bool",
+        "description": "ワールド空間でその場に固定する。"
+      },
+      {
+        "name": "Set Position / Set Rotation / Set Scale",
+        "type": "bool",
+        "description": "位置・回転・スケールのどれをターゲットに合わせるか。"
+      },
+      {
+        "name": "Inverse Condition",
+        "type": "bool",
+        "description": "親のメニュー項目が選択されていないときだけ有効にする。"
+      },
+      {
+        "name": "Transition time",
+        "type": "float",
+        "description": "0 以外にすると、おおよそ指定秒数かけて滑らかに移動する。"
+      }
     ],
-    "cautions": ["Transition time の間はターゲットに正確に追従しないため、長すぎる時間は避ける（公式）", "複数の Reactive Move が同時に有効な場合、位置・回転・スケールそれぞれで Hierarchy 順で最後に有効なものが使われる", "VRCFury 1.1373 より古いバージョンとは併用できない（MA 1.19.0 の互換性注記）"],
-    "related": ["ma-reactive-components", "ma-menu-item", "ma-bone-proxy", "vrc-constraints"],
-    "alternatives": ["ma-bone-proxy", "vrc-constraints"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Reactive Move", "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/reactive-move" }],
-    "flow": [[{ "label": "MA Menu Item", "techId": "ma-menu-item" }], [{ "label": "MA Reactive Move" }], [{ "label": "ビルド時に VRC Constraints を生成", "techId": "vrc-constraints" }], [{ "label": "オブジェクトがターゲットへ移動 / ワールド固定" }]],
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.19.1", "sources": [{ "label": "Modular Avatar: Reactive Move", "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/reactive-move" }, { "label": "Modular Avatar 1.19.0 リリース", "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0" }], "note": "機能・設定項目・注意点を公式ページと照合。追加バージョン（1.19.0）はリリースノートで確認。iOS を含む環境欄は他の Reactive Components と同様の扱いで、VRC Constraints を生成することに基づく。" },
+    "cautions": [
+      "Transition time の間はターゲットに正確に追従しないため、長すぎる時間は避ける（公式）",
+      "複数の Reactive Move が同時に有効な場合、位置・回転・スケールそれぞれで Hierarchy 順で最後に有効なものが使われる",
+      "VRCFury 1.1373 より古いバージョンとは併用できない（MA 1.19.0 の互換性注記）"
+    ],
+    "related": [
+      "ma-reactive-components",
+      "ma-menu-item",
+      "ma-bone-proxy",
+      "vrc-constraints"
+    ],
+    "alternatives": [
+      "ma-bone-proxy",
+      "vrc-constraints"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Reactive Move",
+        "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/reactive-move"
+      }
+    ],
+    "flow": [
+      [
+        {
+          "label": "MA Menu Item",
+          "techId": "ma-menu-item"
+        }
+      ],
+      [
+        {
+          "label": "MA Reactive Move"
+        }
+      ],
+      [
+        {
+          "label": "ビルド時に VRC Constraints を生成",
+          "techId": "vrc-constraints"
+        }
+      ],
+      [
+        {
+          "label": "オブジェクトがターゲットへ移動 / ワールド固定"
+        }
+      ]
+    ],
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.19.1",
+      "sources": [
+        {
+          "label": "Modular Avatar: Reactive Move",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/reactive-move"
+        },
+        {
+          "label": "Modular Avatar 1.19.0 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        }
+      ],
+      "note": "機能・設定項目・注意点を公式ページと照合。追加バージョン（1.19.0）はリリースノートで確認。iOS を含む環境欄は他の Reactive Components と同様の扱いで、VRC Constraints を生成することに基づく。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    }
   },
   {
     "id": "ma-shape-changer",
     "name": "MA Shape Changer",
     "officialName": "ModularAvatarShapeChanger",
-    "aliases": ["シェイプチェンジャー", "シェイプキー変更"],
+    "aliases": [
+      "シェイプチェンジャー",
+      "シェイプキー変更"
+    ],
     "category": "ma",
-    "kinds": ["build", "rendering"],
+    "kinds": [
+      "build",
+      "rendering"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Shapes",
     "summary": "条件に反応してシェイプキーの値を変更する Reactive Component。",
     "description": "MA Shape Changer は、メニュー項目やオブジェクトの状態に反応して、指定したシェイプキーの値を変更します。衣装を着たときに体の貫通部分を縮める、といった用途に便利です。",
-    "capabilities": ["反応時にシェイプキーを設定"],
-    "examples": ["靴を履いたら足のシェイプキーを縮める"],
-    "purposes": ["change-material", "switch-outfit", "toggle-visibility"],
-    "keywords": ["シェイプキー", "貫通", "縮める", "体型"],
-    "tags": ["MA", "シェイプキー"],
+    "capabilities": [
+      "反応時にシェイプキーを設定"
+    ],
+    "examples": [
+      "靴を履いたら足のシェイプキーを縮める"
+    ],
+    "purposes": [
+      "change-material",
+      "switch-outfit",
+      "toggle-visibility"
+    ],
+    "keywords": [
+      "シェイプキー",
+      "貫通",
+      "縮める",
+      "体型"
+    ],
+    "tags": [
+      "MA",
+      "シェイプキー"
+    ],
     "difficulty": 2,
-    "related": ["ma-reactive-components", "blendshape", "ma-blendshape-sync"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Shape Changer", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/shape-changer" }],
-    "demo": { "type": "blendshape" },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Shape Changer", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/shape-changer" }], "note": "コンポーネントの存在を確認。設定項目の詳細は公式ページ参照。" },
+    "related": [
+      "ma-reactive-components",
+      "blendshape",
+      "ma-blendshape-sync"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Shape Changer",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/shape-changer"
+      }
+    ],
+    "demo": {
+      "type": "blendshape"
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Shape Changer",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/shape-changer"
+        }
+      ],
+      "note": "コンポーネントの存在を確認。設定項目の詳細は公式ページ参照。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    }
   },
   {
     "id": "ma-material-setter",
     "name": "MA Material Setter",
     "officialName": "ModularAvatarMaterialSetter",
-    "aliases": ["マテリアルセッター", "マテリアル変更", "カラー変更"],
+    "aliases": [
+      "マテリアルセッター",
+      "マテリアル変更",
+      "カラー変更"
+    ],
     "category": "ma",
-    "kinds": ["build", "rendering"],
+    "kinds": [
+      "build",
+      "rendering"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "PaintBucket",
     "summary": "条件に反応して、レンダラーのマテリアル枠を別のマテリアルに差し替える Reactive Component。",
     "description": "MA Material Setter はメニュー項目などに反応して、指定したレンダラーのマテリアルスロットを差し替えます。衣装のカラーバリエーション切替をアニメーションなしで作れます。",
-    "capabilities": ["反応時にマテリアルを差し替え"],
-    "examples": ["メニューで衣装の色を黒⇄白に切替"],
-    "purposes": ["change-material", "change-color"],
-    "keywords": ["マテリアル", "色変え", "カラバリ", "色違い"],
-    "tags": ["MA", "マテリアル", "色変え"],
+    "capabilities": [
+      "反応時にマテリアルを差し替え"
+    ],
+    "examples": [
+      "メニューで衣装の色を黒⇄白に切替"
+    ],
+    "purposes": [
+      "change-material",
+      "change-color"
+    ],
+    "keywords": [
+      "マテリアル",
+      "色変え",
+      "カラバリ",
+      "色違い"
+    ],
+    "tags": [
+      "MA",
+      "マテリアル",
+      "色変え"
+    ],
     "difficulty": 2,
-    "related": ["ma-reactive-components", "material", "ma-menu-item"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Material Setter", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-setter" }, { "label": "Modular Avatar: Material Swap", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-swap" }],
-    "demo": { "type": "material", "config": { "mode": "swap" } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Material Setter", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-setter" }], "note": "コンポーネントの存在を確認。設定項目の詳細は公式ページ参照。" },
+    "related": [
+      "ma-reactive-components",
+      "material",
+      "ma-menu-item"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Material Setter",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-setter"
+      },
+      {
+        "label": "Modular Avatar: Material Swap",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-swap"
+      }
+    ],
+    "demo": {
+      "type": "material",
+      "config": {
+        "mode": "swap"
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Material Setter",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-setter"
+        }
+      ],
+      "note": "コンポーネントの存在を確認。設定項目の詳細は公式ページ参照。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    }
   },
   {
     "id": "ma-menu-installer",
     "name": "MA Menu Installer",
     "officialName": "ModularAvatarMenuInstaller",
-    "aliases": ["メニューインストーラー", "メニュー追加"],
+    "aliases": [
+      "メニューインストーラー",
+      "メニュー追加"
+    ],
     "category": "ma",
-    "kinds": ["build", "parameter"],
+    "kinds": [
+      "build",
+      "parameter"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "FolderPlus",
     "summary": "ギミックのメニューを、ビルド時にアバターの Expressions Menu へ自動で追加する。",
     "description": "MA Menu Installer は、ギミックのメニュー（Expressions Menu アセット、または子の MA Menu Item）をアバターのメニューに追加します。インストール先のサブメニューを指定することもできます。アバターのメニューアセットを直接編集しないので、ギミックの追加・削除が簡単です。",
-    "capabilities": ["メニューの非破壊追加", "インストール先の指定"],
-    "examples": ["ギミックプレハブを置くだけでメニューに項目が増える"],
-    "purposes": ["button-switch"],
-    "keywords": ["メニュー追加", "メニュー", "インストール"],
-    "tags": ["MA", "メニュー", "非破壊"],
+    "capabilities": [
+      "メニューの非破壊追加",
+      "インストール先の指定"
+    ],
+    "examples": [
+      "ギミックプレハブを置くだけでメニューに項目が増える"
+    ],
+    "purposes": [
+      "button-switch"
+    ],
+    "keywords": [
+      "メニュー追加",
+      "メニュー",
+      "インストール"
+    ],
+    "tags": [
+      "MA",
+      "メニュー",
+      "非破壊"
+    ],
     "difficulty": 1,
     "settings": [
-      { "name": "Menu To Append", "type": "object", "description": "追加するメニューアセット（または子の Menu Item を使う）。" },
-      { "name": "Install Target", "type": "object", "description": "インストール先のメニュー。" }
+      {
+        "name": "Menu To Append",
+        "type": "object",
+        "description": "追加するメニューアセット（または子の Menu Item を使う）。"
+      },
+      {
+        "name": "Install Target",
+        "type": "object",
+        "description": "インストール先のメニュー。"
+      }
     ],
-    "related": ["ma-menu-item", "expressions-menu", "ma-parameters"],
-    "alternatives": ["expressions-menu"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Menu Installer", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-installer" }],
-    "demo": { "type": "menu-toggle", "config": { "ma": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Menu Installer", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-installer" }], "note": "コンポーネントの存在を確認。設定項目名は公式ページで再確認を推奨。" },
+    "related": [
+      "ma-menu-item",
+      "expressions-menu",
+      "ma-parameters"
+    ],
+    "alternatives": [
+      "expressions-menu"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Menu Installer",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-installer"
+      }
+    ],
+    "demo": {
+      "type": "menu-toggle",
+      "config": {
+        "ma": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Menu Installer",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-installer"
+        }
+      ],
+      "note": "コンポーネントの存在を確認。設定項目名は公式ページで再確認を推奨。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 2
+    }
   },
   {
     "id": "ma-menu-item",
     "name": "MA Menu Item",
     "officialName": "ModularAvatarMenuItem",
-    "aliases": ["メニューアイテム", "メニュー項目"],
+    "aliases": [
+      "メニューアイテム",
+      "メニュー項目"
+    ],
     "category": "ma",
-    "kinds": ["build", "parameter"],
+    "kinds": [
+      "build",
+      "parameter"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "SquareMousePointer",
     "summary": "GameObject 1 つをメニュー項目 1 つとして定義する。パラメータも自動作成できる。",
     "description": "MA Menu Item は、GameObject をメニュー項目として扱うコンポーネントです。Hierarchy の並びがそのままメニューの並びになり、Toggle / Button / Sub Menu / Radial Puppet などを選べます。パラメータ名を空にすると自動で作成され、Synced（同期）・Saved（保存）・Default（初期値 ON）も設定できます。Object Toggle などの Reactive Component と組み合わせるのが定番です。",
-    "capabilities": ["Hierarchy でメニューを組み立て", "パラメータの自動作成", "同期・保存・初期値の設定", "子オブジェクトからサブメニューを生成"],
-    "examples": ["『帽子』Menu Item + Object Toggle で帽子トグル"],
-    "purposes": ["button-switch", "toggle-visibility", "switch-outfit"],
-    "keywords": ["メニュー", "ボタン", "トグル", "スイッチ", "項目"],
-    "tags": ["MA", "メニュー", "初心者向け"],
+    "capabilities": [
+      "Hierarchy でメニューを組み立て",
+      "パラメータの自動作成",
+      "同期・保存・初期値の設定",
+      "子オブジェクトからサブメニューを生成"
+    ],
+    "examples": [
+      "『帽子』Menu Item + Object Toggle で帽子トグル"
+    ],
+    "purposes": [
+      "button-switch",
+      "toggle-visibility",
+      "switch-outfit"
+    ],
+    "keywords": [
+      "メニュー",
+      "ボタン",
+      "トグル",
+      "スイッチ",
+      "項目"
+    ],
+    "tags": [
+      "MA",
+      "メニュー",
+      "初心者向け"
+    ],
     "difficulty": 1,
     "settings": [
-      { "name": "Type", "type": "enum", "description": "Toggle / Button / SubMenu / RadialPuppet / TwoAxisPuppet / FourAxisPuppet。", "inDemo": true },
-      { "name": "Parameter", "type": "string", "description": "操作するパラメータ（空なら自動作成）。" },
-      { "name": "Synced（isSynced）", "type": "bool", "description": "同期する（既定 ON）。" },
-      { "name": "Saved（isSaved）", "type": "bool", "description": "保存する（既定 ON）。" },
-      { "name": "Default（isDefault）", "type": "bool", "description": "初期状態で ON にする。", "inDemo": true },
-      { "name": "Submenu Source", "type": "enum", "description": "Menu Asset / Children。" }
+      {
+        "name": "Type",
+        "type": "enum",
+        "description": "Toggle / Button / SubMenu / RadialPuppet / TwoAxisPuppet / FourAxisPuppet。",
+        "inDemo": true
+      },
+      {
+        "name": "Parameter",
+        "type": "string",
+        "description": "操作するパラメータ（空なら自動作成）。"
+      },
+      {
+        "name": "Synced（isSynced）",
+        "type": "bool",
+        "description": "同期する（既定 ON）。"
+      },
+      {
+        "name": "Saved（isSaved）",
+        "type": "bool",
+        "description": "保存する（既定 ON）。"
+      },
+      {
+        "name": "Default（isDefault）",
+        "type": "bool",
+        "description": "初期状態で ON にする。",
+        "inDemo": true
+      },
+      {
+        "name": "Submenu Source",
+        "type": "enum",
+        "description": "Menu Asset / Children。"
+      }
     ],
-    "cautions": ["MA 1.19.0 以降、Menu Item の設定が Expression Parameters 側の既定値を上書きしてしまう場合に警告が表示される"],
-    "related": ["ma-menu-installer", "ma-object-toggle", "ma-reactive-components", "expressions-menu", "expression-parameters"],
-    "alternatives": ["expressions-menu"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Menu Item", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-item" }],
-    "demo": { "type": "menu-toggle", "config": { "ma": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.19.1", "sources": [{ "label": "Modular Avatar: Menu Item", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-item" }, { "label": "Modular Avatar 1.19.0 リリース", "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0" }], "note": "MA 1.18.7 のソースで Control Type 列挙・isSynced（既定 true）・isSaved（既定 true）・isDefault・SubmenuSource を確認。既定値上書きの警告（1.19.0）はリリースノートで確認。" },
+    "cautions": [
+      "MA 1.19.0 以降、Menu Item の設定が Expression Parameters 側の既定値を上書きしてしまう場合に警告が表示される"
+    ],
+    "related": [
+      "ma-menu-installer",
+      "ma-object-toggle",
+      "ma-reactive-components",
+      "expressions-menu",
+      "expression-parameters"
+    ],
+    "alternatives": [
+      "expressions-menu"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Menu Item",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-item"
+      }
+    ],
+    "demo": {
+      "type": "menu-toggle",
+      "config": {
+        "ma": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.19.1",
+      "sources": [
+        {
+          "label": "Modular Avatar: Menu Item",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/menu-item"
+        },
+        {
+          "label": "Modular Avatar 1.19.0 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで Control Type 列挙・isSynced（既定 true）・isSaved（既定 true）・isDefault・SubmenuSource を確認。既定値上書きの警告（1.19.0）はリリースノートで確認。"
+    },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 3
+    },
+    "beginner": "GameObject 1 つを、メニューのボタン 1 つとして扱える Modular Avatar の部品です。Hierarchy の並び順がそのままメニューの並びになります。",
+    "setupSteps": [
+      "メニューにしたい位置に空の GameObject を作り、MA Menu Item を追加する",
+      "Type（Toggle・Button など）を選ぶ。パラメータ名は空なら自動で作られる",
+      "Synced（同期）・Saved（保存）・Default（初期 ON）を必要に応じて設定する",
+      "MA Object Toggle などの反応する部品を同じオブジェクトに付ける"
+    ]
   },
   {
     "id": "ma-parameters",
     "name": "MA Parameters",
     "officialName": "ModularAvatarParameters",
-    "aliases": ["MAパラメータ", "パラメータ設定", "パラメータ名変更"],
+    "aliases": [
+      "MAパラメータ",
+      "パラメータ設定",
+      "パラメータ名変更"
+    ],
     "category": "ma",
-    "kinds": ["build", "parameter"],
+    "kinds": [
+      "build",
+      "parameter"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Variable",
     "summary": "ギミックが使うパラメータを宣言し、同期・保存・名前の変更（衝突回避）を設定する。",
     "description": "MA Parameters は、ギミックで使うパラメータを宣言するコンポーネントです。同期するか・保存するか・初期値を設定し、ビルド時に Expression Parameters へ自動登録します。同じギミックを複数入れたときにパラメータ名が衝突しないよう、名前を変更（Rename）することもできます。",
-    "capabilities": ["パラメータの自動登録", "同期 / ローカルのみの切り替え", "名前の変更による衝突回避"],
-    "examples": ["ギミックプレハブのパラメータを自動で Expression Parameters に追加", "同じギミックを 2 つ入れても別パラメータにする"],
-    "purposes": ["sync-others", "button-switch"],
-    "keywords": ["パラメータ", "同期", "名前変更", "衝突"],
-    "tags": ["MA", "パラメータ", "同期"],
+    "capabilities": [
+      "パラメータの自動登録",
+      "同期 / ローカルのみの切り替え",
+      "名前の変更による衝突回避"
+    ],
+    "examples": [
+      "ギミックプレハブのパラメータを自動で Expression Parameters に追加",
+      "同じギミックを 2 つ入れても別パラメータにする"
+    ],
+    "purposes": [
+      "sync-others",
+      "button-switch"
+    ],
+    "keywords": [
+      "パラメータ",
+      "同期",
+      "名前変更",
+      "衝突"
+    ],
+    "tags": [
+      "MA",
+      "パラメータ",
+      "同期"
+    ],
     "difficulty": 3,
-    "cautions": ["MA 1.19.0 で Expression Parameters の Advanced option（ビット幅など）に対応した", "MA 1.19.0 以降、Contact Receiver のパラメータも Rename（接頭辞・通常どちらの指定でも）の対象になり、Advanced Parameters も接頭辞の仕組みで扱われる。PhysBone の接頭辞パラメータは、同名のパラメータとその接頭辞を持つパラメータの両方が名前変更される"],
-    "related": ["expression-parameters", "ma-merge-animator", "ma-menu-item", "vrc-contact-receiver"],
-    "alternatives": ["expression-parameters"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Parameters", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/parameters" }],
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.19.1", "sources": [{ "label": "Modular Avatar: Parameters", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/parameters" }, { "label": "Modular Avatar 1.19.0 リリース", "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0" }], "note": "コンポーネントの存在を確認。Advanced option 対応・Contact Receiver / PhysBone の名前変更の変更点（1.19.0）はリリースノートで確認。設定項目名は公式ページで再確認を推奨。" },
+    "cautions": [
+      "MA 1.19.0 で Expression Parameters の Advanced option（ビット幅など）に対応した",
+      "MA 1.19.0 以降、Contact Receiver のパラメータも Rename（接頭辞・通常どちらの指定でも）の対象になり、Advanced Parameters も接頭辞の仕組みで扱われる。PhysBone の接頭辞パラメータは、同名のパラメータとその接頭辞を持つパラメータの両方が名前変更される"
+    ],
+    "related": [
+      "expression-parameters",
+      "ma-merge-animator",
+      "ma-menu-item",
+      "vrc-contact-receiver"
+    ],
+    "alternatives": [
+      "expression-parameters"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Parameters",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/parameters"
+      }
+    ],
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.19.1",
+      "sources": [
+        {
+          "label": "Modular Avatar: Parameters",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/parameters"
+        },
+        {
+          "label": "Modular Avatar 1.19.0 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        }
+      ],
+      "note": "コンポーネントの存在を確認。Advanced option 対応・Contact Receiver / PhysBone の名前変更の変更点（1.19.0）はリリースノートで確認。設定項目名は公式ページで再確認を推奨。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    }
   },
   {
     "id": "ma-bone-proxy",
     "name": "MA Bone Proxy",
     "officialName": "ModularAvatarBoneProxy",
-    "aliases": ["ボーンプロキシ", "ボーンに付ける"],
+    "aliases": [
+      "ボーンプロキシ",
+      "ボーンに付ける"
+    ],
     "category": "ma",
-    "kinds": ["build", "structure"],
+    "kinds": [
+      "build",
+      "structure"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Bone",
     "summary": "ビルド時にオブジェクトを指定したボーン（右手・頭など）の子へ移動させる。",
     "description": "MA Bone Proxy は、プレハブ内のオブジェクトをビルド時にアバターの任意のボーンの子へ移動させます。Humanoid ボーン指定なので、どのアバターでも『右手』『頭』などに付けられ、配布ギミックに便利です。Attachment Mode で、移動時に位置・回転をどう扱うかを選べます。",
-    "capabilities": ["Humanoid ボーンへの非破壊な付け替え", "位置・回転の保持方法の選択"],
-    "examples": ["剣を右手ボーンの子にする", "帽子を頭ボーンの子にする"],
-    "purposes": ["hold-item", "follow"],
-    "keywords": ["持たせる", "手に", "頭に", "付ける", "ボーン", "装備"],
-    "tags": ["MA", "非破壊", "追従", "持たせる"],
+    "capabilities": [
+      "Humanoid ボーンへの非破壊な付け替え",
+      "位置・回転の保持方法の選択"
+    ],
+    "examples": [
+      "剣を右手ボーンの子にする",
+      "帽子を頭ボーンの子にする"
+    ],
+    "purposes": [
+      "hold-item",
+      "follow"
+    ],
+    "keywords": [
+      "持たせる",
+      "手に",
+      "頭に",
+      "付ける",
+      "ボーン",
+      "装備"
+    ],
+    "tags": [
+      "MA",
+      "非破壊",
+      "追従",
+      "持たせる"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Target（Bone Reference / Sub Path）", "type": "object", "description": "移動先のボーン。Humanoid ボーンとそこからの相対パスで記録される。", "inDemo": true },
-      { "name": "Attachment Mode", "type": "enum", "description": "As Child At Root / As Child Keep World Pose / As Child Keep Rotation / As Child Keep Position。", "inDemo": true },
-      { "name": "Match Scale", "type": "bool", "description": "スケールを合わせる。" }
+      {
+        "name": "Target（Bone Reference / Sub Path）",
+        "type": "object",
+        "description": "移動先のボーン。Humanoid ボーンとそこからの相対パスで記録される。",
+        "inDemo": true
+      },
+      {
+        "name": "Attachment Mode",
+        "type": "enum",
+        "description": "As Child At Root / As Child Keep World Pose / As Child Keep Rotation / As Child Keep Position。",
+        "inDemo": true
+      },
+      {
+        "name": "Match Scale",
+        "type": "bool",
+        "description": "スケールを合わせる。"
+      }
     ],
-    "cautions": ["実行中に付け替える（持ち替える）ことはできない。持ち替えは VRC Parent Constraint を使う"],
-    "related": ["parent-child", "ma-merge-armature", "vrc-constraints"],
-    "alternatives": ["parent-child", "vrc-constraints"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Bone Proxy", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/bone-proxy" }],
-    "demo": { "type": "merge-armature", "config": { "mode": "proxy" } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Bone Proxy", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/bone-proxy" }], "note": "MA 1.18.7 のソースで boneReference / subPath / attachmentMode（4 種）/ matchScale を確認。" },
+    "cautions": [
+      "実行中に付け替える（持ち替える）ことはできない。持ち替えは VRC Parent Constraint を使う"
+    ],
+    "related": [
+      "parent-child",
+      "ma-merge-armature",
+      "vrc-constraints"
+    ],
+    "alternatives": [
+      "parent-child",
+      "vrc-constraints"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Bone Proxy",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/bone-proxy"
+      }
+    ],
+    "demo": {
+      "type": "merge-armature",
+      "config": {
+        "mode": "proxy"
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Bone Proxy",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/bone-proxy"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで boneReference / subPath / attachmentMode（4 種）/ matchScale を確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "beginner": "アップロード時に、オブジェクトを「右手」「頭」など指定したボーンの子へ自動で移してくれる Modular Avatar の部品です。元のアバターを直接いじらずに物を持たせられます。",
+    "setupSteps": [
+      "持たせたいオブジェクトをアバター内に置き、MA Bone Proxy を追加する",
+      "Target に移動先のボーン（RightHand など）を指定する",
+      "Attachment Mode で、移動時に位置・回転をどう扱うかを選ぶ"
+    ],
+    "misconceptions": [
+      "移動はアップロード時（ビルド時）の 1 回だけ。実行中に持ち替える機能ではない（持ち替えは VRC Constraints）"
+    ]
   },
   {
     "id": "ma-mesh-settings",
     "name": "MA Mesh Settings",
     "officialName": "ModularAvatarMeshSettings",
-    "aliases": ["メッシュ設定", "Anchor Override", "Bounds"],
+    "aliases": [
+      "メッシュ設定",
+      "Anchor Override",
+      "Bounds"
+    ],
     "category": "ma",
-    "kinds": ["build", "rendering"],
+    "kinds": [
+      "build",
+      "rendering"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Box",
     "summary": "配下のメッシュの Anchor Override（ライティング基準）と Bounds（描画範囲）を一括設定する。",
     "description": "MA Mesh Settings は、子孫のレンダラーの Probe Anchor（Anchor Override）と Bounds を一括で設定・継承します。衣装とアバター本体で明るさがずれる、視点によってメッシュが消える、といった問題を防ぎます。",
-    "capabilities": ["Anchor Override の一括設定", "Bounds の一括設定", "親から設定を継承"],
-    "examples": ["アバター全体のアンカーを胸（Chest）に統一", "衣装の Bounds を本体と揃える"],
-    "purposes": ["change-material"],
-    "keywords": ["明るさ", "ライティング", "アンカー", "消える", "Bounds"],
-    "tags": ["MA", "メッシュ", "見た目"],
+    "capabilities": [
+      "Anchor Override の一括設定",
+      "Bounds の一括設定",
+      "親から設定を継承"
+    ],
+    "examples": [
+      "アバター全体のアンカーを胸（Chest）に統一",
+      "衣装の Bounds を本体と揃える"
+    ],
+    "purposes": [
+      "change-material"
+    ],
+    "keywords": [
+      "明るさ",
+      "ライティング",
+      "アンカー",
+      "消える",
+      "Bounds"
+    ],
+    "tags": [
+      "MA",
+      "メッシュ",
+      "見た目"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Inherit Probe Anchor", "type": "enum", "description": "Inherit / Set / DontSet / SetOrInherit。" },
-      { "name": "Probe Anchor", "type": "object", "description": "ライティング基準のオブジェクト。" },
-      { "name": "Inherit Bounds", "type": "enum", "description": "Inherit / Set / DontSet / SetOrInherit。" },
-      { "name": "Root Bone / Bounds", "type": "object", "description": "描画範囲の基準と大きさ。" }
+      {
+        "name": "Inherit Probe Anchor",
+        "type": "enum",
+        "description": "Inherit / Set / DontSet / SetOrInherit。"
+      },
+      {
+        "name": "Probe Anchor",
+        "type": "object",
+        "description": "ライティング基準のオブジェクト。"
+      },
+      {
+        "name": "Inherit Bounds",
+        "type": "enum",
+        "description": "Inherit / Set / DontSet / SetOrInherit。"
+      },
+      {
+        "name": "Root Bone / Bounds",
+        "type": "object",
+        "description": "描画範囲の基準と大きさ。"
+      }
     ],
-    "related": ["skinned-mesh-renderer", "ma-merge-armature"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Mesh Settings", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/mesh-settings" }],
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Mesh Settings", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/mesh-settings" }], "note": "MA 1.18.7 のソースで InheritMode（4 種）/ ProbeAnchor / RootBone / Bounds を確認。" },
+    "related": [
+      "skinned-mesh-renderer",
+      "ma-merge-armature"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Mesh Settings",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/mesh-settings"
+      }
+    ],
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Mesh Settings",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/mesh-settings"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで InheritMode（4 種）/ ProbeAnchor / RootBone / Bounds を確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    }
   },
   {
     "id": "ma-replace-object",
     "name": "MA Replace Object",
     "officialName": "ModularAvatarReplaceObject",
-    "aliases": ["リプレイスオブジェクト", "置き換え"],
+    "aliases": [
+      "リプレイスオブジェクト",
+      "置き換え"
+    ],
     "category": "ma",
-    "kinds": ["build", "structure"],
+    "kinds": [
+      "build",
+      "structure"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Replace",
     "summary": "ビルド時に、アバター内の指定オブジェクトをこのオブジェクトで置き換える。",
     "description": "MA Replace Object は、ビルド時に Target Object をこのオブジェクトで置き換えます。元アバターのメッシュやボーンを、改変版に差し替えたい場合に使います。",
-    "capabilities": ["既存オブジェクトの非破壊な差し替え"],
-    "examples": ["元の Body メッシュを改変版に置き換える"],
-    "purposes": ["switch-outfit"],
-    "keywords": ["置き換え", "差し替え", "入れ替え"],
-    "tags": ["MA", "非破壊"],
+    "capabilities": [
+      "既存オブジェクトの非破壊な差し替え"
+    ],
+    "examples": [
+      "元の Body メッシュを改変版に置き換える"
+    ],
+    "purposes": [
+      "switch-outfit"
+    ],
+    "keywords": [
+      "置き換え",
+      "差し替え",
+      "入れ替え"
+    ],
+    "tags": [
+      "MA",
+      "非破壊"
+    ],
     "difficulty": 3,
-    "settings": [{ "name": "Target Object", "type": "object", "description": "置き換えられるオブジェクト。" }],
-    "related": ["ma-merge-armature"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Replace Object", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/replace-object" }],
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Replace Object", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/replace-object" }], "note": "MA 1.18.7 のソースで targetObject を確認。置き換え時の詳細挙動は公式ページ参照。" },
+    "settings": [
+      {
+        "name": "Target Object",
+        "type": "object",
+        "description": "置き換えられるオブジェクト。"
+      }
+    ],
+    "related": [
+      "ma-merge-armature"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Replace Object",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/replace-object"
+      }
+    ],
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Replace Object",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/replace-object"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで targetObject を確認。置き換え時の詳細挙動は公式ページ参照。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    }
   },
   {
     "id": "ma-convert-constraints",
     "name": "MA Convert Constraints",
     "officialName": "ModularAvatarConvertConstraints",
-    "aliases": ["コンストレイント変換"],
+    "aliases": [
+      "コンストレイント変換"
+    ],
     "category": "ma",
-    "kinds": ["build", "constraint"],
+    "kinds": [
+      "build",
+      "constraint"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "RefreshCcw",
     "summary": "Unity Constraint を、ビルド時に VRC Constraints へ変換する。",
     "description": "MA Convert Constraints を付けると、そのオブジェクト配下の Unity Constraint（およびそれを操作するアニメーション）をビルド時に VRC Constraints に変換します。古いギミックを VRC Constraints 対応にしたいときに使います。",
-    "capabilities": ["Unity Constraint の非破壊な VRC Constraint 化", "関連アニメーションの変換"],
-    "examples": ["古い持ち替えギミックを VRC Constraints 化"],
-    "purposes": ["follow", "weapon-switch"],
-    "keywords": ["変換", "コンストレイント", "古いギミック"],
-    "tags": ["MA", "コンストレイント", "非破壊"],
+    "capabilities": [
+      "Unity Constraint の非破壊な VRC Constraint 化",
+      "関連アニメーションの変換"
+    ],
+    "examples": [
+      "古い持ち替えギミックを VRC Constraints 化"
+    ],
+    "purposes": [
+      "follow",
+      "weapon-switch"
+    ],
+    "keywords": [
+      "変換",
+      "コンストレイント",
+      "古いギミック"
+    ],
+    "tags": [
+      "MA",
+      "コンストレイント",
+      "非破壊"
+    ],
     "difficulty": 2,
-    "related": ["constraint", "vrc-constraints"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Convert Constraints", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/convert-constraints" }],
-    "demo": { "type": "constraint", "config": { "mode": "parent", "vrc": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Convert Constraints", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/convert-constraints" }], "note": "コンポーネントの存在を確認。アニメーション変換の範囲は公式ページで再確認を推奨。" },
+    "related": [
+      "constraint",
+      "vrc-constraints"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Convert Constraints",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/convert-constraints"
+      }
+    ],
+    "demo": {
+      "type": "constraint",
+      "config": {
+        "mode": "parent",
+        "vrc": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Convert Constraints",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/convert-constraints"
+        }
+      ],
+      "note": "コンポーネントの存在を確認。アニメーション変換の範囲は公式ページで再確認を推奨。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    }
   },
   {
     "id": "ma-blendshape-sync",
     "name": "MA Blendshape Sync",
     "officialName": "ModularAvatarBlendshapeSync",
-    "aliases": ["ブレンドシェイプシンク", "シェイプキー同期", "体型連動"],
+    "aliases": [
+      "ブレンドシェイプシンク",
+      "シェイプキー同期",
+      "体型連動"
+    ],
     "category": "ma",
-    "kinds": ["build", "rendering"],
+    "kinds": [
+      "build",
+      "rendering"
+    ],
     "provider": "Modular Avatar (bd_)",
     "icon": "Repeat",
     "summary": "本体のシェイプキーの値を、衣装の同名（または指定）シェイプキーへ自動で連動させる。",
     "description": "MA Blendshape Sync は、参照メッシュ（例：Body）のシェイプキーの値を、このメッシュ（例：衣装）のシェイプキーに常にコピーします。本体の胸サイズや表情を変えたときに、衣装も一緒に変形させられます。エディタ上でも、アニメーションによる変化でも連動します。",
-    "capabilities": ["本体と衣装のシェイプキー連動", "別名のシェイプキー同士を対応付け"],
-    "examples": ["本体の胸サイズに衣装を追従", "表情に合わせてマスクを変形"],
-    "purposes": ["switch-outfit", "animate"],
-    "keywords": ["シェイプキー", "連動", "体型", "胸", "衣装"],
-    "tags": ["MA", "シェイプキー", "衣装"],
+    "capabilities": [
+      "本体と衣装のシェイプキー連動",
+      "別名のシェイプキー同士を対応付け"
+    ],
+    "examples": [
+      "本体の胸サイズに衣装を追従",
+      "表情に合わせてマスクを変形"
+    ],
+    "purposes": [
+      "switch-outfit",
+      "animate"
+    ],
+    "keywords": [
+      "シェイプキー",
+      "連動",
+      "体型",
+      "胸",
+      "衣装"
+    ],
+    "tags": [
+      "MA",
+      "シェイプキー",
+      "衣装"
+    ],
     "difficulty": 2,
     "settings": [
-      { "name": "Bindings", "type": "list", "description": "参照メッシュ・参照シェイプキー・このメッシュのシェイプキーの組。", "inDemo": true }
+      {
+        "name": "Bindings",
+        "type": "list",
+        "description": "参照メッシュ・参照シェイプキー・このメッシュのシェイプキーの組。",
+        "inDemo": true
+      }
     ],
-    "related": ["blendshape", "ma-shape-changer", "skinned-mesh-renderer"],
-    "environment": ["PC", "Android", "iOS"],
-    "docs": [{ "label": "Modular Avatar: Blendshape Sync", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/blendshape-sync" }],
-    "demo": { "type": "blendshape", "config": { "sync": true } },
-    "source": { "status": "partial", "checkedAt": "2026-12-01", "version": "Modular Avatar 1.18.7", "sources": [{ "label": "Modular Avatar: Blendshape Sync", "url": "https://modular-avatar.nadena.dev/ja/docs/reference/blendshape-sync" }], "note": "MA 1.18.7 のソースで Bindings（ReferenceMesh / Blendshape / LocalBlendshape）を確認。" },
+    "related": [
+      "blendshape",
+      "ma-shape-changer",
+      "skinned-mesh-renderer"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Blendshape Sync",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/blendshape-sync"
+      }
+    ],
+    "demo": {
+      "type": "blendshape",
+      "config": {
+        "sync": true
+      }
+    },
+    "source": {
+      "status": "partial",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.18.7",
+      "sources": [
+        {
+          "label": "Modular Avatar: Blendshape Sync",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/blendshape-sync"
+        }
+      ],
+      "note": "MA 1.18.7 のソースで Bindings（ReferenceMesh / Blendshape / LocalBlendshape）を確認。"
+    },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01"
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    }
+  },
+  {
+    "id": "ma-world-fixed-object",
+    "name": "MA World Fixed Object",
+    "officialName": "ModularAvatarWorldFixedObject",
+    "aliases": [
+      "ワールド固定",
+      "ワールドフィックスド",
+      "置く",
+      "設置"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "constraint"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Anchor",
+    "summary": "アバターが動いても、オブジェクトをワールドのその場に残す（ワールド固定）。",
+    "beginner": "オブジェクトを「その場に置いておく」ための Modular Avatar の部品です。付けるだけで、アバターが歩いて離れてもオブジェクトはワールドに残ります。",
+    "description": "MA World Fixed Object を付けた GameObject は、アバターが動いてもワールドに対してその場に留まります。設定項目はなく、ビルド時にアバターのルートへワールド原点に固定されたオブジェクトが自動生成され、その子に移動されます。中の物の位置は Parent Constraint などで制御できます。",
+    "capabilities": [
+      "オブジェクトをワールド空間に固定する",
+      "中のオブジェクトの位置を Parent Constraint などで制御する"
+    ],
+    "examples": [
+      "床に置いたままにできる小物",
+      "魔法陣などをその場に残す演出（表示切替と組み合わせ）"
+    ],
+    "merits": [
+      "付けるだけで設定項目がない",
+      "複数付けても生成されるコンストレイントは 1 つだけで、パフォーマンスへの影響は数に関係なく同じ（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "「普段は手に付いていて、メニューでその場に置く」のような切り替えには MA Reactive Move の方が向いている"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "固定したいオブジェクト（またはその親）に MA World Fixed Object を追加する",
+      "中の物の位置を動かしたい場合は Parent Constraint などで制御する"
+    ],
+    "purposes": [
+      "world-fixed",
+      "move-position"
+    ],
+    "keywords": [
+      "ワールド固定",
+      "置く",
+      "置きたい",
+      "その場",
+      "残す",
+      "設置"
+    ],
+    "tags": [
+      "MA",
+      "ワールド固定",
+      "追従"
+    ],
+    "difficulty": 2,
+    "related": [
+      "ma-reactive-move",
+      "vrc-constraints"
+    ],
+    "alternatives": [
+      "vrc-constraints",
+      "ma-reactive-move"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: World Fixed Object",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/world-fixed-object"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-01",
+      "version": "Modular Avatar 1.19.1",
+      "sources": [
+        {
+          "label": "Modular Avatar: World Fixed Object",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/world-fixed-object"
+        }
+      ],
+      "note": "公式ドキュメントの説明（設定項目なし・ワールド原点のオブジェクト生成・コンストレイントは 1 つだけ）と照合。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-01",
+    "updatedAt": "2026-12-01",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 3
+    }
   }
 ]

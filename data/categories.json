@@ -1,12 +1,12 @@
 {
   "categories": [
-    { "id": "unity", "name": "Unity 標準機能", "short": "Unity", "description": "Unity エンジンに標準で入っている機能。アバターでは VRChat が許可したコンポーネントのみ使える。", "color": "#3b82f6", "icon": "Box" },
-    { "id": "vrchat", "name": "VRChat SDK", "short": "VRC SDK", "description": "VRChat Creator Companion で導入する公式 SDK のコンポーネントや仕組み。", "color": "#a855f7", "icon": "Sparkles" },
+    { "id": "unity", "name": "Unity 標準機能", "short": "Unity", "description": "Unity エンジンに標準で入っている機能。アバターでは VRChat が許可したコンポーネントのみ使える。", "color": "#60a5fa", "icon": "Box" },
+    { "id": "vrchat", "name": "VRChat SDK", "short": "VRC SDK", "description": "VRChat Creator Companion で導入する公式 SDK のコンポーネントや仕組み。", "color": "#c084fc", "icon": "Sparkles" },
     { "id": "ma", "name": "Modular Avatar", "short": "MA", "description": "bd_ 氏による非破壊（ビルド時に適用される）アバター改変ツール群。", "color": "#22c55e", "icon": "Puzzle" },
     { "id": "tools", "name": "制作支援ツール", "short": "Tools", "description": "テスト・メニュー作成・表情設定などを補助する Unity エディタ拡張。", "color": "#94a3b8", "icon": "Wrench" }
   ],
   "kinds": [
-    { "id": "structure", "name": "構造・階層", "color": "#64748b", "icon": "Network", "description": "オブジェクトの位置関係や親子構造" },
+    { "id": "structure", "name": "構造・階層", "color": "#a3b1c6", "icon": "Network", "description": "オブジェクトの位置関係や親子構造" },
     { "id": "animator", "name": "アニメーター", "color": "#f97316", "icon": "Clapperboard", "description": "状態の切り替えや値の変化をアニメーションで行う仕組み" },
     { "id": "parameter", "name": "パラメータ・メニュー", "color": "#eab308", "icon": "SlidersHorizontal", "description": "Expression メニューやパラメータでの操作・同期" },
     { "id": "physics", "name": "物理・揺れ", "color": "#22d3ee", "icon": "Wind", "description": "揺れもの・重力・衝突" },
