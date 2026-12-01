@@ -205,6 +205,20 @@ VRChat SDK・Unity・Modular Avatar は仕様変更があるため、各技術�
 
 ---
 
-## 5. データ保存について
+## 5. 新しい情報の定期取り込み
+
+公式の更新元を毎日チェックし、図鑑に未反映の新情報を取り込む仕組みがあります。
+
+- `data/watch.json` … 監視する公式の更新元と、取り込み済みの最新版（`lastSeen`）
+  - VRChat SDK（公式 VPM パッケージ一覧・リリースノート）、Modular Avatar / NDMF / Gesture Manager（GitHub Releases）
+  - VRChat・Modular Avatar のドキュメント目次（新しいページ = 新機能の可能性）
+- `npm run check-updates` … 新着を一覧表示（`-- --write` で取り込み済みとして記録、`-- --json` で JSON 出力）
+- `docs/UPDATE_PROCEDURE.md` … 新着を読んでデータへ反映し、検証・コミット・push するまでの手順（推測で書かない等の原則を含む）
+
+Claude デスクトップアプリの定期タスク「【毎日】ギミック図鑑の新情報取り込み」が、毎朝この手順を実行して `main` に push します（アプリが起動していない時刻の分は、次回起動時に実行されます）。監視先を増やすときは `data/watch.json` の `sources` に追加してください（`type`: `vpm` / `github` / `feed` / `links`）。
+
+---
+
+## 6. データ保存について
 
 LocalStorage のキーは `vge:v1:*` です（favorites / history / compare / gimmicks / userTechs）。ブラウザのサイトデータを消去すると消えるため、大事な編集は「データ管理 → エクスポート」で保存してください。
