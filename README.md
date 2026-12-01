@@ -7,6 +7,8 @@ Unity 標準機能・VRChat SDK・Modular Avatar・制作支援ツールにつ�
 - 各技術に動作アニメーション・操作できるデモ・仕組み図・Inspector 風の設定解説があります
 - お気に入り・閲覧履歴・比較リスト・自作の構成例はブラウザ（LocalStorage）に保存されます（アカウント不要）
 
+**公開サイト: <https://nekokronel.github.io/Krone_GimmickStudy/>**（`main` に push されると GitHub Actions で自動ビルド・公開されます。`.github/workflows/deploy-pages.yml`）
+
 > 本サイトは非公式の学習用図鑑です。VRChat・Unity・Modular Avatar などは各権利者の商標です。
 
 ---
