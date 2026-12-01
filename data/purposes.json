@@ -19,7 +19,8 @@
       { "id": "vrc-constraints", "reason": "親子関係を変えずに位置・回転を合わせられる。アバターでの推奨。" },
       { "id": "parent-child", "reason": "単にボーンの子に入れるのが一番シンプル。" },
       { "id": "ma-bone-proxy", "reason": "ビルド時に Humanoid ボーンの子へ自動で移動。配布物向け。" },
-      { "id": "ma-merge-armature", "reason": "衣装のボーンごとアバターに追従させる。" }
+      { "id": "ma-merge-armature", "reason": "衣装のボーンごとアバターに追従させる。" },
+      { "id": "ma-reactive-move", "reason": "メニューで追従先の切り替えやワールド固定を、アニメーションなしで行える（MA 1.19.0〜）。" }
     ],
     "gimmicks": ["accessory-follow", "weapon-switch"]
   },
@@ -197,7 +198,8 @@
       { "id": "transform", "reason": "位置の値そのもの。アニメーションで変える。" },
       { "id": "vrc-constraints", "reason": "別の物の位置に合わせる・ワールドに固定する。" },
       { "id": "vrc-raycast", "reason": "光線が当たった位置へ移動させる。" },
-      { "id": "animation-clip", "reason": "位置を変えるアニメーション。" }
+      { "id": "animation-clip", "reason": "位置を変えるアニメーション。" },
+      { "id": "ma-reactive-move", "reason": "アニメーションを作らず、メニューでターゲットの位置へ移動・ワールド固定を切り替えられる（MA 1.19.0〜）。" }
     ],
     "gimmicks": ["position-switch"]
   },

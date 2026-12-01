@@ -1,6 +1,6 @@
 {
   "$comment": "定期更新チェック（npm run check-updates）が参照する公式の更新元。lastSeen は図鑑に取り込み済みの最新版。--write で更新される。",
-  "lastRun": null,
+  "lastRun": "2026-12-01",
   "sources": [
     {
       "id": "vrchat-sdk-avatars",
@@ -9,28 +9,28 @@
       "url": "https://packages.vrchat.com/official?download",
       "package": "com.vrchat.avatars",
       "releaseNotes": "https://creators.vrchat.com/releases/release-{dashed}",
-      "lastSeen": "3.10.4"
+      "lastSeen": "3.10.6"
     },
     {
       "id": "vrchat-creators-releases",
       "label": "VRChat Creators リリースノート（フィード）",
       "type": "feed",
       "url": "https://creators.vrchat.com/releases/atom.xml",
-      "lastSeen": null
+      "lastSeen": "https://creators.vrchat.com/releases/release-3-10-6"
     },
     {
       "id": "modular-avatar",
       "label": "Modular Avatar",
       "type": "github",
       "repo": "bdunderscore/modular-avatar",
-      "lastSeen": "1.18.7"
+      "lastSeen": "1.19.1"
     },
     {
       "id": "ndmf",
       "label": "NDMF",
       "type": "github",
       "repo": "bdunderscore/ndmf",
-      "lastSeen": null
+      "lastSeen": "1.15.1"
     },
     {
       "id": "vrchat-docs-avatar-components",
@@ -38,7 +38,25 @@
       "type": "links",
       "url": "https://creators.vrchat.com/avatars/",
       "prefix": "https://creators.vrchat.com/avatars/",
-      "lastSeen": null
+      "lastSeen": [
+        "https://creators.vrchat.com/avatars/animator-parameters",
+        "https://creators.vrchat.com/avatars/avatar-components",
+        "https://creators.vrchat.com/avatars/avatar-impostors",
+        "https://creators.vrchat.com/avatars/avatar-optimizing-tips",
+        "https://creators.vrchat.com/avatars/avatar-performance-ranking-system",
+        "https://creators.vrchat.com/avatars/avatar-quality-guidelines",
+        "https://creators.vrchat.com/avatars/avatar-scaling",
+        "https://creators.vrchat.com/avatars/avatar-size-limits",
+        "https://creators.vrchat.com/avatars/creating-your-first-avatar",
+        "https://creators.vrchat.com/avatars/expression-menu-and-controls",
+        "https://creators.vrchat.com/avatars/face-tracking",
+        "https://creators.vrchat.com/avatars/per-platform-avatar-overrides",
+        "https://creators.vrchat.com/avatars/playable-layers",
+        "https://creators.vrchat.com/avatars/rig-requirements",
+        "https://creators.vrchat.com/avatars/shader-fallback-system",
+        "https://creators.vrchat.com/avatars/state-behaviors",
+        "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      ]
     },
     {
       "id": "vrchat-docs-common-components",
@@ -46,7 +64,11 @@
       "type": "links",
       "url": "https://creators.vrchat.com/common-components/",
       "prefix": "https://creators.vrchat.com/common-components/",
-      "lastSeen": null
+      "lastSeen": [
+        "https://creators.vrchat.com/common-components/constraints",
+        "https://creators.vrchat.com/common-components/contacts",
+        "https://creators.vrchat.com/common-components/physbones"
+      ]
     },
     {
       "id": "ma-docs-reference",
@@ -54,7 +76,39 @@
       "type": "links",
       "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature",
       "prefix": "https://modular-avatar.nadena.dev/ja/docs/reference",
-      "lastSeen": null
+      "lastSeen": [
+        "https://modular-avatar.nadena.dev/ja/docs/reference",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/blendshape-sync",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/bone-proxy",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/convert-constraints",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/floor-adjuster",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/global-collider",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/menu-group",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/menu-install-target",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/menu-installer",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/menu-item",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/merge-animator",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/merge-blend-tree",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/mesh-settings",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/mmd-layer-control",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/move-independently",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/move-to",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/outfit-root",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/parameters",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/physbone-blocker",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/platform-filter",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/reaction",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/remove-vertex-color",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/rename-vrchat-collision-tags",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/replace-object",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/scale-adjuster",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/sync-parameter-sequence",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/visible-head-accessory",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/vrchat-settings",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/world-fixed-object",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/world-scale-object"
+      ]
     },
     {
       "id": "gesture-manager",
