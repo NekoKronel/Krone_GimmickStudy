@@ -153,12 +153,29 @@
       "note": "標準コライダーの仕様、Face Tracking 欄、Playable Layers 枠の検証警告（3.10.6）を公式で確認。その他の項目は一般的な知識に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "アバターの「基本設定」をまとめる VRChat の必須部品です。視点の位置・口パク・メニュー・ギミック用の Animator などを、ここに登録します。",
+    "merits": [
+      "アバターの設定を 1 か所で管理できる",
+      "標準のコライダー（手・頭など）が自動で用意され、Contact や PhysBone で使える"
+    ],
+    "demerits": [
+      "項目が多く、最初はどこを設定すればよいか迷いやすい"
+    ],
+    "limitations": [
+      "1 つのアバターに 1 つだけ付ける（アバターのルートに付ける）"
+    ],
+    "setupSteps": [
+      "アバターのルート（一番上のオブジェクト）に VRC Avatar Descriptor を追加する",
+      "View Position（視点の位置）を目の間に合わせる",
+      "Lip Sync（口パク）を設定する",
+      "必要に応じて Playable Layers と Expressions（メニュー・パラメータ）を設定する（MA を使う場合は自動で統合される）"
+    ]
   },
   {
     "id": "vrc-physbone",
@@ -552,7 +569,7 @@
       "note": "コンポーネントの存在と標準コライダーとの関係を確認。グローバルコライダーの Allow Self / Allow Others はリリースノートで確認（ドキュメント側の記載・既定値は未確認）。その他の個別設定名は要確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -567,6 +584,17 @@
     "misconceptions": [
       "コライダーを置いただけでは効かない（PhysBone の Colliders に登録が必要）",
       "髪が顔に刺さる程度の問題なら、コライダーより Limits の方が軽く確実なことが多い"
+    ],
+    "merits": [
+      "揺れものが体にめり込むのを防げる",
+      "球・カプセル・平面から形を選べる"
+    ],
+    "demerits": [
+      "コライダーの数や衝突チェックの数はパフォーマンスランクの評価対象"
+    ],
+    "limitations": [
+      "PhysBone 側の Colliders リストに登録したものにしか効かない",
+      "Unity の Collider や Rigidbody とは別の仕組みで、互いに反応しない"
     ]
   },
   {
@@ -722,7 +750,7 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -754,6 +782,11 @@
       "Contact は「触れた」ことを検知してパラメータを変えるだけで、相手の HP を減らす・吹き飛ばすといったダメージやゲームの攻撃判定の仕組みはない",
       "Sender を当てても、相手が対応する Receiver を設定していなければ相手側には何も起きない",
       "Unity の Collider / Rigidbody とは別の仕組みで、互いに反応しない"
+    ],
+    "limitations": [
+      "形は球・カプセル・ボックスのみで、大きさは最大半径 3m・最大幅 6m（公式）",
+      "Collision Tags は最大 16 個で、大文字・小文字を区別する（公式）",
+      "Sender 自体はパラメータを持たず、何も起こさない"
     ]
   },
   {
@@ -974,7 +1007,7 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -1007,6 +1040,11 @@
       "変わるのは Receiver を持つアバター自身のパラメータだけで、相手に何かを起こす仕組みではない",
       "パラメータを Animator 側に作らないと、検知しても何も起きない",
       "OnEnter は 1 フレームだけ値が入るため、そのまま表示切替に使うと一瞬で戻ってしまう"
+    ],
+    "limitations": [
+      "Receiver Type は Constant / OnEnter / Proximity の 3 種類（公式）",
+      "Proximity では Float パラメータが必要（公式）",
+      "変えられるのは Receiver を持つアバター自身のパラメータだけ"
     ]
   },
   {
@@ -1187,7 +1225,7 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 3,
@@ -1217,6 +1255,10 @@
       "物理的に「掴む」機能ではなく、指定した場所に合わせて動かすだけ",
       "Freeze To World は確実なワールド位置固定を保証するものではない（公式の注記）",
       "Target Transform はアニメーションで変更できない"
+    ],
+    "limitations": [
+      "Target Transform はアニメーションで変更できない（公式）",
+      "Freeze To World は、ワールド空間の特定の位置への配置を保証する方法ではない（公式）"
     ]
   },
   {
@@ -1326,12 +1368,30 @@
       "note": "最大 32 ボーン・最大 16 コンポーネント、Apply Condition、Global Scale Factor を公式ページと照合。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 2
-    }
+    },
+    "beginner": "自分の一人称視点で、頭に付いている髪などを見えるようにしたり、逆に邪魔な物を隠したりする VRChat の部品です。ミラーや他の人からの見た目は変わりません。",
+    "merits": [
+      "自分の視点で前髪や耳を見えるようにできる",
+      "頭の子ではないフードなどを、一人称視点で隠せる"
+    ],
+    "demerits": [
+      "見えるようにした髪などが視界をふさぐことがある（メニューで切り替えられるようにするのが推奨。公式）"
+    ],
+    "limitations": [
+      "1 つのコンポーネントで指定できるボーンは最大 32、アバター全体で最大 16 個まで（公式）",
+      "自分の一人称視点の見た目だけが対象で、ミラーや他の人からの見た目は変わらない（公式）"
+    ],
+    "setupSteps": [
+      "アバター内のオブジェクトに VRC Head Chop を追加する",
+      "Target Bones に見せたいボーン（前髪の根元など）を追加し、Scale Factor を 1 にする",
+      "VR のときだけ見せたい場合は Apply Condition を VR only にする",
+      "VRChat 上の一人称視点で見え方を確認する"
+    ]
   },
   {
     "id": "vrc-raycast",
@@ -1522,7 +1582,7 @@
       "note": "全プロパティ・パラメータ仕様・Version 1.1 の差分・上限 80 を公式ページと照合。無効化時の挙動（3.10.5）と Version 1.1 の追加（3.10.6）はリリースノートで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
@@ -1531,6 +1591,23 @@
     "beginner": "アバターから見えない光線を飛ばして、当たった場所を調べる VRChat 公式の部品です。当たった位置にオブジェクトを移動させたり、当たったかどうか・距離をパラメータで受け取ったりできます。",
     "misconceptions": [
       "レイ自体は見えない。見せたい場合は Line Renderer などを別に用意する"
+    ],
+    "merits": [
+      "スクリプトなしで、光線の当たり判定と距離を取得できる",
+      "当たった位置にオブジェクトを自動で移動できる"
+    ],
+    "demerits": [
+      "VRC Raycast と FinalIK のコンポーネントは合計で 1 アバター 80 個まで（公式）"
+    ],
+    "limitations": [
+      "光線自体は見えない（見せたい場合は Line Renderer などを別に用意する）",
+      "当たる相手は Collision Mode で選んだレイヤー（ワールド・プレイヤーなど）のみ（公式）"
+    ],
+    "setupSteps": [
+      "光線を飛ばす位置のオブジェクトに VRC Raycast を追加する",
+      "Raycast Direction（向き）と Distance（最大距離）を設定する",
+      "当たった位置に置きたいオブジェクトを Result Transform に設定する",
+      "Parameter に名前を入れ、{名前}_Hit などのパラメータを Animator で使う"
     ]
   },
   {
@@ -1603,12 +1680,19 @@
       "note": "許可コンポーネント一覧への掲載のみ確認。アバター上での挙動や設定項目は未照合。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 4,
       "application": 4
-    }
+    },
+    "beginner": "プレイヤーを決まった位置に座らせる（固定する）ための VRChat の部品です。アバターに付けると、他の人がそこに座れるようになります。",
+    "merits": [
+      "肩車や乗り物のような、他の人を乗せるギミックが作れる"
+    ],
+    "demerits": [
+      "他の人を巻き込む仕組みのため、迷惑にならない配慮が必要"
+    ]
   },
   {
     "id": "expressions-menu",
@@ -1771,7 +1855,7 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -1786,6 +1870,17 @@
     "misconceptions": [
       "メニューを作っただけでは何も動かない（パラメータを見て動く Animator が必要）",
       "Button は押している間だけ ON になるボタンではない（押すと一定時間値が入り、自動で戻る）"
+    ],
+    "merits": [
+      "ゲーム内の円形メニューから、ギミックを直感的に操作できる",
+      "Toggle・Button・Radial など目的に合った操作方法を選べる"
+    ],
+    "demerits": [
+      "メニューアセットを直接編集する必要がある（MA Menu Item なら Hierarchy で組み立てられる）"
+    ],
+    "limitations": [
+      "メニューは値を変えるだけで、見た目の変化は Animator 側で作る必要がある",
+      "Radial Puppet は 0〜1、Two Axis Puppet は -1〜1 の範囲（公式）"
     ]
   },
   {
@@ -1932,7 +2027,7 @@
       "note": "型ごとの範囲・既定 8bit、同期上限 256 bit・総数 8192、Show Advanced Options（ビット幅・符号）、補間（Lerp）、PC/Quest 間の対応付けを公式ページとリリースノートで確認。Lerp Duration の UI 上の名称・単位はリリースノートの表記に基づき、ドキュメント側では未確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 2,
@@ -1949,6 +2044,16 @@
       "Animator Parameters とは別物。両方に同じ名前で作る必要がある",
       "Contact Receiver や PhysBone が書き込むパラメータは、ここに登録しなくても動く",
       "同期できる量には上限があり、使用量は Inspector に表示される"
+    ],
+    "merits": [
+      "値を他の人と同期したり、アバターを替えても保存したりできる"
+    ],
+    "demerits": [
+      "Animator 側と名前・型を揃える必要があり、手作業だと間違えやすい"
+    ],
+    "limitations": [
+      "同期できるのは合計 256 bit まで、パラメータの総数は 8192 まで（公式）",
+      "同期できる型は Bool / Int / Float のみ（Trigger は不可）"
     ]
   },
   {
@@ -2067,12 +2172,27 @@
       "note": "公式ページの存在を確認。各レイヤーの役割は一般的な知識に基づく（本文は公式ページでの再確認を推奨）。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 4
-    }
+    },
+    "beginner": "VRChat がアバターで同時に動かす、役割ごとの Animator の「置き場所」です。歩き方は Base、手の形は Gesture、エモートは Action、ギミックの多くは FX、のように分かれています。",
+    "merits": [
+      "役割ごとに Animator を分けられ、整理しやすい"
+    ],
+    "demerits": [
+      "どのレイヤーに何を置くかを理解していないと、動かない・競合するといった問題が起きやすい"
+    ],
+    "limitations": [
+      "各レイヤーの役割は決まっていて、置き場所を間違えると意図どおりに動かないことがある"
+    ],
+    "setupSteps": [
+      "VRC Avatar Descriptor の Playable Layers で「Customize」を押す",
+      "使うレイヤー（多くは FX）に自分の Animator Controller を設定する",
+      "MA Merge Animator を使う場合は、ここを直接編集しなくてよい"
+    ]
   },
   {
     "id": "fx-layer",
@@ -2160,7 +2280,7 @@
       "note": "公式ページの存在を確認。役割の説明は一般的な知識に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
@@ -2169,6 +2289,20 @@
     "beginner": "アバターのギミックの大部分（表示切替・表情・色変え・エフェクトの ON/OFF）を動かすための、Animator の置き場所です。",
     "misconceptions": [
       "FX レイヤーにコントローラーを登録しただけでは、メニューから操作できない（Expressions Menu / Parameters も必要）"
+    ],
+    "merits": [
+      "表示切替・表情・色変え・エフェクトなど、ほとんどのギミックをここで動かせる"
+    ],
+    "demerits": [
+      "ギミックが増えるとレイヤーが多くなり、管理が大変になる（MA Merge Animator で分けて管理できる）"
+    ],
+    "limitations": [
+      "FX にコントローラーを登録しただけでは、メニューから操作できない（Expressions Menu / Parameters も必要）"
+    ],
+    "setupSteps": [
+      "Animator Controller を作り、ギミック用のレイヤーとパラメータを用意する",
+      "VRC Avatar Descriptor の Playable Layers で FX に設定する（または MA Merge Animator で統合する）",
+      "メニューから操作する場合は、Expressions Menu と Expression Parameters も設定する"
     ]
   },
   {
@@ -2255,12 +2389,27 @@
       "note": "公式ページの存在を確認。説明は一般的な知識に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 3
-    }
+    },
+    "beginner": "ハンドサイン（手の形）を動かすための Animator の置き場所です。手の形に合わせて表情を変えるギミックでは、表情自体は FX レイヤーで動かすのが一般的です。",
+    "merits": [
+      "ハンドサインごとに手の形を切り替えられる"
+    ],
+    "demerits": [
+      "アバターマスクの設定を誤ると、手以外の部分まで動かしてしまう"
+    ],
+    "limitations": [
+      "表情（シェイプキー）の切り替えは、一般に Gesture ではなく FX で行う"
+    ],
+    "setupSteps": [
+      "VRC Avatar Descriptor の Playable Layers で Gesture に Animator Controller を設定する",
+      "GestureLeft / GestureRight パラメータで手の形のステートを切り替える",
+      "表情も変えたい場合は、FX レイヤーで同じパラメータを使って表情を切り替える"
+    ]
   },
   {
     "id": "vrc-parameter-driver",
@@ -2366,7 +2515,7 @@
       "note": "SDK 3.10.4 に VRCAvatarParameterDriver クラスが存在することを確認。動作種別の詳細は公式ページで再確認を推奨。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 4,
       "setup": 3,
@@ -2375,6 +2524,22 @@
     "beginner": "Animator の状態（ステート）に入ったときに、別のパラメータの値を自動で書き換える機能です。「衣装 A を着たら衣装 B を脱ぐ」のような連動に使います。",
     "misconceptions": [
       "同期パラメータを書き換えるときは Local Only を ON にし、持ち主の画面だけで実行するのが基本（全員の画面で実行されると結果が食い違うことがある）"
+    ],
+    "merits": [
+      "ステートに入ったときに、別のパラメータを自動で書き換えられる",
+      "排他制御・ランダム・値のコピーなどが Animator だけで作れる"
+    ],
+    "demerits": [
+      "ループする遷移に入れると、意図せず何度も実行されることがある"
+    ],
+    "limitations": [
+      "実行されるのはステートに入ったときだけ",
+      "同期パラメータを書き換える場合、Local Only を OFF にすると全員の画面で実行されて結果が食い違うことがある"
+    ],
+    "setupSteps": [
+      "Animator のステートを選び、Inspector で Add Behaviour → VRC Avatar Parameter Driver を追加する",
+      "書き換えるパラメータと種類（Set / Add / Random / Copy）、値を設定する",
+      "同期パラメータを書き換える場合は Local Only を ON にする"
     ]
   },
   {
@@ -2457,12 +2622,27 @@
       "note": "SDK 3.10.4 に VRCAnimatorTrackingControl クラスが存在することを確認。部位一覧は公式ページで再確認を推奨。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 4
-    }
+    },
+    "beginner": "頭・手・足・目・口などの部位ごとに、実際の体の動き（トラッキング）を使うか、アニメーションで動かすかを切り替える仕組みです。座りポーズやエモート中に体を固定するときなどに使います。",
+    "merits": [
+      "エモートやポーズの間だけ、部位をアニメーションで固定できる"
+    ],
+    "demerits": [
+      "Animation に切り替えたまま戻し忘れると、体が動かなくなる"
+    ],
+    "limitations": [
+      "ステートに入ったときに切り替わるだけで、元に戻すには別のステートで Tracking に戻す必要がある"
+    ],
+    "setupSteps": [
+      "Animator のステートに Add Behaviour → VRC Animator Tracking Control を追加する",
+      "固定したい部位を Animation に、その他は No Change にする",
+      "ポーズが終わったステートで、同じ部位を Tracking に戻す"
+    ]
   },
   {
     "id": "vrc-face-tracking",
@@ -2629,11 +2809,26 @@
       "note": "設定項目・同期方式・上限値・パフォーマンス統計を公式ページとリリースノートで照合。環境欄は公式ページに記載のある入力手段（デスクトップ PC・Android）のみ記載。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 4,
       "application": 4
-    }
+    },
+    "beginner": "フェイストラッキングに対応した機器を使っている人の、目・口・眉などの動きを、アバターのシェイプキーに反映する VRChat 標準の機能です（SDK 3.10.6 以降）。",
+    "merits": [
+      "外部ツールを使わずに、VRChat 標準機能でフェイストラッキングに対応できる",
+      "トラッキングの同期は、自分で使える同期パラメータの容量を消費しない（公式）"
+    ],
+    "demerits": [
+      "シェイプキー名を完全一致で対応付ける必要があり、準備が大変",
+      "同期は距離によって精度が下がる方式（公式）"
+    ],
+    "setupSteps": [
+      "VRC Avatar Descriptor の Face Tracking 欄で機能を有効にする",
+      "Face Tracking Meshes に、シェイプキーを動かすメッシュを登録する",
+      "Blendshapes Sets で、トラッキングのキーとシェイプキー名を対応付ける",
+      "詳しい設定（Parameter Behaviors・Viseme Dampen など）は公式ドキュメントを参照する"
+    ]
   }
 ]

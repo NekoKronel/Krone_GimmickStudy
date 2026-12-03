@@ -123,13 +123,24 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
       "application": 2
     },
-    "beginner": "オブジェクトの「どこに・どの向きで・どの大きさで」あるかを表す情報です。どんなオブジェクトにも必ず付いています。"
+    "beginner": "オブジェクトの「どこに・どの向きで・どの大きさで」あるかを表す情報です。どんなオブジェクトにも必ず付いています。",
+    "merits": [
+      "すべてのオブジェクトにあり、位置・回転・大きさを直接指定できる",
+      "アニメーションやコンストレイントで動かす対象になる"
+    ],
+    "demerits": [
+      "Inspector の値は親から見た値（ローカル）なので、親が回転・拡大していると直感とずれることがある"
+    ],
+    "setupSteps": [
+      "Hierarchy で対象のオブジェクトを選ぶ",
+      "Inspector の Transform で Position / Rotation / Scale を入力するか、Scene ビューの移動・回転・拡大ツールで調整する"
+    ]
   },
   {
     "id": "gameobject",
@@ -226,13 +237,28 @@
       "note": "公式マニュアルの存在を確認。解説文は一般的な Unity の仕様に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
       "application": 2
     },
-    "beginner": "シーンに置かれる「物」の単位です。チェックボックス（Active）を OFF にすると、その物と中身がまるごと消えたように無効になります。表示・非表示ギミックの基本です。"
+    "beginner": "シーンに置かれる「物」の単位です。チェックボックス（Active）を OFF にすると、その物と中身がまるごと消えたように無効になります。表示・非表示ギミックの基本です。",
+    "merits": [
+      "チェックボックス 1 つで、子孫ごと表示・機能をまとめて止められる",
+      "アニメーションで Active を切り替えるだけで表示切替ギミックになる"
+    ],
+    "demerits": [
+      "OFF にすると中の PhysBone・Contact・パーティクルなども止まる（意図しない停止に注意）"
+    ],
+    "limitations": [
+      "GameObject 自体には見た目や動きはなく、付けたコンポーネントによって働きが決まる"
+    ],
+    "setupSteps": [
+      "Hierarchy で右クリック → Create Empty などで作成する",
+      "必要なコンポーネントを Add Component で追加する",
+      "表示切替に使う場合は、名前左のチェックボックス（Active）をアニメーションで切り替える"
+    ]
   },
   {
     "id": "parent-child",
@@ -625,7 +651,7 @@
       "note": "公式マニュアルの存在を確認。解説は一般的な仕様に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -640,6 +666,14 @@
     ],
     "misconceptions": [
       "クリップはオブジェクトを名前と階層（パス）で指定しているため、後から名前や親を変えると動かなくなる（Missing 表示）"
+    ],
+    "merits": [
+      "表示・位置・シェイプキー・マテリアル・コンポーネントの有効/無効など、多くの値を記録できる",
+      "1 フレームのクリップで ON/OFF の状態を表せる"
+    ],
+    "demerits": [
+      "オブジェクトの名前や階層を変えるとリンクが切れる",
+      "Write Defaults の設定によって、記録していない値の扱いが変わる"
     ]
   },
   {
@@ -760,7 +794,7 @@
       "note": "公式マニュアルの存在を確認。解説は一般的な仕様に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
@@ -776,6 +810,17 @@
     "misconceptions": [
       "Write Defaults の ON/OFF がステートごとに混在していると、OFF にしたはずの物が残るなどの不具合が起きやすい",
       "Has Exit Time が ON のままだと、条件を満たしてもクリップの再生が終わるまで切り替わらない"
+    ],
+    "merits": [
+      "条件付きの切り替えを図で表現でき、複雑なギミックも組める",
+      "レイヤーで複数のギミックを並行して動かせる"
+    ],
+    "demerits": [
+      "ステートや遷移が増えると図が読みにくくなる",
+      "Write Defaults・Has Exit Time など、挙動を左右する設定が多い"
+    ],
+    "limitations": [
+      "自分で計算処理を書くことはできず、遷移条件と State Behaviour（Parameter Driver など）で表現する"
     ]
   },
   {
@@ -888,7 +933,7 @@
       "note": "公式ページの存在を確認。Trigger の同期可否などは公式ページでの再確認を推奨。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -898,6 +943,22 @@
     "misconceptions": [
       "Animator Parameters と Expression Parameters は別物。Expression Parameters はメニュー操作・同期・保存のための一覧で、同じ名前・同じ型のパラメータを Animator 側にも作る必要がある",
       "Trigger 型は VRChat の同期パラメータとして使えない"
+    ],
+    "merits": [
+      "メニュー・Contact・PhysBone・Raycast など、色々な入力を同じ仕組みで Animator に伝えられる",
+      "VRChat が値を入れてくれるビルトインパラメータ（ハンドサインなど）も使える"
+    ],
+    "demerits": [
+      "名前の大文字・小文字の違いや型の違いで、気づきにくい不具合になりやすい"
+    ],
+    "limitations": [
+      "Animator Parameters を作っただけでは他の人に同期されない（Expression Parameters への登録が必要）",
+      "Trigger 型は VRChat の同期パラメータとして使えない"
+    ],
+    "setupSteps": [
+      "Animator ウィンドウ左上の Parameters タブで + を押して型（Bool / Int / Float）を選ぶ",
+      "名前を付ける（メニューや Contact の Parameter 名と完全に一致させる）",
+      "メニューで操作・同期する場合は、同じ名前・型で Expression Parameters にも登録する"
     ]
   },
   {
@@ -1001,12 +1062,29 @@
       "note": "公式マニュアルの存在を確認。解説は一般的な仕様に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 4
-    }
+    },
+    "beginner": "Float（小数）のパラメータの値に応じて、複数のアニメーションを割合で混ぜる仕組みです。ラジアルメニューで尻尾の長さや色をなめらかに変えるときなどに使います。",
+    "merits": [
+      "0〜1 の値で中間の状態をなめらかに作れる",
+      "複数のトグルを 1 つのレイヤーにまとめて、レイヤー数を減らす使い方もある"
+    ],
+    "demerits": [
+      "仕組みが分かりにくく、設定を間違えると意図しない混ざり方になる",
+      "Direct Blend Tree は Write Defaults の扱いに注意が必要"
+    ],
+    "limitations": [
+      "混ぜられるのは用意したアニメーションの「間」の状態だけで、存在しない形は作れない"
+    ],
+    "setupSteps": [
+      "Animator ウィンドウで右クリック → Create State → From New Blend Tree",
+      "Blend Tree を開き、Blend Type（1D など）と Parameter（Float）を設定する",
+      "Motion を追加し、それぞれのクリップと Threshold（そのクリップが 100% になる値）を設定する"
+    ]
   },
   {
     "id": "rigidbody",
@@ -1126,12 +1204,25 @@
       "note": "許可コンポーネント一覧に掲載されていることを確認。Android の可否詳細は未照合。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 4
-    }
+    },
+    "beginner": "オブジェクトを重力で落としたり、ぶつかって跳ね返らせたりする「物理演算」を有効にする部品です。",
+    "merits": [
+      "重力・衝突などのリアルな動きを自動で計算してくれる"
+    ],
+    "demerits": [
+      "動きは各プレイヤーの画面で別々に計算され、同期されない",
+      "揺れもの用途なら VRC PhysBone の方が扱いやすい"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Collider と Rigidbody を追加する",
+      "Mass（質量）・Use Gravity・Drag（空気抵抗）を設定する",
+      "床など、ぶつかる相手にも Collider を用意する"
+    ]
   },
   {
     "id": "collider",
@@ -1233,12 +1324,23 @@
       "note": "許可コンポーネント一覧に掲載されていることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "物理演算で使う「当たり判定の形」です。Rigidbody の物体が床で止まったり、パーティクルがぶつかったりするのに使います。",
+    "merits": [
+      "箱・球・カプセルなど簡単な形で当たり判定を作れる"
+    ],
+    "demerits": [
+      "アバターではスクリプトが使えないため、「当たったら何かする」ギミックには使いにくい（VRC Contact を使う）"
+    ],
+    "setupSteps": [
+      "オブジェクトに Box / Sphere / Capsule Collider を追加する",
+      "Center と Size / Radius で判定の大きさを合わせる"
+    ]
   },
   {
     "id": "trigger",
@@ -1317,12 +1419,23 @@
       "note": "公式マニュアルの存在を確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "Collider を「通り抜けるけど、入ったことは分かる」判定にする設定です。ワールドのギミックでよく使いますが、アバターでは主に Contact で代わりに実現します。",
+    "merits": [
+      "物体を止めずに「範囲に入った」ことを判定できる（スクリプトで受け取る場合）"
+    ],
+    "demerits": [
+      "アバターでは判定結果を Animator に渡す手段がないため、ほとんど使い道がない"
+    ],
+    "setupSteps": [
+      "Collider の Is Trigger にチェックを入れる",
+      "アバターで接触を検知したい場合は、代わりに VRC Contact Receiver を使う"
+    ]
   },
   {
     "id": "joint",
@@ -1425,12 +1538,25 @@
       "note": "許可コンポーネント一覧に Joints が掲載されていることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 4,
       "application": 4
-    }
+    },
+    "beginner": "2 つの物理オブジェクト（Rigidbody）を、関節やバネのようにつなぐ部品です。振り子のような動きを作れます。",
+    "merits": [
+      "振り子・ヒンジ・バネなど、PhysBone とは違う物理的な動きを作れる"
+    ],
+    "demerits": [
+      "設定が難しく、動きが暴れやすい",
+      "動きは同期されない"
+    ],
+    "setupSteps": [
+      "つなぐ 2 つのオブジェクトにそれぞれ Rigidbody と Collider を追加する",
+      "片方に Hinge Joint などを追加し、Connected Body にもう一方の Rigidbody を設定する",
+      "Anchor（関節の位置）や Spring などを調整する"
+    ]
   },
   {
     "id": "constraint",
@@ -1551,12 +1677,29 @@
       "note": "『アバター上の Unity Constraint は読み込み時に VRC Constraint に自動変換される』『VRC の使用を推奨』を公式ページで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 3,
       "application": 3
-    }
+    },
+    "beginner": "あるオブジェクトを、別のオブジェクトの位置や向きに「くっつける」仕組みの Unity 標準版です。アバターでは VRChat 版（VRC Constraints）を使うのが推奨です。",
+    "merits": [
+      "親子関係を変えずに追従させられる",
+      "複数の追従先の Weight を切り替えて持ち替えができる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Parent / Position などの Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "parent-constraint",
@@ -1666,12 +1809,29 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 3,
       "application": 3
-    }
+    },
+    "beginner": "あるオブジェクトを、別のオブジェクトの「子」になったかのように、位置と向きの両方を追従させる仕組みです（Unity 標準版）。",
+    "merits": [
+      "位置と回転をまとめて追従できる",
+      "追従先を複数登録し、Weight で持ち替えができる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Parent Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "position-constraint",
@@ -1764,12 +1924,29 @@
       "note": "VRC 側に同等の VRCPositionConstraint があることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "位置だけを別のオブジェクトに合わせる仕組みです。向きはそのままでついてきてほしい物に使います（Unity 標準版）。",
+    "merits": [
+      "向きを変えずに位置だけ追従できる",
+      "軸ごとに追従の ON/OFF を選べる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Position Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "rotation-constraint",
@@ -1863,12 +2040,29 @@
       "note": "VRC 側に同等の VRCRotationConstraint があることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "向き（回転）だけを別のオブジェクトに合わせる仕組みです（Unity 標準版）。",
+    "merits": [
+      "位置を変えずに回転だけを追従できる",
+      "Weight で回転を一部だけ伝えることもできる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Rotation Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "scale-constraint",
@@ -1943,12 +2137,28 @@
       "note": "VRC 側に同等の VRCScaleConstraint があることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 2
-    }
+    },
+    "beginner": "大きさを別のオブジェクトに合わせる仕組みです（Unity 標準版）。",
+    "merits": [
+      "他のオブジェクトの拡大縮小に連動させられる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Scale Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "aim-constraint",
@@ -2051,12 +2261,29 @@
       "note": "VRC 側に同等の VRCAimConstraint があることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 3
-    }
+    },
+    "beginner": "オブジェクトが、指定した相手の方向を向き続けるようにする仕組みです（Unity 標準版）。",
+    "merits": [
+      "相手を狙う・見つめる動きを簡単に作れる",
+      "前方向の軸を自由に選べる"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Aim Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "lookat-constraint",
@@ -2133,12 +2360,28 @@
       "note": "VRC 側の VRCLookAtConstraint が『+Z 軸を Source に向ける簡易版 Aim』であることを公式で確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 2
-    }
+    },
+    "beginner": "オブジェクトの前（+Z 方向）が、指定した相手を向き続けるようにする、Aim Constraint の簡易版です（Unity 標準版）。",
+    "merits": [
+      "設定が少なく手軽"
+    ],
+    "demerits": [
+      "VRChat のアバターでは、読み込み時に VRC Constraints へ自動変換される（公式）。最初から VRC Constraints を使う方が挙動とパフォーマンスランクが正確"
+    ],
+    "limitations": [
+      "物理的に掴む・ぶつかるといった機能はなく、指定した Source に合わせて動かすだけ"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに Look At Constraint を追加する（アバターでは同じ種類の VRC 版を推奨）",
+      "Sources に追従先のオブジェクトを登録し、Weight を設定する",
+      "現在の位置関係を保ちたい場合は、オフセットを記録してから有効化する（操作は公式マニュアル参照）",
+      "Is Active と Weight を確認し、Scene ビューで動きを確かめる"
+    ]
   },
   {
     "id": "particle-system",
@@ -2462,7 +2705,7 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 2,
@@ -2477,6 +2720,18 @@
     ],
     "misconceptions": [
       "Trail は描画だけで、当たり判定はない（当たりを検知したいなら Contact Sender を併用する）"
+    ],
+    "merits": [
+      "付けるだけで動いた跡に帯が描かれる",
+      "Emitting をアニメーションで切り替えて、必要なときだけ軌跡を出せる"
+    ],
+    "demerits": [
+      "Time を長くすると頂点が増えて重くなる",
+      "Trail Renderer の数はパフォーマンスランクの評価対象"
+    ],
+    "limitations": [
+      "見た目の描画だけで、当たり判定はない",
+      "アニメーションで動かさない限り、軌跡の形は自由に描けない"
     ]
   },
   {
@@ -2574,12 +2829,25 @@
       "note": "許可コンポーネント一覧に LineRenderer が掲載されていることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "指定した点と点を結んで線を描く部品です。ビームや魔法陣の線などに使います。",
+    "merits": [
+      "点を並べるだけでビームや線の演出が作れる"
+    ],
+    "demerits": [
+      "アバターではスクリプトが使えないため、点の位置を動的に動かしにくい"
+    ],
+    "setupSteps": [
+      "オブジェクトに Line Renderer を追加する",
+      "Positions に線が通る点の座標を入力する",
+      "Width（太さ）・色・マテリアルを設定する",
+      "オブジェクトと一緒に動かしたい場合は Use World Space を OFF にする"
+    ]
   },
   {
     "id": "audiosource",
@@ -2699,7 +2967,7 @@
       "note": "許可コンポーネント一覧に AudioSource（VRCSpatialAudioSource 併用の注記あり）が掲載されていることを確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 2,
@@ -2708,6 +2976,23 @@
     "beginner": "音を鳴らすスピーカーの役割をする部品です。オブジェクトを ON にした瞬間に鳴らすのが一般的な使い方です。",
     "misconceptions": [
       "見る側の設定でアバターの音が聞こえない（ミュートされている）場合がある"
+    ],
+    "merits": [
+      "オブジェクトを ON にするだけで音を鳴らせる",
+      "距離による減衰（3D サウンド）を付けられる"
+    ],
+    "demerits": [
+      "AudioSource の数はパフォーマンスランクの評価対象",
+      "大きな音は周りの迷惑になりやすい"
+    ],
+    "limitations": [
+      "見る側がアバターの音をミュートしていると聞こえない"
+    ],
+    "setupSteps": [
+      "音を鳴らしたい位置にオブジェクトを作り、AudioSource を追加する",
+      "AudioClip に音声ファイルを設定し、Play On Awake を ON にする",
+      "普段はオブジェクトを OFF にしておき、アニメーションで ON にして鳴らす",
+      "Volume と Spatial Blend（距離で減衰させるか）を調整する"
     ]
   },
   {
@@ -2785,12 +3070,22 @@
       "note": "『カスタムスクリプトは動作しない』『レイキャストには VRCRaycast を推奨』を公式ページで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 4,
       "application": 4
-    }
+    },
+    "beginner": "見えない光線を飛ばして、当たった物を調べる「スクリプト用の機能」です。アバターではスクリプトが使えないため、代わりに VRC Raycast を使います。",
+    "merits": [
+      "（ワールドの Udon などで）視線の先や地面までの距離を調べられる"
+    ],
+    "demerits": [
+      "アバターでは使えない"
+    ],
+    "setupSteps": [
+      "アバターで光線の当たりを調べたい場合は、VRC Raycast コンポーネントを使う"
+    ]
   },
   {
     "id": "material",
@@ -2893,7 +3188,7 @@
       "note": "Android でのシェーダー制限を公式ページで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
@@ -2907,6 +3202,17 @@
     ],
     "misconceptions": [
       "Android（Quest）では使えるシェーダーが VRChat 提供のものに限られる"
+    ],
+    "merits": [
+      "色・質感・発光などの見た目をまとめて管理できる",
+      "アニメーションでプロパティの値を変えるだけで色変えギミックになる"
+    ],
+    "demerits": [
+      "プロパティ名がシェーダーごとに違い、アニメーションを作るときに迷いやすい",
+      "マテリアル数はパフォーマンスランクの評価対象"
+    ],
+    "limitations": [
+      "Android（Quest）では VRChat 提供のシェーダーしか使えないため、PC 用の見た目をそのまま使えない"
     ]
   },
   {
@@ -2987,12 +3293,29 @@
       "note": "Android ではSDK同梱シェーダーのみ使用可能であることを公式で確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 3,
       "setup": 3,
       "application": 4
-    }
+    },
+    "beginner": "マテリアルの「見た目の描き方」そのものです。lilToon などのシェーダーには、発光や消える演出（ディゾルブ）などの機能があり、その値をアニメーションで動かして演出を作れます。",
+    "merits": [
+      "トゥーン表現・発光・アウトラインなど、多彩な見た目を作れる",
+      "シェーダーの機能をアニメーションで動かして演出に使える"
+    ],
+    "demerits": [
+      "シェーダーごとに設定項目が違い、覚えることが多い",
+      "重いシェーダーはパフォーマンスに影響する"
+    ],
+    "limitations": [
+      "Android（Quest）のアバターでは、VRChat SDK に含まれるモバイル用シェーダーしか使えない（公式）"
+    ],
+    "setupSteps": [
+      "マテリアルの Shader 欄で使うシェーダー（lilToon など）を選ぶ",
+      "シェーダーの設定項目（色・発光など）を調整する",
+      "演出に使う場合は、その項目の値をアニメーションで変える"
+    ]
   },
   {
     "id": "skinned-mesh-renderer",
@@ -3091,12 +3414,28 @@
       "note": "公式マニュアルの存在と許可コンポーネント一覧を確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 2,
       "application": 3
-    }
+    },
+    "beginner": "ボーンの動きに合わせて曲がるメッシュ（体・衣装・髪）を描画する部品です。表情などのシェイプキーの値もここにあります。",
+    "merits": [
+      "ボーンに合わせて自然に変形するメッシュを表示できる",
+      "シェイプキーやマテリアル枠をまとめて管理できる"
+    ],
+    "demerits": [
+      "数やポリゴン数・マテリアル数が増えるとパフォーマンスランクが下がる"
+    ],
+    "limitations": [
+      "メッシュの形そのもの（ポリゴン）を Unity 上で作ったり大きく変えたりする機能はない"
+    ],
+    "setupSteps": [
+      "通常はモデル（FBX）を読み込むと自動で付いている",
+      "Materials でマテリアルを設定し、BlendShapes の値で形を調整する",
+      "明るさや表示範囲がずれる場合は Anchor Override / Bounds を確認する（MA Mesh Settings で一括設定も可）"
+    ]
   },
   {
     "id": "blendshape",
@@ -3193,12 +3532,24 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 2,
       "application": 3
     },
-    "beginner": "モデルに作り込まれた「変形のパターン」です。0〜100 の値で、笑顔・まばたき・口の形などを少しずつ適用できます。"
+    "beginner": "モデルに作り込まれた「変形のパターン」です。0〜100 の値で、笑顔・まばたき・口の形などを少しずつ適用できます。",
+    "merits": [
+      "表情・体型などの変形を 0〜100 の値で調整できる",
+      "アニメーションで値を変えるだけで表情ギミックになる"
+    ],
+    "demerits": [
+      "シェイプキーが多いメッシュは処理が重くなりやすい"
+    ],
+    "setupSteps": [
+      "Skinned Mesh Renderer の BlendShapes で値を変えて形を確かめる",
+      "Animation ウィンドウで録画し、表情などのクリップを作る",
+      "Animator（FX レイヤー）でハンドサインやメニューに合わせて再生する"
+    ]
   }
 ]

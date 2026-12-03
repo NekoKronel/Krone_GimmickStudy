@@ -71,12 +71,28 @@
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
       "application": 1
-    }
+    },
+    "beginner": "VRChat にアップロードしなくても、Unity の Play モードでメニュー操作やハンドサインを試せるテスト用ツールです。ギミックが正しく動くかを確認するのに使います。",
+    "merits": [
+      "アップロードせずに動作を確認でき、試行錯誤が速くなる",
+      "パラメータの値を見ながら確認できる"
+    ],
+    "demerits": [
+      "Unity 上の再現であり、VRChat 上の挙動（他の人からの見え方・ネットワーク同期など）と完全に同じではない"
+    ],
+    "limitations": [
+      "最終的な確認は VRChat 上で行う必要がある"
+    ],
+    "setupSteps": [
+      "VRChat Creator Companion（VCC）から Gesture Manager をプロジェクトに追加する",
+      "Play モードに入り、Gesture Manager の画面でメニューやハンドサインを操作する",
+      "パラメータの変化とアバターの反応を確認する"
+    ]
   },
   {
     "id": "ndmf",
@@ -149,12 +165,27 @@
       "note": "公式サイトの存在のみ確認。機能説明は一般的な知識に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 2,
       "setup": 1,
       "application": 2
-    }
+    },
+    "beginner": "Modular Avatar などの「非破壊ツール」が、アップロード時に順番どおりに処理を行うための土台です。普段は意識しなくても、対応ツールを入れると一緒に導入されます。",
+    "merits": [
+      "複数の非破壊ツールを組み合わせても処理順が管理される",
+      "ビルド結果のプレビューやエラー表示の仕組みを提供する"
+    ],
+    "demerits": [
+      "不具合の原因が、どのツールの処理か分かりにくいことがある"
+    ],
+    "limitations": [
+      "NDMF 単体でギミックが作れるものではなく、対応ツールの土台として働く"
+    ],
+    "setupSteps": [
+      "通常は Modular Avatar などの対応ツールを VCC で追加すると一緒に導入される",
+      "エラーが出た場合は NDMF のエラーレポートで原因のツール・オブジェクトを確認する"
+    ]
   },
   {
     "id": "face-emo",
@@ -223,12 +254,27 @@
       "note": "パッケージ説明（Face emote configuration tool for VRChat Avatars 3.0）を確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 2,
       "application": 2
-    }
+    },
+    "beginner": "ハンドサインやメニューで表情を切り替える設定を、画面上の操作で作れるツールです。Animator を自分で組まなくても表情ギミックが作れます。",
+    "merits": [
+      "Animator を手作業で組まずに表情の切り替えが作れる"
+    ],
+    "demerits": [
+      "ツールの導入と、その操作方法を覚える必要がある"
+    ],
+    "limitations": [
+      "表情（シェイプキー）の切り替え向けのツールで、他の種類のギミックを作るものではない"
+    ],
+    "setupSteps": [
+      "VCC などで FaceEmo をプロジェクトに追加する",
+      "FaceEmo の画面でアバターを指定し、ハンドサイン・メニューごとの表情を設定する",
+      "詳しい手順は公式サイトのドキュメントを参照する"
+    ]
   },
   {
     "id": "avatar-menu-creator-for-ma",
@@ -297,11 +343,27 @@
       "note": "パッケージのドキュメント URL を確認。機能説明は一般的な知識に基づく。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-03",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
       "application": 2
-    }
+    },
+    "beginner": "オブジェクトの ON/OFF や、複数からの選択、ラジアルでの変化といったメニュー付きギミックを、画面上の操作で作れるツールです。Modular Avatar の形式で生成されます。",
+    "merits": [
+      "メニュー付きのトグルや選択式ギミックを素早く作れる",
+      "Modular Avatar 形式なので非破壊で扱える"
+    ],
+    "demerits": [
+      "ツールと Modular Avatar の導入が必要"
+    ],
+    "limitations": [
+      "生成できるのはツールが対応するメニューの形式に限られる"
+    ],
+    "setupSteps": [
+      "VCC などで Avatar Menu Creator for MA をプロジェクトに追加する",
+      "ツールの画面で切り替えたいオブジェクトやメニューの種類を選んで生成する",
+      "詳しい手順は公式ドキュメントを参照する"
+    ]
   }
 ]
