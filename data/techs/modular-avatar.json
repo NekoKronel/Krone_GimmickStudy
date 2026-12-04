@@ -568,6 +568,9 @@
       "反応には 1 フレームの遅れがあり、公式は『正確なタイミングに依存しないこと』としている",
       "競合した場合は Hierarchy で一番下にあるコンポーネントが優先される",
       "MA 1.19.0 で内部が Blend Tree 方式に作り直され、Animator の負荷が改善された。その影響で反応のタイミングが以前のバージョンとわずかに異なる場合がある",
+      "MA 1.19.2 で、内部の実装は Blend Tree 方式から再び個別のレイヤーで実装する方式に戻された",
+      "MA 1.19.2 で、すべての反応が固定の状態のときに「パラメータが見つからない」エラーが出る問題が修正された",
+      "MA 1.19.3 で、GameObject を制御する Object Toggle をすべてオフにしても Reactive Component の効果が残ってしまう問題が修正された。同じ症状が出る場合は MA の更新を検討する",
       "MA 1.19.0 以降は VRCFury 1.1373 より古いバージョンとの併用に対応しない。MA を更新する前に VRCFury を更新する"
     ],
     "related": [
@@ -596,8 +599,8 @@
     },
     "source": {
       "status": "partial",
-      "checkedAt": "2026-12-01",
-      "version": "Modular Avatar 1.19.1",
+      "checkedAt": "2026-12-03",
+      "version": "Modular Avatar 1.19.3",
       "sources": [
         {
           "label": "Modular Avatar: Reactive Components",
@@ -610,9 +613,17 @@
         {
           "label": "Modular Avatar 1.19.1 リリース",
           "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.1"
+        },
+        {
+          "label": "Modular Avatar 1.19.2 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.2"
+        },
+        {
+          "label": "Modular Avatar 1.19.3 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.3"
         }
       ],
-      "note": "MA 1.18.7 に ObjectToggle / ShapeChanger / MaterialSetter / MaterialSwap / MeshCutter が存在することをソースで確認。Reactive Move の追加・Blend Tree 化・VRCFury 互換性（1.19.0）はリリースノート、反応の遅れ・優先順位は公式ページで確認。"
+      "note": "MA 1.18.7 に ObjectToggle / ShapeChanger / MaterialSetter / MaterialSwap / MeshCutter が存在することをソースで確認。Reactive Move の追加・Blend Tree 化・VRCFury 互換性（1.19.0）、個別レイヤー方式への回帰と固定状態のエラー修正（1.19.2）、Object Toggle オフ時に効果が残る問題の修正（1.19.3）はリリースノート、反応の遅れ・優先順位は公式ページで確認。"
     },
     "addedAt": "2026-12-01",
     "updatedAt": "2026-12-03",
@@ -728,6 +739,7 @@
     "cautions": [
       "Transition time の間はターゲットに正確に追従しないため、長すぎる時間は避ける（公式）",
       "複数の Reactive Move が同時に有効な場合、位置・回転・スケールそれぞれで Hierarchy 順で最後に有効なものが使われる",
+      "MA 1.19.2 以降、VRChat SDK 3.10.6 以降の環境では、Transition time を指定した移動に VRChat 標準のコンストレイント補間が使われる",
       "VRCFury 1.1373 より古いバージョンとは併用できない（MA 1.19.0 の互換性注記）"
     ],
     "related": [
@@ -777,8 +789,8 @@
     ],
     "source": {
       "status": "partial",
-      "checkedAt": "2026-12-01",
-      "version": "Modular Avatar 1.19.1",
+      "checkedAt": "2026-12-03",
+      "version": "Modular Avatar 1.19.3",
       "sources": [
         {
           "label": "Modular Avatar: Reactive Move",
@@ -787,9 +799,13 @@
         {
           "label": "Modular Avatar 1.19.0 リリース",
           "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        },
+        {
+          "label": "Modular Avatar 1.19.2 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.2"
         }
       ],
-      "note": "機能・設定項目・注意点を公式ページと照合。追加バージョン（1.19.0）はリリースノートで確認。iOS を含む環境欄は他の Reactive Components と同様の扱いで、VRC Constraints を生成することに基づく。"
+      "note": "機能・設定項目・注意点を公式ページと照合。追加バージョン（1.19.0）と、SDK 3.10.6 以降での VRChat 標準コンストレイント補間の使用（1.19.2）はリリースノートで確認。iOS を含む環境欄は他の Reactive Components と同様の扱いで、VRC Constraints を生成することに基づく。"
     },
     "addedAt": "2026-12-01",
     "updatedAt": "2026-12-03",
