@@ -231,6 +231,8 @@ export interface Gimmick {
   flow: Flow;
   steps?: string[];
   notes?: string[];
+  /** VRChat で正しく動かすために確認する点 */
+  checklist?: string[];
   keywords?: string[];
   /** ユーザーが作成した構成（LocalStorage 保存） */
   custom?: boolean;

@@ -1,7 +1,7 @@
 // ギミック構成例: 一覧・組み合わせ検索・詳細・構成例の作成/保存
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ChevronRight, ListOrdered, Pencil, Plus, Route, Save, Search, StickyNote, Trash2, X } from 'lucide-react';
+import { CheckSquare, ChevronRight, Info, ListChecks, ListOrdered, Pencil, Plus, Route, Save, Search, StickyNote, Trash2, X } from 'lucide-react';
 import type { Flow, FlowNode, Gimmick } from '../types';
 import { useStore } from '../lib/store';
 import { Icon, ICON_NAMES } from '../lib/icons';
@@ -140,10 +140,29 @@ export function GimmickDetailPage() {
           </ol>
         </section>
       ) : null}
+      {!g.custom && (
+        <p className="flex gap-2 rounded-xl border border-ink-600 bg-ink-900/60 p-3 text-xs text-ink-300" role="note">
+          <Info size={15} className="mt-px shrink-0 text-sky-300" />
+          この手順は、VRChat・Modular Avatar の公式資料に書かれた仕様をもとに、VRChat 上で動く構成になっているかを確認したものです。Unity / VRChat 上での実機検証は行っていないため、最後に必ず Gesture Manager と VRChat 上で動作を確認してください。
+        </p>
+      )}
+      {g.checklist?.length ? (
+        <section>
+          <SectionTitle icon={<ListChecks size={18} />}>VRChat で正しく動かすためのチェックポイント</SectionTitle>
+          <ul className="space-y-1.5">
+            {g.checklist.map((c) => (
+              <li key={c} className="flex gap-2 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-2.5 text-sm text-ink-100">
+                <CheckSquare size={16} className="mt-0.5 shrink-0 text-emerald-300" aria-hidden />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {g.notes?.length ? (
         <section>
-          <SectionTitle icon={<StickyNote size={18} />}>メモ</SectionTitle>
-          <ul className="list-inside list-disc space-y-1 text-sm text-ink-300">{g.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+          <SectionTitle icon={<StickyNote size={18} />}>注意点・補足</SectionTitle>
+          <ul className="space-y-1.5 text-sm leading-relaxed text-ink-300">{g.notes.map((n) => <li key={n} className="flex gap-2"><span className="text-amber-300" aria-hidden>•</span>{n}</li>)}</ul>
         </section>
       ) : null}
       <section>

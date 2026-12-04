@@ -110,6 +110,12 @@ export function validateData(input: Input): DataError[] {
     if (gIds.has(g.id)) err(file, g.id, `構成例 ID「${g.id}」が重複しています`);
     gIds.add(g.id);
     for (const t of g.techs) if (!techIds.has(t)) err(file, g.id, `技術 ID「${t}」が存在しません`);
+    for (const k of ['steps', 'notes', 'checklist'] as const) {
+      const v = g[k];
+      if (v !== undefined && (!Array.isArray(v) || v.some((x) => typeof x !== 'string'))) err(file, g.id, `${k} は文字列の配列で指定してください`);
+    }
+    // フロー図で使う技術は techs にも含める（技術詳細ページの「この技術を使った作例」に表示されるように）
+    for (const step of g.flow) for (const n of step) if (n.techId && !g.techs.includes(n.techId)) warn(file, g.id, `フロー図の技術「${n.techId}」が techs に含まれていません`);
     for (const step of g.flow) for (const n of step) if (n.techId && !techIds.has(n.techId)) err(file, g.id, `ノード「${n.label}」の techId「${n.techId}」が存在しません`);
   }
   return errors;

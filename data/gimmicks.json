@@ -4,74 +4,37 @@
     "name": "武器の斬撃",
     "icon": "Swords",
     "difficulty": 3,
-    "summary": "剣を振ると軌跡が残り、斬撃エフェクトと効果音が出る。",
-    "techs": [
-      "animator",
-      "animation-clip",
-      "trail-renderer",
-      "particle-system",
-      "audiosource",
-      "vrc-contact-sender",
-      "expressions-menu"
-    ],
-    "keywords": [
-      "斬撃",
-      "剣",
-      "振る",
-      "武器"
-    ],
+    "summary": "攻撃モードの間は剣を振った軌跡が残り、ボタンで斬撃エフェクトと効果音を出す。",
+    "techs": ["expressions-menu", "expression-parameters", "fx-layer", "animation-clip", "trail-renderer", "particle-system", "audiosource", "vrc-contact-sender", "ma-bone-proxy"],
+    "keywords": ["斬撃", "剣", "振る", "武器"],
     "flow": [
-      [
-        {
-          "label": "メニュー or ハンドサインで攻撃",
-          "techId": "expressions-menu"
-        }
-      ],
-      [
-        {
-          "label": "Animator が攻撃ステートへ",
-          "techId": "animator"
-        }
-      ],
-      [
-        {
-          "label": "攻撃アニメーション再生",
-          "techId": "animation-clip"
-        }
-      ],
-      [
-        {
-          "label": "Trail の Emitting ON",
-          "techId": "trail-renderer"
-        },
-        {
-          "label": "刃の Contact Sender ON",
-          "techId": "vrc-contact-sender"
-        }
-      ],
-      [
-        {
-          "label": "斬撃パーティクル",
-          "techId": "particle-system"
-        }
-      ],
-      [
-        {
-          "label": "効果音",
-          "techId": "audiosource"
-        }
-      ]
+      [{ "label": "メニュー: Toggle「攻撃モード」/ Button「斬撃」", "techId": "expressions-menu" }],
+      [{ "label": "同期する Bool パラメータ（SlashMode / Slash）", "techId": "expression-parameters" }],
+      [{ "label": "FX のステートが切り替わる", "techId": "fx-layer" }],
+      [{ "label": "クリップで Trail の Emitting を ON", "techId": "trail-renderer" }, { "label": "クリップで斬撃パーティクルを ON", "techId": "particle-system" }, { "label": "クリップで効果音を ON", "techId": "audiosource" }],
+      [{ "label": "VR で手を振ると軌跡が描かれる", "note": "振りの動きはプレイヤー自身の手の動き" }]
     ],
     "steps": [
-      "剣の先端に空の GameObject を作り Trail Renderer を付ける",
-      "斬撃用 Particle System と AudioSource を用意し、普段は OFF にしておく",
-      "攻撃アニメーションで Trail の Emitting・パーティクル・効果音のオブジェクトを ON にする",
-      "（任意）刃に Contact Sender（例: タグ Sword）を付ける。同じタグの Receiver を設定したアバターだけが『触れた』ことを検知して反応できる"
+      "剣を右手に持たせる（MA Bone Proxy で RightHand に付けるか、RightHand ボーンの子に入れる）",
+      "剣先に空の GameObject を作り Trail Renderer を付ける。Time は 0.1〜0.3 秒程度、Inspector の Emitting は OFF にしておく",
+      "剣の子に斬撃用の Particle System（Looping OFF・Play On Awake ON）と効果音用の AudioSource（Play On Awake ON・Loop OFF）を作り、それぞれの GameObject を OFF にしておく",
+      "Expression Parameters に Bool「SlashMode」と Bool「Slash」を追加し、どちらも Synced（同期）にする。Expressions Menu に Toggle（SlashMode）と Button（Slash）を追加する",
+      "FX に同名・同型の Bool を追加する。レイヤー 1: OFF ⇄ ON の 2 ステートを作り、ON のクリップで Trail の Emitting を ON、OFF のクリップで OFF を記録する（遷移は SlashMode の true / false、Has Exit Time は OFF）",
+      "レイヤー 2: Idle → Slash（Slash が true）の遷移を作り、Slash のクリップで斬撃パーティクルと効果音の GameObject を ON にする。Slash が false になったら Idle に戻す（Button は約 1 秒で自動的に false に戻る）",
+      "Avatar Descriptor の FX に登録する（または MA Merge Animator で統合する）",
+      "（任意）刃に VRC Contact Sender（例: タグ Sword）を付け、SlashMode の ON/OFF に合わせて GameObject を切り替える"
     ],
     "notes": [
-      "Trail の Time を短く（0.1〜0.3 秒程度）すると斬撃らしくなる",
-      "振った動きは自動では検知されない。攻撃アニメーションの再生に合わせて演出を ON にする",
-      "Contact は接触を伝えるだけで、相手にダメージを与える仕組みではない"
+      "剣を「振る」動きは、VR ではプレイヤー自身の手の動きで行う。Trail はその動きの跡を描くだけで、振ったこと自体を自動で検知する機能はない",
+      "デスクトップモードでは手を自由に振れないため、軌跡を見せたい場合は Action レイヤーのエモートなど別の動きが必要",
+      "Contact Sender は「触れた」ことを相手の Receiver に伝えるだけで、相手にダメージを与える仕組みではない。相手側にタグが一致する Receiver がないと何も起きない"
+    ],
+    "checklist": [
+      "SlashMode / Slash が Expression Parameters で Synced になっている（同期しないと他の人には軌跡もエフェクトも見えない）",
+      "Animator のパラメータ名・型が Expression Parameters と完全に一致している",
+      "Trail の Emitting を ON/OFF 両方のクリップに記録している（Write Defaults OFF の場合、記録しない値は前の状態のまま残る）",
+      "パーティクルと効果音は GameObject を ON にした瞬間に再生される（Play On Awake ON）",
+      "Gesture Manager で動作を確認し、最後に VRChat 上で他のプレイヤーからの見え方を確認する"
     ]
   },
   {
@@ -79,68 +42,38 @@
     "name": "魔法発射",
     "icon": "Wand2",
     "difficulty": 4,
-    "summary": "手から魔法弾を前方に発射し、着弾点でエフェクトを出す。",
-    "techs": [
-      "expressions-menu",
-      "animator",
-      "vrc-constraints",
-      "particle-system",
-      "vrc-raycast",
-      "audiosource"
-    ],
-    "keywords": [
-      "魔法",
-      "発射",
-      "撃つ"
-    ],
+    "summary": "ボタンで手の先から魔法弾のパーティクルを前方に飛ばし、光線が当たった位置に着弾エフェクトを出す。",
+    "techs": ["expressions-menu", "expression-parameters", "fx-layer", "particle-system", "vrc-raycast", "audiosource", "ma-bone-proxy", "vrc-constraints"],
+    "keywords": ["魔法", "発射", "撃つ"],
     "flow": [
-      [
-        {
-          "label": "メニューで発射",
-          "techId": "expressions-menu"
-        }
-      ],
-      [
-        {
-          "label": "Animator",
-          "techId": "animator"
-        }
-      ],
-      [
-        {
-          "label": "発射位置を手に合わせワールド固定",
-          "techId": "vrc-constraints"
-        },
-        {
-          "label": "着弾点をレイで取得",
-          "techId": "vrc-raycast"
-        }
-      ],
-      [
-        {
-          "label": "弾のパーティクル",
-          "techId": "particle-system"
-        }
-      ],
-      [
-        {
-          "label": "着弾エフェクト",
-          "techId": "particle-system"
-        },
-        {
-          "label": "発射音",
-          "techId": "audiosource"
-        }
-      ]
+      [{ "label": "メニュー: Button「発射」", "techId": "expressions-menu" }],
+      [{ "label": "同期する Bool パラメータ「Fire」", "techId": "expression-parameters" }],
+      [{ "label": "FX の発射ステート", "techId": "fx-layer" }],
+      [{ "label": "弾のパーティクル（Simulation Space: World）を ON", "techId": "particle-system" }, { "label": "VRC Raycast が着弾点を求め続ける", "techId": "vrc-raycast" }],
+      [{ "label": "着弾点で着弾エフェクト", "techId": "particle-system" }, { "label": "発射音", "techId": "audiosource" }]
     ],
     "steps": [
-      "手の位置に追従する発射点を VRC Parent Constraint で用意",
-      "発射の瞬間に Freeze To World で固定し、パーティクル（Start Speed で前方へ）を再生",
-      "VRC Raycast の Result Transform に着弾エフェクトを置く"
+      "右手に発射点となる空の GameObject を付ける（MA Bone Proxy で RightHand に付けるか、RightHand ボーンの子に入れる）。弾を飛ばしたい向きを +Z（前）に合わせる",
+      "発射点の子に弾用の Particle System を作る。Simulation Space を World、Start Speed を大きめ、Shape を細い Cone にし、Looping OFF・Play On Awake ON にして GameObject を OFF にする",
+      "発射点に VRC Raycast を追加し、Raycast Direction を前方（0, 0, 1）、Distance を射程、Collision Mode を Hit Worlds にする",
+      "着弾用の空 GameObject を作って Raycast の Result Transform に設定し、その子に着弾エフェクトの Particle System（Simulation Space: World・Play On Awake ON）を作って OFF にする",
+      "発射音の AudioSource（Play On Awake ON）を発射点の子に作り OFF にする",
+      "Expression Parameters に Bool「Fire」（Synced）を追加し、Expressions Menu に Button（Fire）を追加する。FX にも同名の Bool を作る",
+      "FX: Idle → Fire（Fire が true）の遷移を作り、Fire のクリップで弾・発射音の GameObject を ON にする。着弾エフェクトは弾が届く頃に ON になるよう、クリップの少し後のフレームで ON にする",
+      "Fire が false に戻ったら（Button は約 1 秒で戻る）Idle に戻り、すべて OFF にする"
     ],
     "notes": [
-      "パーティクルだけで弾を表現する（Start Speed で前方に飛ばす）のが最も手軽",
+      "弾のパーティクルを Simulation Space: World にすると、発射後に手を動かしても弾はそのまま飛んでいく。パーティクルだけで弾を表現するなら Freeze To World は不要",
+      "パーティクル以外のオブジェクト（メッシュの弾など）をその場に残したい場合は、VRC Parent Constraint の Freeze To World をアニメーションで ON にする（公式に例あり）",
+      "Result Transform は毎フレーム、光線が当たった位置へ移動する。着弾エフェクトも Simulation Space: World にしておけば、出た後に照準を動かしても残る",
       "見た目の演出であり、相手にダメージを与える仕組みではない。相手側で反応させるには、相手のアバターに対応する Contact Receiver が必要"
+    ],
+    "checklist": [
+      "Fire が Synced になっている（同期しないと他の人には見えない）",
+      "弾と着弾エフェクトの Simulation Space が World になっている（Local だと手や照準と一緒に動いてしまう）",
+      "VRC Raycast の Collision Mode が当てたい対象（ワールド / プレイヤー）に合っている",
+      "VRC Raycast と FinalIK は合計 80 個まで（公式）",
+      "Gesture Manager と VRChat 上で、弾の向き・着弾位置・タイミングを確認する"
     ]
   },
   {
@@ -149,59 +82,35 @@
     "icon": "ArrowLeftRight",
     "difficulty": 3,
     "summary": "メニューで剣を背中⇄右手に持ち替える。",
-    "techs": [
-      "expressions-menu",
-      "expression-parameters",
-      "animator",
-      "animation-clip",
-      "vrc-constraints"
-    ],
-    "keywords": [
-      "持ち替え",
-      "背中",
-      "抜刀"
-    ],
+    "techs": ["expressions-menu", "expression-parameters", "fx-layer", "animation-clip", "vrc-constraints", "parent-child"],
+    "keywords": ["持ち替え", "背中", "抜刀"],
     "flow": [
-      [
-        {
-          "label": "Toggle『抜刀』",
-          "techId": "expressions-menu"
-        }
-      ],
-      [
-        {
-          "label": "Bool パラメータ",
-          "techId": "expression-parameters"
-        }
-      ],
-      [
-        {
-          "label": "FX の遷移",
-          "techId": "animator"
-        }
-      ],
-      [
-        {
-          "label": "Source Weight を切替えるクリップ",
-          "techId": "animation-clip"
-        }
-      ],
-      [
-        {
-          "label": "VRC Parent Constraint",
-          "techId": "vrc-constraints"
-        }
-      ],
-      [
-        {
-          "label": "剣が右手へ移動"
-        }
-      ]
+      [{ "label": "メニュー: Toggle「抜刀」", "techId": "expressions-menu" }],
+      [{ "label": "同期する Bool パラメータ「Draw」", "techId": "expression-parameters" }],
+      [{ "label": "FX のステートが切り替わる", "techId": "fx-layer" }],
+      [{ "label": "Source の Weight を切り替えるクリップ", "techId": "animation-clip" }],
+      [{ "label": "VRC Parent Constraint が追従先を変える", "techId": "vrc-constraints" }],
+      [{ "label": "剣が背中 ⇄ 右手へ移動" }]
     ],
     "steps": [
-      "剣に VRC Parent Constraint を付け、Source に背中用・右手用の 2 つの空オブジェクトを登録",
-      "背中用 Weight=1 / 右手用 Weight=0 のクリップと、その逆のクリップを作る",
-      "パラメータでクリップを切り替える"
+      "Chest（または Spine）ボーンの子に空の GameObject「Slot_Back」、RightHand ボーンの子に「Slot_Hand」を作る",
+      "それぞれのスロットを「剣がそこにあるべき位置・向き」に合わせて配置する（剣を一時的にスロットの子にして見た目を合わせると楽）",
+      "剣はボーンやスロットの子にせず（アバター直下などに置き）、VRC Parent Constraint を追加する。Sources に Slot_Back（0 番）と Slot_Hand（1 番）を登録し、オフセットを 0 にする（剣がスロットの位置・向きにそのまま合う）",
+      "Animation ウィンドウで「Back」クリップ（Slot_Back の Weight 1・Slot_Hand の Weight 0）と「Hand」クリップ（逆）を作る。どちらのクリップにも両方の Weight を記録する",
+      "Expression Parameters に Bool「Draw」（Synced・Saved）を追加し、Expressions Menu に Toggle（Draw）を追加する。FX にも同名の Bool を作る",
+      "FX: Back ⇄ Hand の 2 ステートを作り、Draw の true / false で遷移させる（Has Exit Time OFF）。初期ステートは Back",
+      "Avatar Descriptor の FX に登録する（または MA Merge Animator で統合する）"
+    ],
+    "notes": [
+      "スロット側を「剣があるべき位置」に置いてオフセットを 0 にする方法が最も間違いにくい。剣に付けたオフセットで合わせる方法もある（操作は公式ドキュメント参照）",
+      "剣をスロット（Source）の子にすると、追従先と親が二重になり正しく動かない",
+      "Unity 標準の Parent Constraint で作った古いギミックは、アバター読み込み時に VRC Constraints へ自動変換される（MA Convert Constraints で事前変換も可）"
+    ],
+    "checklist": [
+      "Draw が Synced になっている（同期しないと他の人には持ち替えが見えない）",
+      "両方のクリップに両方の Source の Weight を記録している",
+      "剣がボーン・スロットの子になっていない",
+      "Gesture Manager で両方の状態の位置・向きを確認する"
     ]
   },
   {
@@ -210,47 +119,30 @@
     "icon": "ToggleRight",
     "difficulty": 1,
     "summary": "メニューで帽子などのアイテムを表示・非表示にする（MA 使用）。",
-    "techs": [
-      "ma-menu-item",
-      "ma-object-toggle",
-      "ma-menu-installer",
-      "gameobject"
-    ],
-    "keywords": [
-      "トグル",
-      "アイテム",
-      "表示"
-    ],
+    "techs": ["ma-menu-installer", "ma-menu-item", "ma-object-toggle", "gameobject", "ma-bone-proxy"],
+    "keywords": ["トグル", "アイテム", "表示"],
     "flow": [
-      [
-        {
-          "label": "MA Menu Installer",
-          "techId": "ma-menu-installer"
-        }
-      ],
-      [
-        {
-          "label": "MA Menu Item（Toggle）",
-          "techId": "ma-menu-item"
-        }
-      ],
-      [
-        {
-          "label": "MA Object Toggle",
-          "techId": "ma-object-toggle"
-        }
-      ],
-      [
-        {
-          "label": "アイテムが ON/OFF",
-          "techId": "gameobject"
-        }
-      ]
+      [{ "label": "MA Menu Installer（メニューに追加）", "techId": "ma-menu-installer" }],
+      [{ "label": "MA Menu Item（Toggle）", "techId": "ma-menu-item" }],
+      [{ "label": "MA Object Toggle（選択中は帽子を表示）", "techId": "ma-object-toggle" }],
+      [{ "label": "帽子が表示 / 元の状態（非表示）に戻る", "techId": "gameobject" }]
     ],
     "steps": [
-      "アバター内に空オブジェクトを作り MA Menu Installer と MA Menu Item（Toggle）を付ける",
-      "同じオブジェクトに MA Object Toggle を付け、帽子を登録",
-      "Gesture Manager で動作確認"
+      "帽子を頭に付ける（MA Bone Proxy で Head に付けるか、Head ボーンの子に入れる）",
+      "帽子の GameObject を Hierarchy で非表示（Active OFF）にしておく",
+      "アバター内に空の GameObject（例: Hat Toggle）を作り、MA Menu Installer と MA Menu Item（Type: Toggle）を付ける",
+      "同じオブジェクトに MA Object Toggle を追加し、+ で帽子を登録してチェックを ON（表示）にする",
+      "最初から帽子を被った状態にしたい場合は、Menu Item の Is Default を ON にする（帽子自体は非表示のままでよい）",
+      "Gesture Manager でメニューを操作して確認する"
+    ],
+    "notes": [
+      "Object Toggle が無効（メニュー OFF）のとき、帽子は元の状態（Hierarchy 上の Active）に戻る（公式）。帽子を表示のままにしておくと、メニューを OFF にしても消えない",
+      "パラメータ名を空にすると自動で作られ、Synced（同期）・Saved（保存）は既定で ON"
+    ],
+    "checklist": [
+      "帽子の GameObject が Hierarchy で非表示になっている",
+      "Object Toggle のチェックが ON（表示）になっている",
+      "Menu Item が Menu Installer と同じオブジェクト、またはその配下にある（配下にない Menu Item は効果がない。公式）"
     ]
   },
   {
@@ -258,53 +150,34 @@
     "name": "衣装切り替え",
     "icon": "Shirt",
     "difficulty": 2,
-    "summary": "複数の衣装から 1 つを選んで着替える。",
-    "techs": [
-      "ma-merge-armature",
-      "ma-menu-item",
-      "ma-object-toggle",
-      "ma-shape-changer"
-    ],
-    "keywords": [
-      "衣装",
-      "着替え"
-    ],
+    "summary": "複数の衣装から 1 つを選んで着替える（MA 使用）。",
+    "techs": ["ma-merge-armature", "ma-menu-installer", "ma-menu-item", "ma-object-toggle", "ma-shape-changer"],
+    "keywords": ["衣装", "着替え"],
     "flow": [
-      [
-        {
-          "label": "衣装を着せる",
-          "techId": "ma-merge-armature"
-        }
-      ],
-      [
-        {
-          "label": "サブメニューに衣装ごとの Menu Item",
-          "techId": "ma-menu-item"
-        }
-      ],
-      [
-        {
-          "label": "衣装 A を ON",
-          "techId": "ma-object-toggle"
-        },
-        {
-          "label": "体の貫通部分を縮める",
-          "techId": "ma-shape-changer"
-        }
-      ],
-      [
-        {
-          "label": "着替え完了"
-        }
-      ]
+      [{ "label": "各衣装を着せる（Setup Outfit）", "techId": "ma-merge-armature" }],
+      [{ "label": "サブメニュー＋衣装ごとの Menu Item（同じパラメータ名）", "techId": "ma-menu-item" }],
+      [{ "label": "選ばれた衣装を表示", "techId": "ma-object-toggle" }, { "label": "その衣装で隠れる体を縮める / 消す", "techId": "ma-shape-changer" }],
+      [{ "label": "1 着だけが表示される" }]
     ],
     "steps": [
-      "各衣装に Merge Armature（Setup Outfit）",
-      "サブメニュー配下に衣装ごとの Menu Item（同じパラメータ・異なる値で排他にする）",
-      "各 Menu Item に Object Toggle で衣装を登録"
+      "各衣装をアバターの子に入れ、右クリック →「ModularAvatar → Setup Outfit」を実行する",
+      "各衣装の GameObject を Hierarchy で非表示（Active OFF）にしておく",
+      "アバター内に空の GameObject（例: Outfits）を作り、MA Menu Installer と MA Menu Item（Type: Sub Menu、Submenu Source: Children）を付ける",
+      "その子に衣装ごとの GameObject を作って MA Menu Item（Type: Toggle）を付け、Parameter 名をすべて同じ名前（例: Outfit）にする。値は自動（Automatic）のままにすると、ビルド時にそれぞれ別の値が割り当てられ、1 つだけ選べる構成になる",
+      "各 Menu Item に MA Object Toggle を付け、その衣装を登録してチェックを ON にする",
+      "最初に着ている衣装の Menu Item だけ Is Default を ON にする",
+      "衣装で隠れて体が突き抜ける場合は、その衣装のメッシュに MA Shape Changer を付け、Target Renderer にアバターの体（Body）を設定して該当のシェイプキーを Set / Delete にする"
     ],
     "notes": [
-      "MA Menu Item はパラメータ名を共有し値を変えることで、複数の中から 1 つを選ぶ構成にできる（詳細は MA の公式ドキュメント参照）"
+      "同じパラメータ名の Menu Item が複数あると、値が自動で振り分けられて選択式になる（MA 1.18.7 のソースで確認）",
+      "Is Default を複数の Menu Item で ON にすると結果は未定義（公式）。必ず 1 つだけにする",
+      "Shape Changer は、他のアニメーションでも動かしているシェイプキーには使わない（公式）"
+    ],
+    "checklist": [
+      "全衣装が Hierarchy で非表示になっている（表示のままだと選択に関係なく見えてしまう）",
+      "衣装ごとの Menu Item の Parameter 名がすべて同じになっている",
+      "Is Default が 1 つだけになっている",
+      "Gesture Manager で衣装を切り替え、1 着だけが表示されることを確認する"
     ]
   },
   {
@@ -312,107 +185,65 @@
     "name": "アクセサリーの追従",
     "icon": "Gem",
     "difficulty": 1,
-    "summary": "イヤリングや帽子を頭・耳に追従させる。",
-    "techs": [
-      "ma-bone-proxy",
-      "parent-child",
-      "vrc-physbone"
-    ],
-    "keywords": [
-      "アクセサリー",
-      "追従"
-    ],
+    "summary": "イヤリングや帽子を頭に追従させ、揺れる部分を揺らす。",
+    "techs": ["ma-bone-proxy", "parent-child", "vrc-physbone", "ma-merge-armature"],
+    "keywords": ["アクセサリー", "追従"],
     "flow": [
-      [
-        {
-          "label": "アクセサリーのプレハブ"
-        }
-      ],
-      [
-        {
-          "label": "MA Bone Proxy（Head）",
-          "techId": "ma-bone-proxy"
-        },
-        {
-          "label": "または Head の子に入れる",
-          "techId": "parent-child"
-        }
-      ],
-      [
-        {
-          "label": "揺れる部分に PhysBone",
-          "techId": "vrc-physbone"
-        }
-      ],
-      [
-        {
-          "label": "頭と一緒に動き、揺れる"
-        }
-      ]
+      [{ "label": "アクセサリーのオブジェクト" }],
+      [{ "label": "MA Bone Proxy（Target: Head）", "techId": "ma-bone-proxy" }, { "label": "または Head ボーンの子に入れる", "techId": "parent-child" }],
+      [{ "label": "揺れる部分（ボーン）に PhysBone", "techId": "vrc-physbone" }],
+      [{ "label": "頭と一緒に動き、揺れる" }]
+    ],
+    "steps": [
+      "アクセサリーをアバター内に置き、Scene ビューで頭の正しい位置に合わせる",
+      "MA Bone Proxy を追加して Target に Head を指定する（Attachment Mode は位置・回転の扱いを選ぶ。今の見た目の位置を保つ場合は Keep World Pose 系を選ぶ）。または Head ボーンの子に直接入れる",
+      "揺らしたい部分にボーンがある場合は、その根元のボーンに VRC PhysBone を追加して Pull / Spring / Gravity を調整する",
+      "アクセサリー自体がボーン構造（Armature）を持ち、アバターのボーンと統合したい場合は MA Merge Armature を使う"
+    ],
+    "notes": [
+      "PhysBone はボーンを揺らす仕組みなので、ボーンが入っていないメッシュは揺れない",
+      "Bone Proxy の移動はビルド時に 1 回だけ。実行中に付け替えたい場合は VRC Constraints を使う"
+    ],
+    "checklist": [
+      "Play モード（Gesture Manager）で頭を動かしたときに一緒に動く",
+      "PhysBone の Root Transform が揺らしたいボーンになっている"
     ]
   },
   {
     "id": "touch-reaction",
-    "name": "接触時の反応",
+    "name": "頭をなでられたら反応",
     "icon": "HandHeart",
     "difficulty": 2,
-    "summary": "頭をなでられると照れ顔になり、ハートのエフェクトが出る。",
-    "techs": [
-      "vrc-contact-sender",
-      "vrc-contact-receiver",
-      "animator-parameters",
-      "animator",
-      "blendshape",
-      "particle-system"
-    ],
-    "keywords": [
-      "なでる",
-      "触られたら",
-      "反応"
-    ],
+    "summary": "他の人に頭をなでられている間、照れ顔になりハートのエフェクトが出る。",
+    "techs": ["vrc-contact-sender", "vrc-contact-receiver", "animator-parameters", "fx-layer", "blendshape", "particle-system"],
+    "keywords": ["なでる", "触られたら", "反応"],
     "flow": [
-      [
-        {
-          "label": "相手の手（標準 Sender: Hand / Finger）",
-          "techId": "vrc-contact-sender"
-        }
-      ],
-      [
-        {
-          "label": "頭の Contact Receiver",
-          "techId": "vrc-contact-receiver"
-        }
-      ],
-      [
-        {
-          "label": "Bool パラメータ",
-          "techId": "animator-parameters"
-        }
-      ],
-      [
-        {
-          "label": "FX の遷移",
-          "techId": "animator"
-        }
-      ],
-      [
-        {
-          "label": "照れ顔",
-          "techId": "blendshape"
-        },
-        {
-          "label": "ハートのパーティクル",
-          "techId": "particle-system"
-        }
-      ]
+      [{ "label": "相手の手・指（全アバターに自動で付く標準 Sender: Hand / Finger）", "techId": "vrc-contact-sender" }],
+      [{ "label": "頭の Contact Receiver（Constant）", "techId": "vrc-contact-receiver" }],
+      [{ "label": "Bool パラメータ「HeadPat」", "techId": "animator-parameters" }],
+      [{ "label": "FX のステートが切り替わる", "techId": "fx-layer" }],
+      [{ "label": "照れ顔のシェイプキー", "techId": "blendshape" }, { "label": "ハートのパーティクル ON", "techId": "particle-system" }]
     ],
     "steps": [
-      "Head ボーンの子に Contact Receiver（Collision Tags: Hand, Finger / Allow Others ON / Constant）",
-      "Parameter 名を設定し、FX に同名の Bool を作る",
-      "Bool が true の間、照れ顔と パーティクルのレイヤーへ遷移"
+      "Head ボーンの子に空の GameObject を作り、VRC Contact Receiver を追加する",
+      "Shape Type: Sphere、Radius は頭を覆う程度。Collision Tags に Hand と Finger（標準タグ）を入れる",
+      "Allow Others を ON（自分の手でも反応させたい場合は Allow Self も ON）、Local Only は OFF のままにする",
+      "Receiver Type を Constant、Parameter を「HeadPat」にする",
+      "FX に Bool「HeadPat」を追加する（Receiver が書き込むパラメータは Expression Parameters への登録は不要。公式）",
+      "ハートの Particle System（Looping ON）を頭の子に作り、GameObject を OFF にしておく",
+      "FX に新しいレイヤーを作り、Idle ⇄ Pat の 2 ステートを HeadPat の true / false で遷移させる（Has Exit Time OFF、Transition Duration は短め）。Pat のクリップに照れ顔のシェイプキーとハートの GameObject ON、Idle のクリップにその逆を記録する",
+      "このレイヤーを、ハンドサインで表情を変えるレイヤーより下（後）に置く（下のレイヤーが上書きするため、なでられている間は照れ顔が優先される）"
     ],
     "notes": [
-      "標準の手・指の Sender は Avatar Descriptor の標準コライダーとして全アバターに用意されているため、他人の手で触られても反応できる"
+      "標準の手・指の Sender は Avatar Descriptor の標準コライダーとして全アバターに自動で用意されているため、相手が何も設定していなくても反応できる（公式）",
+      "Local Only を ON にすると自分の画面でしか反応せず、他の人には照れ顔が見えない（公式: ローカルのクライアントでのみ動作）",
+      "表情を他のレイヤーでも動かしている場合、同じシェイプキーの取り合いになる。レイヤーの順番と Write Defaults の設定を揃える"
+    ],
+    "checklist": [
+      "Collision Tags の綴り（Hand / Finger）が大文字・小文字まで正しい",
+      "Parameter 名と FX の Bool 名が完全に一致している",
+      "Local Only が OFF になっている",
+      "VRChat 上で他の人になでてもらって確認する（自分の手で試す場合は一時的に Allow Self を ON にする）"
     ]
   },
   {
@@ -421,42 +252,30 @@
     "icon": "Hand",
     "difficulty": 2,
     "summary": "尻尾を掴まれると鈴が鳴る。",
-    "techs": [
-      "vrc-physbone",
-      "animator-parameters",
-      "animator",
-      "audiosource"
-    ],
-    "keywords": [
-      "掴む",
-      "尻尾",
-      "鈴"
-    ],
+    "techs": ["vrc-physbone", "animator-parameters", "fx-layer", "audiosource", "ma-parameters"],
+    "keywords": ["掴む", "尻尾", "鈴"],
     "flow": [
-      [
-        {
-          "label": "尻尾の PhysBone（Allow Grabbing）",
-          "techId": "vrc-physbone"
-        }
-      ],
-      [
-        {
-          "label": "{Parameter}_IsGrabbed",
-          "techId": "animator-parameters"
-        }
-      ],
-      [
-        {
-          "label": "Animator",
-          "techId": "animator"
-        }
-      ],
-      [
-        {
-          "label": "鈴の音",
-          "techId": "audiosource"
-        }
-      ]
+      [{ "label": "尻尾の PhysBone（Allow Grabbing・Parameter「Tail」）", "techId": "vrc-physbone" }],
+      [{ "label": "Tail_IsGrabbed（Bool）が true になる", "techId": "animator-parameters" }],
+      [{ "label": "FX のステートが切り替わる", "techId": "fx-layer" }],
+      [{ "label": "鈴の AudioSource を ON（1 回鳴る）", "techId": "audiosource" }]
+    ],
+    "steps": [
+      "尻尾の根元のボーンに VRC PhysBone を付け、Allow Grabbing を設定する（他の人に掴ませる場合は Others を含める）",
+      "PhysBone の Parameter に「Tail」と入力する。これで Tail_IsGrabbed（掴まれているか）などのパラメータが Animator に設定される（公式）",
+      "FX に Bool「Tail_IsGrabbed」を追加する（名前は完全一致が必要）",
+      "尻尾の先に鈴の AudioSource（Play On Awake ON・Loop OFF）を付けた子オブジェクトを作り、GameObject を OFF にしておく",
+      "FX に新しいレイヤーを作り、Idle → Ring（Tail_IsGrabbed が true）、Ring → Idle（false）の遷移を作る。Ring のクリップで鈴の GameObject を ON、Idle のクリップで OFF を記録する",
+      "MA を使う場合は、MA Parameters で「Tail」を Prefix として宣言すると、名前の衝突回避などができる（公式）"
+    ],
+    "notes": [
+      "鈴は GameObject が ON になった瞬間に 1 回鳴る（Play On Awake）。掴まれている間ずっと鳴らしたい場合は Loop を ON にする",
+      "他にも {Parameter}_IsPosed / _Angle / _Stretch などが使える（公式）"
+    ],
+    "checklist": [
+      "FX の Bool 名が「Tail_IsGrabbed」と完全に一致している",
+      "Allow Grabbing の対象に、掴ませたい相手（自分 / 他人）が含まれている",
+      "VRChat 上で掴んで鳴ることを確認する（周りの人がアバターの音をミュートしていると聞こえない）"
     ]
   },
   {
@@ -464,91 +283,64 @@
     "name": "特定条件でエフェクト発生",
     "icon": "Flame",
     "difficulty": 3,
-    "summary": "両手で同じハンドサインをするとオーラが出る。",
-    "techs": [
-      "animator-parameters",
-      "animator-controller",
-      "particle-system",
-      "gesture-layer"
-    ],
-    "keywords": [
-      "条件",
-      "ハンドサイン",
-      "オーラ"
-    ],
+    "summary": "両手でピース（Victory）をしている間、オーラが出る。",
+    "techs": ["animator-parameters", "animator-controller", "fx-layer", "particle-system"],
+    "keywords": ["条件", "ハンドサイン", "オーラ"],
     "flow": [
-      [
-        {
-          "label": "GestureLeft / GestureRight",
-          "techId": "animator-parameters"
-        }
-      ],
-      [
-        {
-          "label": "両方が同じ値なら遷移",
-          "techId": "animator-controller"
-        }
-      ],
-      [
-        {
-          "label": "オーラのパーティクル ON",
-          "techId": "particle-system"
-        }
-      ]
+      [{ "label": "GestureLeft / GestureRight（0〜7 の Int・VRChat が自動で設定）", "techId": "animator-parameters" }],
+      [{ "label": "GestureLeft == 4 かつ GestureRight == 4 で遷移", "techId": "animator-controller", "note": "4 = Victory（ピース）" }],
+      [{ "label": "オーラのパーティクル ON", "techId": "particle-system" }]
+    ],
+    "steps": [
+      "オーラ用の Particle System（Looping ON）をアバターの子に作り、GameObject を OFF にしておく",
+      "FX に Int「GestureLeft」「GestureRight」を追加する（VRChat が値を入れるビルトインパラメータ。Expression Parameters への登録は不要）",
+      "FX に新しいレイヤーを作り、Idle → Aura の遷移に 2 つの条件「GestureLeft Equals 4」「GestureRight Equals 4」を設定する（1 本の遷移の条件はすべて満たす必要がある＝AND）。Has Exit Time は OFF",
+      "Aura → Idle の遷移を 2 本作る:「GestureLeft NotEqual 4」と「GestureRight NotEqual 4」（どちらかの手がピースをやめたら戻る。1 本の遷移では OR が書けないため 2 本必要）",
+      "Aura のクリップでオーラの GameObject を ON、Idle のクリップで OFF を記録する"
+    ],
+    "notes": [
+      "Animator の遷移条件は「パラメータと固定値の比較」しかできず、GestureLeft と GestureRight が同じかどうかを直接比べることはできない。「左右が同じなら何でも」にしたい場合は、値ごと（1〜7）に遷移を用意する",
+      "ハンドサインの値: 0 Neutral / 1 Fist / 2 HandOpen / 3 FingerPoint / 4 Victory / 5 RockNRoll / 6 HandGun / 7 ThumbsUp（公式）"
+    ],
+    "checklist": [
+      "パラメータ名が GestureLeft / GestureRight（大文字・小文字も一致）で、型が Int",
+      "戻りの遷移が 2 本ある",
+      "Gesture Manager で両手のハンドサインを切り替えて確認する"
     ]
   },
   {
     "id": "state-change",
-    "name": "アバターの状態変化",
+    "name": "アバターの状態変化（変身）",
     "icon": "RefreshCcw",
     "difficulty": 4,
-    "summary": "変身ボタンで見た目が段階的に変わり、一定時間後に戻る。",
-    "techs": [
-      "expressions-menu",
-      "animator-controller",
-      "vrc-parameter-driver",
-      "animation-clip",
-      "particle-system"
-    ],
-    "keywords": [
-      "変身",
-      "状態",
-      "変化"
-    ],
+    "summary": "変身ボタンで演出の後に見た目が変わり、一定時間後に元に戻る。",
+    "techs": ["expressions-menu", "expression-parameters", "animator-controller", "vrc-parameter-driver", "animation-clip", "particle-system"],
+    "keywords": ["変身", "状態", "変化"],
     "flow": [
-      [
-        {
-          "label": "Button『変身』",
-          "techId": "expressions-menu"
-        }
-      ],
-      [
-        {
-          "label": "変身ステート（演出クリップ）",
-          "techId": "animation-clip"
-        }
-      ],
-      [
-        {
-          "label": "Parameter Driver で状態を記録",
-          "techId": "vrc-parameter-driver"
-        }
-      ],
-      [
-        {
-          "label": "変身後ステート",
-          "techId": "animator-controller"
-        },
-        {
-          "label": "変身エフェクト",
-          "techId": "particle-system"
-        }
-      ],
-      [
-        {
-          "label": "Exit Time で元に戻る"
-        }
-      ]
+      [{ "label": "Button「変身」→ Bool「TransformBtn」", "techId": "expressions-menu" }],
+      [{ "label": "変身演出ステート（エフェクト再生）", "techId": "animation-clip" }, { "label": "Parameter Driver で Transformed = true を記録（Local Only）", "techId": "vrc-parameter-driver" }],
+      [{ "label": "変身中ステート（見た目が変わる）", "techId": "animator-controller" }],
+      [{ "label": "一定時間後に解除ステートへ（Has Exit Time）", "techId": "animator-controller" }, { "label": "Parameter Driver で Transformed = false（Local Only）", "techId": "vrc-parameter-driver" }]
+    ],
+    "steps": [
+      "Expression Parameters に Bool「TransformBtn」と Bool「Transformed」を追加し、どちらも Synced にする（Saved は OFF）。Expressions Menu に Button（TransformBtn）を追加する",
+      "FX に同名の Bool を 2 つ作り、新しいレイヤーに Idle・変身演出・変身中・解除 の 4 ステートを作る",
+      "Idle → 変身演出: 条件「TransformBtn が true」かつ「Transformed が false」。変身演出のクリップで変身エフェクト（Particle）を ON にし、ステートに VRC Avatar Parameter Driver（Local Only ON・Set Transformed = true）を付ける",
+      "変身演出 → 変身中: Has Exit Time ON（演出クリップの再生が終わったら）。変身中のクリップで見た目（衣装・シェイプキーなど）を変え、クリップの長さ＝変身していたい時間にする",
+      "変身中 → 解除: Has Exit Time ON（時間が来たら）。解除ステートに Parameter Driver（Local Only ON・Set Transformed = false）を付ける",
+      "解除 → Idle: 条件「Transformed が false」（他の人の画面で同期を待つため。Exit Time だけにすると、同期が遅れた画面で Idle → 変身中 に戻ってしまうことがある）",
+      "途中から同じインスタンスに来た人のために、Idle → 変身中 の遷移（条件「Transformed が true」かつ「TransformBtn が false」）も作り、Idle からの遷移の並び順で Idle → 変身演出 を先にしておく"
+    ],
+    "notes": [
+      "Button は押すと値が入り、約 1 秒後に自動で戻る（公式）。そのため変身状態の保持には使えず、Parameter Driver で別の同期パラメータ（Transformed）に記録する",
+      "Parameter Driver は Local Only を ON にして、持ち主の画面でだけ書き換える。結果は同期パラメータで他の人に伝わる",
+      "演出や時間の進み方は各プレイヤーの画面で再生されるため、多少のずれは起こりうる"
+    ],
+    "checklist": [
+      "TransformBtn と Transformed が Synced になっている",
+      "Parameter Driver の Local Only が ON",
+      "変身中・解除の遷移が Has Exit Time ON、Idle → 変身演出は OFF",
+      "Gesture Manager で一連の流れ（演出 → 変身 → 時間で解除）を確認する"
     ]
   },
   {
@@ -556,40 +348,33 @@
     "name": "オブジェクトの位置切り替え",
     "icon": "Move",
     "difficulty": 3,
-    "summary": "ペットを肩の上 / 頭の上 / ワールドに置く、を切り替える。",
-    "techs": [
-      "expressions-menu",
-      "vrc-constraints",
-      "animation-clip"
-    ],
-    "keywords": [
-      "位置",
-      "置く",
-      "ワールド固定"
-    ],
+    "summary": "ペットを肩の上 / 頭の上 / ワールドに置く、をメニューで切り替える。",
+    "techs": ["expressions-menu", "expression-parameters", "fx-layer", "animation-clip", "vrc-constraints", "ma-reactive-move"],
+    "keywords": ["位置", "置く", "ワールド固定"],
     "flow": [
-      [
-        {
-          "label": "Int パラメータで位置を選択",
-          "techId": "expressions-menu"
-        }
-      ],
-      [
-        {
-          "label": "位置ごとの Weight クリップ",
-          "techId": "animation-clip"
-        }
-      ],
-      [
-        {
-          "label": "VRC Parent Constraint（Sources: 肩・頭）",
-          "techId": "vrc-constraints"
-        },
-        {
-          "label": "Freeze To World でワールドに置く",
-          "techId": "vrc-constraints"
-        }
-      ]
+      [{ "label": "メニューで位置を選ぶ（Int「PetPos」0 / 1 / 2）", "techId": "expressions-menu" }],
+      [{ "label": "FX のステートが切り替わる", "techId": "fx-layer" }],
+      [{ "label": "位置ごとのクリップ（Weight / Freeze To World）", "techId": "animation-clip" }],
+      [{ "label": "VRC Parent Constraint（Sources: 肩・頭）", "techId": "vrc-constraints" }, { "label": "Freeze To World ON でその場に固定", "techId": "vrc-constraints" }]
+    ],
+    "steps": [
+      "肩（Shoulder または UpperChest）と Head ボーンの子に空の GameObject「Slot_Shoulder」「Slot_Head」を作り、ペットがいるべき位置・向きに合わせる",
+      "ペットはボーンやスロットの子にせず、VRC Parent Constraint を追加する。Sources に Slot_Shoulder（0 番）・Slot_Head（1 番）を登録し、オフセットを 0 にする",
+      "Expression Parameters に Int「PetPos」（Synced）を追加する（0 = 肩、1 = 頭、2 = ワールド）。Expressions Menu に Toggle を 2 つ作り、Parameter をどちらも PetPos、Value を 1（頭）と 2（ワールド）にする。どちらも OFF のとき 0（肩）になる",
+      "クリップを 3 つ作る:「肩」（Weight 1 / 0・Freeze To World OFF）、「頭」（Weight 0 / 1・Freeze To World OFF）、「ワールド」（Weight 1 / 0・Freeze To World ON）。すべてのクリップに 2 つの Weight と Freeze To World を記録する",
+      "FX に同名の Int を作り、3 つのステートを PetPos Equals 0 / 1 / 2 の遷移で切り替える（Has Exit Time OFF）"
+    ],
+    "notes": [
+      "Freeze To World は、アニメーションで ON/OFF する使い方が公式に紹介されている。ON にした時点の位置でその場に固定され、OFF にすると再び Source に追従する",
+      "この例では「ワールド」のクリップで肩の Weight を使うため、ペットは肩の位置に置かれる。頭の上の位置で置きたい場合は、頭用の「ワールド」状態を別に用意する",
+      "Freeze To World は、ワールド空間の特定の位置への配置を保証する方法ではない（公式）",
+      "MA を使う場合は、MA Reactive Move（メニューに反応して移動先やワールド固定を切り替える）でもアニメーションなしで作れる"
+    ],
+    "checklist": [
+      "PetPos が Synced になっている",
+      "すべてのクリップに Weight 2 つと Freeze To World を記録している",
+      "ペットがスロットやボーンの子になっていない",
+      "VRChat 上で「ワールド」を選んだあと歩いて離れ、ペットがその場に残ることを確認する"
     ]
   },
   {
@@ -597,44 +382,26 @@
     "name": "表情とギミックの連動",
     "icon": "Smile",
     "difficulty": 3,
-    "summary": "怒り顔のときだけ頭に怒りマークが出る。",
-    "techs": [
-      "gesture-layer",
-      "fx-layer",
-      "blendshape",
-      "gameobject",
-      "face-emo"
-    ],
-    "keywords": [
-      "表情",
-      "連動"
-    ],
+    "summary": "怒り顔のときだけ、頭に怒りマークが出る。",
+    "techs": ["animator-parameters", "fx-layer", "blendshape", "gameobject", "face-emo"],
+    "keywords": ["表情", "連動"],
     "flow": [
-      [
-        {
-          "label": "ハンドサイン",
-          "techId": "gesture-layer"
-        }
-      ],
-      [
-        {
-          "label": "FX の表情レイヤー",
-          "techId": "fx-layer"
-        }
-      ],
-      [
-        {
-          "label": "怒り顔のシェイプキー",
-          "techId": "blendshape"
-        },
-        {
-          "label": "怒りマーク ON",
-          "techId": "gameobject"
-        }
-      ]
+      [{ "label": "ハンドサイン（GestureLeft / GestureRight）", "techId": "animator-parameters" }],
+      [{ "label": "FX の表情レイヤーが怒り顔ステートへ", "techId": "fx-layer" }],
+      [{ "label": "怒り顔のシェイプキー", "techId": "blendshape" }, { "label": "怒りマークの GameObject ON", "techId": "gameobject" }]
+    ],
+    "steps": [
+      "怒りマークのオブジェクトを頭に付け（MA Bone Proxy か Head の子）、Hierarchy で非表示にしておく",
+      "FX の表情レイヤーで、怒り顔のステートのクリップに「怒り顔のシェイプキー」と「怒りマークの Active ON」の両方を記録する",
+      "他の表情（通常顔など）のクリップには「怒りマークの Active OFF」を記録する（Write Defaults OFF の場合、記録しないと ON のまま残る）",
+      "FaceEmo で表情を作っている場合も、怒り顔に使うアニメーションクリップに怒りマークの ON を含めれば連動する"
     ],
     "notes": [
-      "表情設定に FaceEmo を使う場合も、同じクリップにオブジェクトの ON を含めれば連動できる"
+      "ハンドサインの判定は、FX レイヤーで GestureLeft / GestureRight パラメータを見て行う。Gesture レイヤーは主に手の形を動かすためのもので、表情やオブジェクトの表示は FX で扱う"
+    ],
+    "checklist": [
+      "怒りマークの ON/OFF が、すべての表情クリップに記録されている",
+      "Gesture Manager でハンドサインを切り替えて、怒り顔のときだけマークが出ることを確認する"
     ]
   }
 ]

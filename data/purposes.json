@@ -236,9 +236,9 @@
     "keywords": ["魔法", "撃", "発射", "ビーム", "弾", "飛ばす", "ファイア"],
     "note": "見た目の演出は作れますが、相手にダメージを与えるゲーム的な仕組みはありません。相手側で反応させるには、相手のアバターに対応した Contact Receiver が必要です。",
     "techs": [
-      { "id": "particle-system", "tier": "recommended", "reason": "弾や爆発の見た目を作る基本。Start Speed で前方に飛ばす。" },
+      { "id": "particle-system", "tier": "recommended", "reason": "弾や爆発の見た目を作る基本。Simulation Space を World にして Start Speed で前方に飛ばす。" },
       { "id": "animator", "tier": "recommended", "reason": "メニューやハンドサインで発射のタイミングを制御する。" },
-      { "id": "vrc-constraints", "tier": "alternative", "reason": "発射位置を手に合わせたり、発射時にその場に固定したりする。" },
+      { "id": "vrc-constraints", "tier": "alternative", "reason": "パーティクル以外の物（メッシュの弾など）を発射時にその場に残したい場合に Freeze To World を使う。" },
       { "id": "audiosource", "tier": "alternative", "reason": "発射音を付ける。" },
       { "id": "vrc-raycast", "tier": "advanced", "reason": "狙った先（着弾点）を求める。" },
       { "id": "vrc-contact-sender", "tier": "advanced", "reason": "対応した Receiver を持つアバターに「当たった」ことを伝える。" }
@@ -260,11 +260,11 @@
     "id": "weapon-swing", "label": "武器を振ったときに演出を出したい", "icon": "Swords",
     "description": "剣を振ったときに、軌跡・斬撃エフェクト・音を出す。",
     "keywords": ["武器", "剣", "振", "斬撃", "刀", "斬る", "スイング"],
-    "note": "作れるのは見た目と音の演出です。振った動きを自動で判定する機能はないため、振るアニメーションの再生に合わせて演出を出すか、Contact で接触をきっかけにします。",
+    "note": "作れるのは見た目と音の演出です。VR では剣を振る動き自体はプレイヤーの手の動きで、Trail がその跡を描きます。振ったことを自動で判定する機能はないため、演出はメニューやハンドサインで ON にするか、Contact の接触をきっかけにします。",
     "techs": [
       { "id": "trail-renderer", "tier": "recommended", "reason": "剣先に付けて、振った軌跡を描く。" },
       { "id": "particle-system", "tier": "recommended", "reason": "斬撃・火花のエフェクト。" },
-      { "id": "animation-clip", "tier": "alternative", "reason": "振りのモーションと、演出の ON/OFF のタイミングを記録する。" },
+      { "id": "animation-clip", "tier": "alternative", "reason": "軌跡・エフェクト・効果音の ON/OFF を記録する。" },
       { "id": "animator", "tier": "alternative", "reason": "攻撃の状態を切り替え、演出を再生する。" },
       { "id": "vrc-contact-sender", "tier": "advanced", "reason": "刃に付けて、対応する Receiver を持つアバターに接触を伝える（ダメージ判定ではない）。" },
       { "id": "vrc-constraints", "tier": "advanced", "reason": "武器を手に追従させたり持ち替えたりする。" }
