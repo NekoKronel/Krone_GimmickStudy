@@ -2830,5 +2830,593 @@
       "Blendshapes Sets で、トラッキングのキーとシェイプキー名を対応付ける",
       "詳しい設定（Parameter Behaviors・Viseme Dampen など）は公式ドキュメントを参照する"
     ]
+  },
+  {
+    "id": "vrc-animator-layer-control",
+    "name": "Animator Layer Control",
+    "officialName": "VRC Animator Layer Control（State Behaviour）",
+    "aliases": [
+      "アニメーターレイヤーコントロール",
+      "Animator Layer Controller",
+      "レイヤーウェイト"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Layers3",
+    "summary": "Playable Layer の中の特定の Animator レイヤーの重み（Weight）を、指定した時間をかけて変える。",
+    "description": "Animator Layer Control は State Behaviour の一種で、ステートに入ったときに、選んだ Playable Layer（FX など）の中の特定のレイヤーの重みを、指定した時間をかけて目標の値に変えます。変えた重みは、別のステートでこの State Behaviour がもう一度実行されるまで維持されます。",
+    "beginner": "Animator の中の 1 つのレイヤーを「どれくらい効かせるか（0〜1）」を、ステートに入ったタイミングで切り替える仕組みです。レイヤーをまるごと効かなくしたり、じわっと効かせたりできます。",
+    "capabilities": [
+      "Playable Layer 内の特定レイヤーの重みを目標値に変える",
+      "Blend Duration で、指定した秒数をかけて重みを変える（0 なら即時）"
+    ],
+    "examples": [
+      "あるモードのときだけ、別のレイヤーのアニメーションを効かせる"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "レイヤー",
+      "重み",
+      "ウェイト",
+      "レイヤーを無効",
+      "ステートビヘイビア"
+    ],
+    "tags": [
+      "State Behaviour",
+      "Animator"
+    ],
+    "difficulty": 4,
+    "prerequisites": [
+      "animator-controller",
+      "playable-layers"
+    ],
+    "settings": [
+      {
+        "name": "Playable",
+        "type": "enum",
+        "description": "対象のレイヤーがある Playable Layer を選ぶ。"
+      },
+      {
+        "name": "Layer",
+        "type": "int",
+        "description": "その Playable Layer の中のレイヤー番号（Index）。0 番目（一番上のベースレイヤー）の重みは変えられず、常に 1.0。"
+      },
+      {
+        "name": "Goal Weight",
+        "type": "float",
+        "description": "変化後の重み。"
+      },
+      {
+        "name": "Blend Duration",
+        "type": "float",
+        "description": "目標の重みまで変えるのにかける時間（秒）。0 で即時。"
+      },
+      {
+        "name": "Debug String",
+        "type": "string",
+        "description": "実行時に出力ログへ表示される文字列。デバッグ用。"
+      }
+    ],
+    "limitations": [
+      "0 番目（ベース）のレイヤーの重みは変更できない（常に 1.0）",
+      "重みは、別のステートでこの State Behaviour が再び実行されるまでそのまま残る"
+    ],
+    "cautions": [
+      "ブレンドの途中でステートを抜けると、その時点で目標の重みに即座に設定される",
+      "レイヤーは名前ではなく番号（Index）で指定するため、レイヤーの並びを変えると対象がずれる"
+    ],
+    "setupSteps": [
+      "Animator のステートを選び、Inspector で Add Behaviour → VRC Animator Layer Control を追加する",
+      "Playable と Layer（番号）で対象のレイヤーを指定する",
+      "Goal Weight と Blend Duration を設定する",
+      "元に戻すときは、別のステートに同じ State Behaviour を付けて重みを戻す"
+    ],
+    "related": [
+      "vrc-playable-layer-control",
+      "playable-layers",
+      "animator-controller",
+      "fx-layer"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-09",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "動作・設定項目を公式の State Behaviors ページ（Animator Layer Controller の節）で照合。対応プラットフォームは同ページに記載がないため未記載。"
+    },
+    "addedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    }
+  },
+  {
+    "id": "vrc-playable-layer-control",
+    "name": "Playable Layer Control",
+    "officialName": "VRC Playable Layer Control（State Behaviour）",
+    "aliases": [
+      "プレイアブルレイヤーコントロール",
+      "Action レイヤーの重み"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Layers",
+    "summary": "Playable Layer（Action など）全体の重みを、指定した時間をかけて変える。",
+    "description": "Playable Layer Control は State Behaviour の一種で、Playable Layer 全体の重みを、指定した時間をかけて目標の値に変えます。Animator Layer Control とよく似ていますが、1 つのレイヤーではなく Playable Layer 全体を対象にします。Action レイヤーは既定の重みが 0 のため、このビヘイビアをよく使い、アニメーションが終わったら必ず 0 に戻すよう公式で案内されています。",
+    "beginner": "Action などの Playable Layer をまるごと「どれくらい効かせるか（0〜1）」を、ステートに入ったタイミングで切り替える仕組みです。エモート（Action レイヤー）を作るときによく使います。",
+    "capabilities": [
+      "Playable Layer 全体の重みを目標値に変える",
+      "Blend Duration で、指定した秒数をかけて重みを変える（0 なら即時）"
+    ],
+    "examples": [
+      "Action レイヤーのエモート開始時に重みを 1 にし、終了時に 0 に戻す"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "エモート",
+      "Action",
+      "アクションレイヤー",
+      "レイヤー",
+      "重み",
+      "ウェイト",
+      "ステートビヘイビア"
+    ],
+    "tags": [
+      "State Behaviour",
+      "Playable Layers"
+    ],
+    "difficulty": 4,
+    "prerequisites": [
+      "animator-controller",
+      "playable-layers"
+    ],
+    "settings": [
+      {
+        "name": "Layer",
+        "type": "enum",
+        "description": "重みを変える Playable Layer。"
+      },
+      {
+        "name": "Goal Weight",
+        "type": "float",
+        "description": "ブレンド完了後の重み。"
+      },
+      {
+        "name": "Blend Duration",
+        "type": "float",
+        "description": "目標の重みまで変えるのにかける時間（秒）。0 で即時。"
+      },
+      {
+        "name": "Debug String",
+        "type": "string",
+        "description": "実行時に出力ログへ表示される文字列。デバッグ用。"
+      }
+    ],
+    "cautions": [
+      "Action レイヤーは既定の重みが 0。アニメーションが終わったら必ず 0 に戻す（公式）",
+      "ブレンドの途中でステートを抜けると、その時点で目標の重みに即座に設定される"
+    ],
+    "setupSteps": [
+      "Animator のステートを選び、Inspector で Add Behaviour → VRC Playable Layer Control を追加する",
+      "Layer で対象の Playable Layer を選ぶ",
+      "Goal Weight と Blend Duration を設定する",
+      "アニメーション終了後のステートにも付けて、重みを元に戻す"
+    ],
+    "related": [
+      "vrc-animator-layer-control",
+      "playable-layers",
+      "tracking-control",
+      "animator-controller"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-09",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "動作・設定項目を公式の State Behaviors ページ（Playable Layer Control の節）で照合。対応プラットフォームは同ページに記載がないため未記載。"
+    },
+    "addedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    }
+  },
+  {
+    "id": "vrc-locomotion-control",
+    "name": "Animator Locomotion Control",
+    "officialName": "VRC Animator Locomotion Control（State Behaviour）",
+    "aliases": [
+      "ロコモーションコントロール",
+      "移動を止める",
+      "移動無効"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Anchor",
+    "summary": "ステートに入ったときに、コントローラーでの移動（ロコモーション）を無効／有効にする。",
+    "description": "Animator Locomotion Control は State Behaviour の一種で、ステートに入ったときに、操作による移動（ロコモーション）を無効または有効にします。設定は、別のステートでこの State Behaviour が再び実行されるまで維持されます。デスクトップでは平行移動ができなくなり、視点の回転は上下方向だけになります。VR ではコントローラーでの移動と回転ができなくなり、ハーフボディ IK が制限されます（フルボディ IK は影響を受けません）。どちらのモードでもプレイヤーのカプセル（当たり判定）がその場に固定されます。",
+    "beginner": "ポーズ中やエモート中などに、スティック操作で歩いたり回ったりできないようにする仕組みです。現実で体を動かす移動（ルームスケール）はそのままできます。",
+    "capabilities": [
+      "操作による移動（ロコモーション）の無効化・再有効化"
+    ],
+    "examples": [
+      "座る・寝るなどのポーズ中に、スティックで移動しないようにする"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "移動",
+      "移動しない",
+      "歩けない",
+      "固定",
+      "ポーズ",
+      "座る",
+      "ステートビヘイビア"
+    ],
+    "tags": [
+      "State Behaviour",
+      "移動"
+    ],
+    "difficulty": 3,
+    "prerequisites": [
+      "animator-controller"
+    ],
+    "settings": [
+      {
+        "name": "Disable Locomotion",
+        "type": "bool",
+        "description": "True で操作による移動を無効化、False で有効化。ルームスケールでの移動は無効にならない。"
+      },
+      {
+        "name": "Debug String",
+        "type": "string",
+        "description": "実行時に出力ログへ表示される文字列。デバッグ用。"
+      }
+    ],
+    "limitations": [
+      "ルームスケール（現実で歩く）による移動は止められない",
+      "VR ではハーフボディ IK が制限されるが、フルボディ IK には影響しない"
+    ],
+    "cautions": [
+      "無効にしたまま戻し忘れると移動できなくなる。終了時のステートで Disable Locomotion を False にして戻す"
+    ],
+    "setupSteps": [
+      "Animator のステートを選び、Inspector で Add Behaviour → VRC Animator Locomotion Control を追加する",
+      "移動を止めたいステートでは Disable Locomotion を ON にする",
+      "終了時のステートにも追加し、Disable Locomotion を OFF にして元に戻す"
+    ],
+    "related": [
+      "tracking-control",
+      "vrc-temporary-pose-space",
+      "animator-controller",
+      "playable-layers"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-09",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "動作・設定項目を公式の State Behaviors ページ（Animator Locomotion Control の節）で照合。対応プラットフォームは同ページに記載がないため未記載。"
+    },
+    "addedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 3
+    }
+  },
+  {
+    "id": "vrc-temporary-pose-space",
+    "name": "Animator Temporary Pose Space",
+    "officialName": "VRC Animator Temporary Pose Space（State Behaviour）",
+    "aliases": [
+      "テンポラリーポーズスペース",
+      "Pose Space",
+      "視点の高さ"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Armchair",
+    "summary": "座る・寝るなど姿勢が変わったときに、視点をその時点の頭の位置に合わせる。",
+    "description": "Animator Temporary Pose Space は State Behaviour の一種で、アバターを着ている人の視点を、そのステートの時点での頭の位置へ移します。設定した視点は、別のステートでこの State Behaviour が再び実行されて解除されるまで維持されます。公式では、座る・地面に寝るなど姿勢の変化で視点の高さを変える必要がある場合にだけ使うよう案内されており、アバターの「拡大縮小」に使うと大きな不具合の原因になるとされています。",
+    "beginner": "座りポーズや寝転びポーズのとき、目線の高さをアバターの頭の位置に合わせる仕組みです。ポーズを終えるときは Exit で元の視点に戻します。",
+    "capabilities": [
+      "視点をその時点の頭の位置に移す（Enter）",
+      "視点を既定に戻す（Exit）",
+      "遅延時間を指定して、アニメーションのブレンド後に視点を移す"
+    ],
+    "examples": [
+      "座りポーズ・寝転びポーズで目線を下げる"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "視点",
+      "目線",
+      "座る",
+      "寝る",
+      "寝転び",
+      "ポーズ",
+      "ステートビヘイビア"
+    ],
+    "tags": [
+      "State Behaviour",
+      "視点"
+    ],
+    "difficulty": 4,
+    "prerequisites": [
+      "animator-controller"
+    ],
+    "settings": [
+      {
+        "name": "Pose Space",
+        "type": "enum",
+        "description": "Enter で視点を設定、Exit で既定に戻す。"
+      },
+      {
+        "name": "Fixed Delay",
+        "type": "bool",
+        "description": "Delay Time を固定の時間とするか、ステートの長さに対する割合とするか。"
+      },
+      {
+        "name": "Delay Time",
+        "type": "float",
+        "description": "値を入れると、その遅延の後に視点が設定される。アニメーションへのブレンドに時間がかかる場合に便利。"
+      },
+      {
+        "name": "Debug String",
+        "type": "string",
+        "description": "実行時に出力ログへ表示される文字列。デバッグ用。"
+      }
+    ],
+    "limitations": [
+      "姿勢の変化（座る・寝るなど）で視点の高さを変える用途専用。アバターの拡大縮小には使えない（公式）"
+    ],
+    "cautions": [
+      "Delay Time が経過する前にステートを抜ける・中断されると、この State Behaviour は実行されない（公式）",
+      "拡大縮小の目的で使うと大きな不具合の原因になる（公式）",
+      "視点は、別のステートで解除（Exit）されるまで残る"
+    ],
+    "setupSteps": [
+      "ポーズのアニメーションを再生するステートに Add Behaviour → VRC Animator Temporary Pose Space を追加し、Pose Space を Enter にする",
+      "ポーズへのブレンドに時間がかかる場合は Delay Time を設定する",
+      "ポーズ終了時のステートにも追加し、Pose Space を Exit にして視点を戻す"
+    ],
+    "related": [
+      "tracking-control",
+      "vrc-locomotion-control",
+      "animator-controller",
+      "playable-layers"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-09",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "動作・設定項目・注意事項を公式の State Behaviors ページ（Animator Temporary Pose Space の節）で照合。対応プラットフォームは同ページに記載がないため未記載。"
+    },
+    "addedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 3
+    }
+  },
+  {
+    "id": "vrc-animator-play-audio",
+    "name": "Animator Play Audio",
+    "officialName": "VRC Animator Play Audio（State Behaviour）",
+    "aliases": [
+      "アニメータープレイオーディオ",
+      "Play Audio",
+      "ステートで音を鳴らす"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "audio",
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Volume2",
+    "summary": "ステートに入ったときに AudioSource のクリップ・ピッチ・ループを変えたり、再生・停止したりする。",
+    "description": "Animator Play Audio は State Behaviour の一種で、ステートに入ったとき（設定によっては抜けたとき）に AudioSource を操作します。再生するクリップ・音量・ピッチ・ループを変更し、AudioSource を再生または停止できます。複数のクリップを登録して、ランダム・順番・パラメータの値で選ぶこともできます。",
+    "beginner": "Animator のステートに入った瞬間に、効果音を鳴らしたり止めたりできる仕組みです。複数の音を登録して、毎回違う音を鳴らすこともできます。",
+    "capabilities": [
+      "ステートに入ったとき／抜けたときに AudioSource を再生・停止",
+      "再生するクリップを Random / Unique Random / Roundabout / Parameter で選ぶ",
+      "音量・ピッチをランダムな範囲で変える",
+      "ループの ON / OFF を切り替える",
+      "再生開始を遅らせる（0〜60 秒）"
+    ],
+    "examples": [
+      "ハンドサインで効果音を鳴らす",
+      "同期した Int パラメータで、全員に同じ効果音を選ばせる"
+    ],
+    "purposes": [
+      "sound"
+    ],
+    "keywords": [
+      "音",
+      "効果音",
+      "SE",
+      "鳴らす",
+      "ランダム",
+      "サウンド",
+      "ステートビヘイビア"
+    ],
+    "tags": [
+      "State Behaviour",
+      "サウンド"
+    ],
+    "difficulty": 3,
+    "prerequisites": [
+      "audiosource",
+      "animator-controller"
+    ],
+    "settings": [
+      {
+        "name": "Source Path",
+        "type": "string",
+        "description": "アバターのルートから見た AudioSource の相対パス。AudioSource を選ぶと自動入力できる。ルートにある場合は空欄。最初に見つからなかった場合、この State Behaviour は無効になる。"
+      },
+      {
+        "name": "Playback Order",
+        "type": "enum",
+        "description": "Random（既定）/ Unique Random（同じクリップを連続で選ばない）/ Roundabout（順番に繰り返す）/ Parameter（Expression Parameters に定義した Int パラメータの値で選ぶ。見つからなければ最初のクリップ）。"
+      },
+      {
+        "name": "Clips",
+        "type": "list",
+        "description": "このステートで AudioSource に適用する AudioClip のリスト。"
+      },
+      {
+        "name": "Random Volume",
+        "type": "range",
+        "description": "Min / Max（既定 1 / 1）。0〜1 に制限。"
+      },
+      {
+        "name": "Random Pitch",
+        "type": "range",
+        "description": "Min / Max（既定 1 / 1）。-3〜3 に制限。"
+      },
+      {
+        "name": "Loop",
+        "type": "bool",
+        "description": "AudioSource のループを有効にするか。"
+      },
+      {
+        "name": "On Enter",
+        "type": "bool",
+        "description": "ステートに入ったときに Stop Audio Source / Play Audio Source を行うか（既定はどちらも有効）。"
+      },
+      {
+        "name": "On Exit",
+        "type": "bool",
+        "description": "ステートを抜けたときに Stop Audio Source / Play Audio Source を行うか（既定はどちらも無効）。"
+      },
+      {
+        "name": "Play On Enter Delay In Seconds",
+        "type": "float",
+        "description": "On Enter で再生するまでの遅延（0〜60 秒、既定 0）。"
+      },
+      {
+        "name": "各設定の適用条件",
+        "type": "enum",
+        "description": "Always Apply / Apply If Stopped（既定。再生中なら適用しない）/ Never Apply。"
+      }
+    ],
+    "limitations": [
+      "Playback Order は全員に同じ順番・同じクリップで再生されることを保証しない（Random は人によって違うクリップになることがある）"
+    ],
+    "cautions": [
+      "全員に同じ音を聞かせたい場合は、ステートを分けるか、Playback Order を Parameter にして同期パラメータと組み合わせる（公式）",
+      "サブステートマシン自体に付けるのは非推奨。サブステートマシン内の全ての遷移で実行され、他の State Behaviour と予期しない干渉が起きることがある（公式）",
+      "既定の Apply If Stopped では、前のクリップが再生中で Stop Audio Source（On Enter）が無効だと設定が適用されない"
+    ],
+    "setupSteps": [
+      "アバター内に AudioSource を用意する",
+      "音を鳴らしたいステートに Add Behaviour → VRC Animator Play Audio を追加する",
+      "AudioSource を選んで Source Path を入力し、Clips に音を登録する",
+      "Playback Order や On Enter / On Exit を設定する"
+    ],
+    "related": [
+      "audiosource",
+      "animator-controller",
+      "expression-parameters",
+      "vrc-parameter-driver"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-09",
+      "version": "VRChat SDK 3.10.6",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "動作・設定項目・既定値・制限範囲を公式の State Behaviors ページ（Animator Play Audio の節）で照合。対応プラットフォームは同ページに記載がないため未記載。"
+    },
+    "addedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    }
   }
 ]
