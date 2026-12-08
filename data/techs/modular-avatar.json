@@ -2093,5 +2093,517 @@
       "設定項目はなく、細かな位置の制御は中に置いた物を Parent Constraint などで動かして行う（公式）",
       "「手に持っているものをその場に置く」のような切り替え自体の機能はない（切り替えたい場合は MA Reactive Move を検討）"
     ]
+  },
+  {
+    "id": "ma-merge-motion",
+    "name": "MA Merge Motion",
+    "officialName": "ModularAvatarMergeBlendTree",
+    "aliases": [
+      "Merge Blend Tree",
+      "マージモーション",
+      "マージブレンドツリー",
+      "常時再生"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "animator"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "GitMerge",
+    "summary": "ブレンドツリーやアニメーションを FX の 1 つのレイヤーにまとめ、常に再生させる（上級者向け）。",
+    "beginner": "「ずっと再生しっぱなしでよいアニメーション」やブレンドツリーを、アバターの FX にまとめて入れてくれる上級者向けの部品です。ON/OFF を切り替えたいものには向きません。",
+    "description": "MA Merge Motion は、指定したブレンドツリー（またはアニメーションクリップ）をアバターの FX コントローラーに統合します。ビルド時に FX の最上位に新しいレイヤーが 1 つ作られ、その中の Direct Blend Tree に各モーションがまとめて入ります（各モーションの重みは常に 1）。複数のギミックを 1 レイヤーにまとめてレイヤー数による負担を減らす用途や、常に再生され続けるアニメーションを設定する用途に使います。1.12 より前は「Merge Blend Tree」という名前で、内部のコンポーネント名は今も ModularAvatarMergeBlendTree です。",
+    "howItWorks": "ビルド時に FX コントローラーの最上位へ、Write Defaults が ON の単一ステートを持つレイヤーが作られます。そのステートの中身は Direct Blend Tree で、統合された各モーションがその子として、重みのパラメーターが常に 1 の状態で入ります（公式）。",
+    "capabilities": [
+      "ブレンドツリーを FX の 1 つのレイヤーに統合する",
+      "アニメーションクリップを指定して常時再生させる（1.12 以降）",
+      "複数のギミックを 1 レイヤーにまとめてレイヤー数を減らす"
+    ],
+    "examples": [
+      "パラメーターの値に応じて連続的に変化するブレンドツリー型のギミックを常時有効にする",
+      "常に適用しておきたいアニメーションを入れる"
+    ],
+    "merits": [
+      "複数のギミックを 1 つのレイヤーにまとめられ、オーバーヘッドを下げられる（公式）",
+      "Animator Controller を自分で用意しなくても、ブレンドツリーを FX に組み込める"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "上級者向けで、Direct Blend Tree の仕組みを理解している必要がある"
+    ],
+    "limitations": [
+      "モーションを有効／無効に切り替える用途には向かない（公式）",
+      "時間とともに値が変化するアニメーションには推奨されない。Unity ではブレンドツリー内の全アニメーションの長さが揃えられるため、再生速度が予測しにくくなる。この場合は MA Merge Animator を使う（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "Project ウィンドウで右クリック → Create → BlendTree でブレンドツリーを作り、中身を設定する（アニメーションクリップを直接使う場合は不要）",
+      "GameObject に MA Merge Motion を追加し、Motion 欄にブレンドツリー（またはアニメーションクリップ）を指定する",
+      "必要に応じて Path Mode と Relative Path Root を設定する（MA Merge Animator と同じ考え方）"
+    ],
+    "misconceptions": [
+      "「Merge Blend Tree」と「Merge Motion」は同じコンポーネント（1.12 で改名。旧バージョンのアセットは自動で新しいものに置き換わる。公式）"
+    ],
+    "settings": [
+      {
+        "name": "Motion",
+        "type": "object",
+        "description": "統合するブレンドツリー、またはアニメーションクリップ。指定したものは常に再生される。"
+      },
+      {
+        "name": "Path Mode",
+        "type": "enum",
+        "description": "アニメーションのパスの解釈方法。MA Merge Animator と同様に設定する。"
+      },
+      {
+        "name": "Relative Path Root",
+        "type": "object",
+        "description": "パスを相対で解釈するときの基準オブジェクト。MA Merge Animator と同様に設定する。"
+      }
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "ブレンドツリー",
+      "まとめる",
+      "常時再生",
+      "レイヤー削減",
+      "Direct Blend Tree",
+      "軽量化"
+    ],
+    "tags": [
+      "MA",
+      "Animator",
+      "ブレンドツリー"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 3,
+      "application": 3
+    },
+    "related": [
+      "ma-merge-animator",
+      "blend-tree",
+      "fx-layer",
+      "animation-clip"
+    ],
+    "alternatives": [
+      "ma-merge-animator"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Merge Motion (Blend Tree)",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-blend-tree"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-08",
+      "version": "Modular Avatar 1.19.3",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: merge-blend-tree",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/merge-blend-tree"
+        }
+      ],
+      "note": "公式ドキュメント本文で目的・使うべき/使うべきでない場合・仕組み（FX 最上位の Direct Blend Tree レイヤー、WD ON）・1.12 での改名を確認。各項目の既定値は記載なし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "ma-visible-head-accessory",
+    "name": "MA Visible Head Accessory",
+    "aliases": [
+      "ビジブルヘッドアクセサリー",
+      "一人称で見える",
+      "自分の髪を見る"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "rendering"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Eye",
+    "summary": "頭（Head ボーン）に付いた髪やアクセサリーを、自分の一人称視点でも見えるようにする。",
+    "beginner": "VRChat では自分の頭に付いた物は自分の視点からは見えません。この部品を付けると、鏡を見なくても自分の髪やアクセサリーが見えるようになります。設定項目はなく、付けるだけです。",
+    "description": "MA Visible Head Accessory を Head ボーンの子孫の GameObject に付けると、そのオブジェクトが一人称視点でも表示されます。VRChat では VRC Head Chop を使って選んだボーンを表示しますが、単に Head Chop を使う場合と違い、表示するボーンと非表示の Head ボーンの両方にウェイトが乗ったポリゴンを見つけて、プロキシボーンを追加してウェイトを付け替え、ポリゴンが視点に突き刺さらないようにメッシュを調整します（公式）。",
+    "capabilities": [
+      "Head ボーン配下の髪やアクセサリーを一人称視点で見えるようにする",
+      "視点を貫通するポリゴンが出ないようにメッシュのウェイトを自動調整する"
+    ],
+    "examples": [
+      "自分の髪の毛先や耳を一人称で見えるようにする",
+      "頭に付けた帽子のつばやアクセサリーを視界に入れる"
+    ],
+    "merits": [
+      "設定項目がなく、付けるだけで使える（公式）",
+      "VRC Head Chop を直接使う場合と違い、視点を貫通するポリゴンが出ないよう自動で調整される（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "limitations": [
+      "PhysBone チェーンの子には付けられない（代わりにその親に付ける。公式）",
+      "Head の子すべてに付けると、前髪が常に視界に入って邪魔になる（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "見えるようにしたいオブジェクト（Head ボーンの子孫）を選ぶ",
+      "MA Visible Head Accessory を追加する（設定項目はなし）"
+    ],
+    "misconceptions": [
+      "頭全体を見えるようにする部品ではない。見せたい部分だけに付ける（すべてに付けると前髪が視界をふさぐ）"
+    ],
+    "purposes": [
+      "toggle-visibility"
+    ],
+    "keywords": [
+      "一人称",
+      "自分の髪",
+      "見えない",
+      "視点",
+      "頭",
+      "アクセサリー",
+      "Head Chop"
+    ],
+    "tags": [
+      "MA",
+      "表示",
+      "一人称"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "vrc-head-chop",
+      "vrc-physbone"
+    ],
+    "alternatives": [
+      "vrc-head-chop"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Visible Head Accessory",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/visible-head-accessory"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-08",
+      "version": "Modular Avatar 1.19.3",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: visible-head-accessory",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/visible-head-accessory"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・設定項目なし・仕組み（VRCHeadChop＋プロキシボーンによるウェイト調整）・使うべきでない場合を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "ma-platform-filter",
+    "name": "MA Platform Filter",
+    "aliases": [
+      "プラットフォームフィルター",
+      "VRChat 専用",
+      "Resonite 用"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "LayoutGrid",
+    "summary": "ビルドする対象のプラットフォーム（VRChat・Resonite など）によって、GameObject を含めたり除いたりする。",
+    "beginner": "同じアバターを VRChat 以外のサービス（Resonite など）でも使うときに、「このオブジェクトは VRChat のときだけ入れる」「Resonite のときは外す」を指定できる部品です。",
+    "description": "MA Platform Filter を付けた GameObject は、ビルド対象のプラットフォームに応じてアバターに含まれるか、取り除かれるかが決まります。各フィルターは Platform と Include／Exclude を設定し、1 つの GameObject に複数付けて複数のプラットフォームを指定できます（公式）。",
+    "capabilities": [
+      "特定のプラットフォーム向けにビルドしたときだけ GameObject を含める（Include）",
+      "特定のプラットフォームでは GameObject を取り除く（Exclude）",
+      "1 つの GameObject に複数付けて複数のプラットフォームを指定する"
+    ],
+    "examples": [
+      "VRChat 専用のギミックを VRChat 向けのビルドにだけ入れる",
+      "Resonite 向けのビルドでは特定のオブジェクトを外す"
+    ],
+    "merits": [
+      "1 つのアバターデータを複数のプラットフォームで使い分けられる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "VRChat だけで使うアバターでは基本的に必要ない"
+    ],
+    "limitations": [
+      "1 つの GameObject に Include と Exclude のフィルターを混在させるとエラーになる（公式）",
+      "多くの MA の機能はもともと対応プラットフォームが限られている（例: MA Merge Animator は VRChat でのみ動作）ため、そのような場合は Platform Filter は必ずしも必要ない（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "振り分けたい GameObject に MA Platform Filter を追加する",
+      "Platform で対象のプラットフォーム（例: VRChat）を選ぶ",
+      "そのプラットフォームでだけ残すなら Include、取り除くなら Exclude にする"
+    ],
+    "settings": [
+      {
+        "name": "Platform",
+        "type": "enum",
+        "description": "対象のプラットフォーム（VRChat、Resonite など）。"
+      },
+      {
+        "name": "Include / Exclude",
+        "type": "enum",
+        "description": "Include: 指定プラットフォーム向けのビルドでのみ残す。Exclude: 指定プラットフォームでは取り除く。"
+      }
+    ],
+    "keywords": [
+      "プラットフォーム",
+      "Resonite",
+      "VRChat だけ",
+      "除外",
+      "振り分け"
+    ],
+    "tags": [
+      "MA",
+      "ビルド",
+      "マルチプラットフォーム"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "ma-merge-animator",
+      "gameobject"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Platform Filter",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/platform-filter"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-08",
+      "version": "Modular Avatar 1.19.3",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: platform-filter",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/platform-filter"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・Platform と Include/Exclude の設定・混在時のエラー・使うべきでない場合を確認。選べるプラットフォームの完全な一覧と既定値は記載なし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "ma-scale-adjuster",
+    "name": "MA Scale Adjuster",
+    "aliases": [
+      "スケールアジャスター",
+      "ボーンの拡大縮小",
+      "サイズ調整"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "structure"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Scaling",
+    "summary": "子ボーンを崩さずに、特定のボーンだけを X/Y/Z 別々に拡大縮小する（衣装のサイズ合わせ向け）。",
+    "beginner": "専用でない衣装を着せるときに、腕や胴など一部のボーンだけ太さや長さを変えたいときの部品です。普通に拡大縮小すると子のボーンまで歪みますが、これを使うとそのボーンだけを調整できます。",
+    "description": "MA Scale Adjuster をボーンに付けると、Unity のスケールツールで変更したときに、そのボーンだけが拡大縮小され、回転した子ボーンに問題が起きません。主に、そのアバター用に作られていない衣装を合わせるときに使います（公式）。",
+    "capabilities": [
+      "特定のボーンだけを X/Y/Z 別々に拡大縮小する",
+      "子ボーンを歪ませずに寸法を調整する"
+    ],
+    "examples": [
+      "非対応衣装の袖や胴回りの太さを合わせる"
+    ],
+    "merits": [
+      "回転した子ボーンを崩さずに、そのボーンだけの寸法を変えられる（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "limitations": [
+      "X/Y/Z を同じ比率で拡大縮小するだけなら、通常の Unity のスケール操作の方がよい（公式）",
+      "効くのは Unity のスケールツールのみ。移動／回転／拡大縮小をまとめた複合ツールで操作すると子にも影響する（公式）",
+      "複数のボーンを同時に選んで調整できるが、ボーンが回転していると結果が完全にならない場合がある（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "寸法を変えたいボーンに MA Scale Adjuster を追加する",
+      "Unity のスケールツールを選んでスケールを変更する（そのボーンだけに効く）",
+      "子ボーンの位置も合わせて調整したい場合は Adjust child positions を使う"
+    ],
+    "misconceptions": [
+      "Adjust child positions は個々のコンポーネントの設定ではなく、すべての Scale Adjuster に共通するエディタ全体の設定で、Unity を再起動するとリセットされる（公式）"
+    ],
+    "settings": [
+      {
+        "name": "Adjust child positions",
+        "type": "bool",
+        "description": "親のスケールを変えたときに、子ボーンの相対位置も調整するか。子ボーンの位置のみを調整し、スケールは変えない。エディタ全体の設定で、Unity の再起動でリセットされる。"
+      }
+    ],
+    "purposes": [
+      "merge-outfit"
+    ],
+    "keywords": [
+      "衣装",
+      "サイズ",
+      "合わない",
+      "非対応衣装",
+      "太さ",
+      "拡大縮小",
+      "ボーン"
+    ],
+    "tags": [
+      "MA",
+      "衣装",
+      "スケール"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 1
+    },
+    "related": [
+      "ma-merge-armature",
+      "transform"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Scale Adjuster",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/scale-adjuster"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-08",
+      "version": "Modular Avatar 1.19.3",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: scale-adjuster",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/scale-adjuster"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・Adjust child positions の挙動・スケールツールのみ有効などの注意点を確認。既定値は記載なし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "ma-physbone-blocker",
+    "name": "MA PhysBone Blocker",
+    "aliases": [
+      "フィジボーンブロッカー",
+      "揺れ止め",
+      "揺れないようにする"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "physics"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Shield",
+    "summary": "尻尾や耳など揺れるボーンに付けた小物が、親の PhysBone で一緒に揺らされないようにする。",
+    "beginner": "揺れる尻尾や耳にアクセサリーを付けると、アクセサリー自体まで揺れの計算に巻き込まれてしまいます。この部品を付けると、アクセサリーは揺れの計算から外れ、付け根にしっかり付いたまま動きます。",
+    "description": "MA PhysBone Blocker は、親オブジェクトに付いた PhysBone が、このオブジェクト（とその子）に影響しないようにします。親に影響する PhysBone の Ignore リストに、このオブジェクトを追加することで実現しています。ブロックしたオブジェクトに、別の PhysBone を付けることもできます（公式）。",
+    "capabilities": [
+      "親の PhysBone の影響から子オブジェクトを外す",
+      "ブロックしたオブジェクトに独自の PhysBone を付ける"
+    ],
+    "examples": [
+      "尻尾や耳の PhysBone チェーンに付けたリボンや鈴を、付け根に固定したまま動かす"
+    ],
+    "merits": [
+      "PhysBone の Ignore Transforms を手で設定しなくてよい",
+      "MA Bone Proxy と組み合わせると、既存の PhysBone チェーンに付けたオブジェクトをしっかり固定できる（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "揺れの計算から外したいオブジェクトに MA PhysBone Blocker を追加する",
+      "MA Bone Proxy で PhysBone チェーンに付ける場合は、Bone Proxy と同じオブジェクトに付ける（公式の推奨）"
+    ],
+    "misconceptions": [
+      "オブジェクトが動かなくなるわけではない。親のボーンにはそのまま付いて動き、親の PhysBone による揺れの計算対象から外れるだけ"
+    ],
+    "purposes": [
+      "attach-to-body"
+    ],
+    "keywords": [
+      "揺れない",
+      "尻尾",
+      "耳",
+      "アクセサリー",
+      "固定",
+      "PhysBone",
+      "巻き込まれる"
+    ],
+    "tags": [
+      "MA",
+      "PhysBone",
+      "アクセサリー"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "related": [
+      "vrc-physbone",
+      "ma-bone-proxy"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: PhysBone Blocker",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/physbone-blocker"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-08",
+      "version": "Modular Avatar 1.19.3",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: physbone-blocker",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/physbone-blocker"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・仕組み（親の PhysBone の Ignore リストへ追加）・Bone Proxy との併用を確認。設定項目の記載はなし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-08",
+    "updatedAt": "2026-12-08"
   }
 ]
