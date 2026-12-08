@@ -33,7 +33,8 @@
       { "id": "parent-child", "tier": "recommended", "reason": "付けたいボーン（Head など）の子に入れるだけ。最も簡単で軽い。" },
       { "id": "ma-bone-proxy", "tier": "recommended", "reason": "プレハブ配布や非破壊改変ならこれ。ビルド時に指定ボーンの子へ移動する。" },
       { "id": "ma-merge-armature", "tier": "alternative", "reason": "ボーン入りのアクセサリー（揺れものを含む）を統合する場合。" },
-      { "id": "vrc-physbone", "tier": "advanced", "reason": "付けたアクセサリーの一部を揺らしたい場合に追加する。" }
+      { "id": "vrc-physbone", "tier": "advanced", "reason": "付けたアクセサリーの一部を揺らしたい場合に追加する。" },
+      { "id": "ma-physbone-blocker", "tier": "advanced", "reason": "尻尾や耳など揺れるボーンに付けた小物を、親の揺れに巻き込まれないようにする。" }
     ],
     "gimmicks": ["accessory-follow"]
   },
@@ -88,7 +89,8 @@
     "techs": [
       { "id": "ma-merge-armature", "tier": "recommended", "reason": "衣装のボーンを同名のアバターのボーンへ統合する。Setup Outfit で自動設定。" },
       { "id": "ma-blendshape-sync", "tier": "alternative", "reason": "体型のシェイプキーを衣装にも反映して、貫通を防ぐ。" },
-      { "id": "ma-replace-object", "tier": "advanced", "reason": "元のアバターのオブジェクトを改変版に置き換える場合。" }
+      { "id": "ma-replace-object", "tier": "advanced", "reason": "元のアバターのオブジェクトを改変版に置き換える場合。" },
+      { "id": "ma-scale-adjuster", "tier": "alternative", "reason": "専用でない衣装のサイズ合わせで、特定のボーンだけを子ボーンを崩さずに拡大縮小する。" }
     ],
     "gimmicks": ["outfit-switch"]
   },
@@ -151,7 +153,8 @@
       { "id": "gameobject", "tier": "alternative", "reason": "Active の ON/OFF が表示切替の本体。" },
       { "id": "animation-clip", "tier": "alternative", "reason": "Active を切り替えるクリップを作る（自分で Animator を組む場合）。" },
       { "id": "fx-layer", "tier": "advanced", "reason": "表示切替のアニメーションを置くレイヤー。" },
-      { "id": "vrc-head-chop", "tier": "advanced", "reason": "一人称視点だけの表示／非表示を制御したい場合。" }
+      { "id": "vrc-head-chop", "tier": "advanced", "reason": "一人称視点だけの表示／非表示を制御したい場合。" },
+      { "id": "ma-visible-head-accessory", "tier": "advanced", "reason": "頭に付いた髪やアクセサリーを、自分の一人称視点でも見えるようにする。" }
     ],
     "gimmicks": ["item-toggle", "outfit-switch"]
   },
@@ -188,7 +191,8 @@
       { "id": "animation-clip", "tier": "recommended", "reason": "何をどう変化させるかを記録する。" },
       { "id": "animator-controller", "tier": "recommended", "reason": "いつ再生するかを決める状態遷移図。" },
       { "id": "blend-tree", "tier": "alternative", "reason": "値に応じてなめらかに混ぜたい場合。" },
-      { "id": "playable-layers", "tier": "advanced", "reason": "VRChat でアニメーションを置く場所（レイヤー）の役割を知る。" }
+      { "id": "playable-layers", "tier": "advanced", "reason": "VRChat でアニメーションを置く場所（レイヤー）の役割を知る。" },
+      { "id": "ma-merge-motion", "tier": "advanced", "reason": "常に再生しておくブレンドツリーやアニメーションを FX にまとめて入れる（上級者向け）。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },
