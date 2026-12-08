@@ -192,7 +192,11 @@
       { "id": "animator-controller", "tier": "recommended", "reason": "いつ再生するかを決める状態遷移図。" },
       { "id": "blend-tree", "tier": "alternative", "reason": "値に応じてなめらかに混ぜたい場合。" },
       { "id": "playable-layers", "tier": "advanced", "reason": "VRChat でアニメーションを置く場所（レイヤー）の役割を知る。" },
-      { "id": "ma-merge-motion", "tier": "advanced", "reason": "常に再生しておくブレンドツリーやアニメーションを FX にまとめて入れる（上級者向け）。" }
+      { "id": "ma-merge-motion", "tier": "advanced", "reason": "常に再生しておくブレンドツリーやアニメーションを FX にまとめて入れる（上級者向け）。" },
+      { "id": "vrc-playable-layer-control", "tier": "advanced", "reason": "Action レイヤーのエモートなどで、Playable Layer 全体の重みを切り替える。" },
+      { "id": "vrc-animator-layer-control", "tier": "advanced", "reason": "特定の Animator レイヤーだけ効かせる・止める。" },
+      { "id": "vrc-locomotion-control", "tier": "advanced", "reason": "ポーズやエモートの間、スティックでの移動を止める。" },
+      { "id": "vrc-temporary-pose-space", "tier": "advanced", "reason": "座る・寝るポーズで、視点の高さを頭の位置に合わせる。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },
@@ -256,7 +260,8 @@
     "techs": [
       { "id": "audiosource", "tier": "recommended", "reason": "音を再生するコンポーネント。" },
       { "id": "gameobject", "tier": "recommended", "reason": "Play On Awake の AudioSource を ON にして鳴らすのが基本。" },
-      { "id": "animator", "tier": "alternative", "reason": "鳴らすタイミング（オブジェクトの ON など）を制御する。" }
+      { "id": "animator", "tier": "alternative", "reason": "鳴らすタイミング（オブジェクトの ON など）を制御する。" },
+      { "id": "vrc-animator-play-audio", "tier": "alternative", "reason": "ステートに入った瞬間に音を鳴らす・止める。複数の音から選んで鳴らせる。" }
     ],
     "gimmicks": ["slash", "grabbable"]
   },
