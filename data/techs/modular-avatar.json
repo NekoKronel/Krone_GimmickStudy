@@ -1234,7 +1234,10 @@
       }
     ],
     "cautions": [
-      "MA 1.19.0 以降、Menu Item の設定が Expression Parameters 側の既定値を上書きしてしまう場合に警告が表示される"
+      "MA 1.19.0 以降、Menu Item の設定が Expression Parameters 側の既定値を上書きしてしまう場合に警告が表示される",
+      "MA 1.19.4 で、同じパラメータを参照する Menu Item がすべて手動で値を設定している（Auto Value を使っていない）場合に、MA Parameters の初期値が変わってしまう問題が修正された",
+      "MA 1.19.5 で Menu Item の一部の挙動が 1.19 より前（おおむね 1.18.x）の挙動に戻された。別の MA Parameters や Expression Parameters で定義された bool パラメータに結び付いた Menu Item は、Default（Is Default）を無視し、メニュー項目の値を 1 として、MA Parameters 側の初期値を使う",
+      "MA 1.19.5 でも、float パラメータに結び付いた Menu Item は引き続き 1.19 以降の挙動で、Menu Item の Default（Is Default）の状態が考慮される"
     ],
     "related": [
       "ma-menu-installer",
@@ -1265,8 +1268,8 @@
     },
     "source": {
       "status": "partial",
-      "checkedAt": "2026-12-01",
-      "version": "Modular Avatar 1.19.1",
+      "checkedAt": "2026-12-11",
+      "version": "Modular Avatar 1.19.5",
       "sources": [
         {
           "label": "Modular Avatar: Menu Item",
@@ -1275,13 +1278,21 @@
         {
           "label": "Modular Avatar 1.19.0 リリース",
           "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.0"
+        },
+        {
+          "label": "Modular Avatar 1.19.4 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.4"
+        },
+        {
+          "label": "Modular Avatar 1.19.5 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.5"
         }
       ],
-      "note": "MA 1.18.7 のソースで Control Type 列挙・isSynced（既定 true）・isSaved（既定 true）・isDefault・SubmenuSource を確認。既定値上書きの警告（1.19.0）はリリースノートで確認。"
+      "note": "MA 1.18.7 のソースで Control Type 列挙・isSynced（既定 true）・isSaved（既定 true）・isDefault・SubmenuSource を確認。既定値上書きの警告（1.19.0）、手動値の Menu Item が MA Parameters の初期値を変える問題の修正（1.19.4）、bool パラメータでの Is Default の扱いを 1.18.x 相当に戻した変更（1.19.5）はリリースノートで確認。"
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-11",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
@@ -1351,7 +1362,9 @@
     "difficulty": 3,
     "cautions": [
       "MA 1.19.0 で Expression Parameters の Advanced option（ビット幅など）に対応した",
-      "MA 1.19.0 以降、Contact Receiver のパラメータも Rename（接頭辞・通常どちらの指定でも）の対象になり、Advanced Parameters も接頭辞の仕組みで扱われる。PhysBone の接頭辞パラメータは、同名のパラメータとその接頭辞を持つパラメータの両方が名前変更される"
+      "MA 1.19.0 以降、Contact Receiver のパラメータも Rename（接頭辞・通常どちらの指定でも）の対象になり、Advanced Parameters も接頭辞の仕組みで扱われる。PhysBone の接頭辞パラメータは、同名のパラメータとその接頭辞を持つパラメータの両方が名前変更される",
+      "MA 1.19.4 で、同じパラメータを参照する MA Menu Item がすべて手動で値を設定している場合に、MA Parameters の初期値が変わってしまう問題が修正された",
+      "MA 1.19.5 以降、MA Parameters で定義した bool パラメータに結び付いた MA Menu Item は Is Default を無視し、MA Parameters 側の初期値が使われる（1.18.x に近い挙動）"
     ],
     "related": [
       "expression-parameters",
@@ -1375,8 +1388,8 @@
     ],
     "source": {
       "status": "official",
-      "checkedAt": "2026-12-03",
-      "version": "Modular Avatar 1.19.1",
+      "checkedAt": "2026-12-11",
+      "version": "Modular Avatar 1.19.5",
       "sources": [
         {
           "label": "Modular Avatar: Parameters",
@@ -1389,12 +1402,20 @@
         {
           "label": "Modular Avatar ドキュメント（英語版）: parameters",
           "url": "https://modular-avatar.nadena.dev/docs/reference/parameters"
+        },
+        {
+          "label": "Modular Avatar 1.19.4 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.4"
+        },
+        {
+          "label": "Modular Avatar 1.19.5 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.19.5"
         }
       ],
-      "note": "コンポーネントの存在を確認。Advanced option 対応・Contact Receiver / PhysBone の名前変更の変更点（1.19.0）はリリースノートで確認。設定項目名は公式ページで再確認を推奨。 2026-12-03: 公式ドキュメント本文で基本仕様・使い方・制限（When shouldn't I use it?）を確認。Unity 上での検証は未実施。"
+      "note": "コンポーネントの存在を確認。Advanced option 対応・Contact Receiver / PhysBone の名前変更の変更点（1.19.0）はリリースノートで確認。設定項目名は公式ページで再確認を推奨。 2026-12-03: 公式ドキュメント本文で基本仕様・使い方・制限（When shouldn't I use it?）を確認。Unity 上での検証は未実施。 2026-12-11: Menu Item との初期値の扱い（1.19.4 の修正、1.19.5 の bool パラメータでの挙動の差し戻し）をリリースノートで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-11",
     "difficultyDetail": {
       "concept": 3,
       "setup": 2,
