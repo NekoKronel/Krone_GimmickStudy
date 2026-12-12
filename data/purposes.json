@@ -351,7 +351,8 @@
       { "id": "gesture-layer", "tier": "alternative", "reason": "ハンドサインを条件にする。" },
       { "id": "vrc-contact-receiver", "tier": "alternative", "reason": "接触を条件にする。" },
       { "id": "vrc-parameter-driver", "tier": "advanced", "reason": "条件を満たしたら別のパラメータを書き換える。" },
-      { "id": "vrc-raycast", "tier": "advanced", "reason": "距離や当たりを条件にする。" }
+      { "id": "vrc-raycast", "tier": "advanced", "reason": "距離や当たりを条件にする。" },
+      { "id": "vrc-avatar-scaling", "tier": "advanced", "reason": "アバターの大きさ（ScaleFactor など）を条件にする。" }
     ],
     "gimmicks": ["conditional-effect", "state-change", "face-link"]
   },
@@ -365,7 +366,8 @@
       { "id": "vrc-contact-sender", "tier": "recommended", "reason": "相手のアバターの Receiver に検知される判定。" },
       { "id": "expression-parameters", "tier": "alternative", "reason": "自分の状態を他の人の画面にも同期する。" },
       { "id": "ma-parameters", "tier": "alternative", "reason": "同期設定を宣言する（MA）。" },
-      { "id": "vrc-parameter-driver", "tier": "advanced", "reason": "ローカルの判定結果を同期パラメータにコピーする。" }
+      { "id": "vrc-parameter-driver", "tier": "advanced", "reason": "ローカルの判定結果を同期パラメータにコピーする。" },
+      { "id": "ma-global-collider", "tier": "advanced", "reason": "指以外の場所に、他の人のアバターの PhysBone に触れられるコライダーを作る（MA）。" }
     ],
     "gimmicks": ["touch-reaction"]
   }
