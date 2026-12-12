@@ -2626,5 +2626,358 @@
     },
     "addedAt": "2026-12-08",
     "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "ma-global-collider",
+    "name": "MA Global Collider",
+    "aliases": [
+      "グローバルコライダー",
+      "他人の揺れ物に触れる",
+      "コライダー追加"
+    ],
+    "category": "ma",
+    "kinds": [
+      "physics",
+      "interaction"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "CircleDotDashed",
+    "summary": "自分のアバターに、他の人のアバターの PhysBone などと触れ合える「グローバルなコライダー」を追加する。",
+    "beginner": "VRChat では、他の人の髪や尻尾（PhysBone）を揺らせるのは、指などの決まった当たり判定だけです。この部品を付けると、杖の先や小物など好きな場所に、他の人の揺れ物に触れられる当たり判定を作れます。",
+    "description": "MA Global Collider は、付けた Transform に「グローバルコライダー」（他のアバターと相互作用できるコライダー）を作るよう Modular Avatar に指示するコンポーネントです。VRChat では通常、指などの一部の組み込みコライダーしか他のアバターと相互作用できません。形は通常のカプセルや VRChat PhysBone Collider と同じように決められます。VRChat では、まずグローバルに設定された割り当て済みの VRChat PhysBone Collider を使い、それを使い切ってから指のコライダーを使います（公式）。",
+    "capabilities": [
+      "任意の GameObject に、他のアバターの PhysBone などと相互作用するコライダーを作る",
+      "カプセル形状（Radius / Height / Position / Rotation）を指定する",
+      "Root Transform で、別の Transform に追従させる",
+      "Manual Remap で、どの組み込みコライダーを置き換えるかを手動で選ぶ"
+    ],
+    "examples": [
+      "ギミックや小物にコライダーを付けて、他の人のアバターの PhysBone に触れられるようにする（公式）",
+      "手のコライダーを移動して、物を掴む位置を変える（例: 口で噛む。公式）",
+      "コライダー付きの GameObject をアニメーションさせ、武器に衝撃波や反動の演出を加える（公式）"
+    ],
+    "merits": [
+      "指以外の場所でも、他の人の揺れ物に触れるギミックを作れる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "グローバルコライダーの数には上限がある（または負荷がかかる）ため、使いすぎに注意が必要（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "プラットフォームによってはグローバルコライダーの数に上限があり、他のプラットフォームでは負荷が増える場合があるため、控えめに使うよう公式で案内されている",
+      "VRChat では、Global Collider を 6 個より多く使うと人差し指のコライダーが上書きされる（公式英語版の記載。日本語版は「6 つ以上」と記載）",
+      "Manual Remap で選べるコライダーのうち、Head・Torso・Feet は Contact Sender のみで、他のアバターの PhysBone との物理的な衝突はしない（公式）"
+    ],
+    "setupSteps": [
+      "他の人の揺れ物に触れさせたいオブジェクトに MA Global Collider を追加する",
+      "Radius・Height・Position・Rotation でカプセルの形と位置を決める",
+      "別のボーンに追従させたい場合は Root Transform にその Transform を指定する",
+      "置き換える組み込みコライダーを自分で選びたい場合は Manual Remap を有効にする"
+    ],
+    "settings": [
+      {
+        "name": "Radius",
+        "type": "float",
+        "description": "カプセルコライダーの半径。"
+      },
+      {
+        "name": "Height",
+        "type": "float",
+        "description": "カプセルの Y 軸方向の高さ。"
+      },
+      {
+        "name": "Position",
+        "type": "vector3",
+        "description": "コライダーのローカル位置のオフセット。"
+      },
+      {
+        "name": "Rotation",
+        "type": "vector3",
+        "description": "コライダーのローカル回転。"
+      },
+      {
+        "name": "Root Transform",
+        "type": "object",
+        "description": "既定ではこのコンポーネントの GameObject の位置に置かれる。別の Transform を指定すると、その Transform に追従する。"
+      },
+      {
+        "name": "Manual Remap",
+        "type": "bool",
+        "description": "（VRChat）アバターのどのコライダーを置き換えるかを手動で選ぶ。"
+      },
+      {
+        "name": "Copy Hijacked Shape",
+        "type": "bool",
+        "description": "Manual Remap が有効なときのみ。有効にすると、形状（半径・高さ・位置・回転）を置き換え先の Avatar Descriptor のコライダーからコピーする。"
+      },
+      {
+        "name": "Low Priority Collider",
+        "type": "bool",
+        "description": "Manual Remap が有効なときのみ。置き換え可能として扱われ、別の Global Collider が同じコライダーを使うと警告なしで上書きされる。"
+      },
+      {
+        "name": "Visualize Gizmo",
+        "type": "bool",
+        "description": "Scene ビューにコライダーのギズモを表示するかどうか。"
+      }
+    ],
+    "cautions": [
+      "数に上限があるため、必要な場所だけに使う（公式）",
+      "Low Priority Collider を有効にしたコライダーは、同じコライダーを使う別の Global Collider に警告なしで上書きされる（公式）"
+    ],
+    "misconceptions": [
+      "Manual Remap で選べるコライダーがすべて他人の PhysBone を動かせるわけではない。Head・Torso・Feet は Contact Sender のみ（公式）"
+    ],
+    "purposes": [
+      "sync-others"
+    ],
+    "keywords": [
+      "他人の髪を揺らす",
+      "他の人の尻尾",
+      "当たり判定",
+      "コライダー",
+      "触れる",
+      "杖",
+      "噛む",
+      "指以外"
+    ],
+    "tags": [
+      "MA",
+      "PhysBone",
+      "コライダー"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "vrc-physbone",
+      "vrc-physbone-collider",
+      "vrc-avatar-descriptor",
+      "vrc-contact-sender"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Global Collider",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/global-collider"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-12",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: global-collider",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/global-collider"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（日本語版）: global-collider",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/global-collider"
+        }
+      ],
+      "note": "公式ドキュメント（英語版・日本語版）で用途・仕組み・設定項目・注意点を確認。上限の記載は英語版が「6 個より多い」、日本語版が「6 つ以上」で表現が異なる。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "ma-world-scale-object",
+    "name": "MA World Scale Object",
+    "aliases": [
+      "ワールドスケールオブジェクト",
+      "アバターの大きさに影響されない",
+      "スケール固定"
+    ],
+    "category": "ma",
+    "kinds": [
+      "constraint",
+      "build"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Scaling",
+    "summary": "アバターの大きさ（アバタースケーリング）に関係なく、オブジェクトをワールド基準の大きさに保つ。",
+    "beginner": "アバターを大きくしたり小さくしたりすると、アバターに付いている物も一緒に大きさが変わります。この部品を付けたオブジェクトは、アバターの大きさに関係なく、ワールドに対していつも同じ大きさのままになります。",
+    "description": "MA World Scale Object は、現在のアバタースケールに関係なく、GameObject をワールドと同じスケールにするためのコンポーネントです。GameObject に（VRC）Scale Constraint を付け、ワールドに対して 1,1,1 のスケールになるよう設定します。設定項目はありません（公式）。",
+    "capabilities": [
+      "アバタースケーリングに関係なく、オブジェクトの大きさをワールド基準に固定する"
+    ],
+    "examples": [
+      "特定の複雑なコンストレイントギミックで、アバターではなくワールドに合わせて大きさを保ちたいオブジェクトに使う（公式）"
+    ],
+    "merits": [
+      "Scale Constraint を手で設定しなくてよい（付けるだけ）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "現在 Unity エディター上ではプレビューされない。ゲーム内やプレイモードでは正しく動作する（公式）"
+    ],
+    "setupSteps": [
+      "ワールド基準の大きさにしたい GameObject に MA World Scale Object を追加する（設定項目はなし）",
+      "プレイモードまたは VRChat 上で動作を確認する"
+    ],
+    "misconceptions": [
+      "位置をワールドに固定する部品ではない。位置の固定は MA World Fixed Object の役割で、こちらは大きさだけをワールド基準にする"
+    ],
+    "keywords": [
+      "大きさが変わらない",
+      "スケール",
+      "アバタースケーリング",
+      "巨大化",
+      "縮小",
+      "ワールド基準"
+    ],
+    "tags": [
+      "MA",
+      "Constraint",
+      "スケール"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 1,
+      "application": 3
+    },
+    "related": [
+      "vrc-constraints",
+      "scale-constraint",
+      "ma-world-fixed-object",
+      "vrc-avatar-scaling"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: World Scale Object",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/world-scale-object"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-12",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: world-scale-object",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/world-scale-object"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（日本語版）: world-scale-object",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/world-scale-object"
+        }
+      ],
+      "note": "公式ドキュメントで用途・仕組み（Scale Constraint をワールドに対し 1,1,1 に設定）・設定項目なし・エディターでプレビューされない点を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "ma-sync-parameter-sequence",
+    "name": "MA Sync Parameter Sequence",
+    "aliases": [
+      "シンクパラメーターシーケンス",
+      "PC と Quest のパラメーター順",
+      "クロスプラットフォーム同期"
+    ],
+    "category": "ma",
+    "kinds": [
+      "parameter",
+      "build"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "ListChecks",
+    "summary": "PC 版と Android 版などで別々にアップロードしたアバターの同期パラメーターの順番をそろえ、正しく同期させる。",
+    "beginner": "PC 用と Quest（Android）用で別々のアバターをアップロードすると、メニューの切り替えが相手側で正しく反映されないことがあります。同期するパラメーターの並び順がそろっている必要があるためです。この部品を付けると、その並び順を自動でそろえてくれます。",
+    "description": "VRChat では、プラットフォーム間（例: PC と Android）で共有するパラメーターは、Expression Parameters の先頭に同じ順番で並んでいる必要があります。MA Sync Parameter Sequence は、Expression Parameters の順番を調整し、必要に応じてパラメーターを追加して、PC と Android の間で正しく同期されるようにします（公式）。",
+    "capabilities": [
+      "プラットフォーム間で同期パラメーターの順番を自動でそろえる",
+      "他のプラットフォームのアバターに足りないパラメーターを、主要プラットフォームのアバターから補う"
+    ],
+    "examples": [
+      "同じアバターの PC 版と Android 版を別々にアップロードし、どちらも同期する Expression Parameters を使う場合（公式）"
+    ],
+    "merits": [
+      "パラメーターの並び順を手作業で合わせなくてよい"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "アップロードの順番（主要プラットフォームを先に）を守る必要がある"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "主要プラットフォームのアバターに、他のプラットフォームで同期するすべてのパラメーターが含まれている必要がある。足りないとビルドが失敗する（公式）",
+      "VRCFury の一部のコンポーネント（Parameter Compressor など）と互換性の問題が起きる可能性がある（公式）"
+    ],
+    "setupSteps": [
+      "アバター内の任意のオブジェクトに MA Sync Parameter Sequence を追加する",
+      "同期したいパラメーターがすべて定義されているプラットフォームを「主要プラットフォーム」として選ぶ",
+      "先に主要プラットフォームでビルド・アップロードし、その後で Android や iOS など他のプラットフォーム向けにビルド・アップロードする",
+      "VRChat のプラットフォーム別オーバーライドを使う場合は、元のアバターにだけ付ける（オーバーライド側には付けない）"
+    ],
+    "keywords": [
+      "Quest 対応",
+      "Android",
+      "PC と Quest",
+      "同期しない",
+      "パラメーターの順番",
+      "クロスプラットフォーム",
+      "iOS"
+    ],
+    "tags": [
+      "MA",
+      "パラメーター",
+      "同期",
+      "Quest"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "expression-parameters",
+      "ma-parameters",
+      "ma-platform-filter"
+    ],
+    "environment": [
+      "PC",
+      "Android",
+      "iOS"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Sync Parameter Sequence",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/sync-parameter-sequence"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-12",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: sync-parameter-sequence",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/sync-parameter-sequence"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（日本語版）: sync-parameter-sequence",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/sync-parameter-sequence"
+        }
+      ],
+      "note": "公式ドキュメントで目的・使い方（主要プラットフォームを先にアップロード）・プラットフォーム別オーバーライドでの扱い・パラメーター要件・VRCFury との互換性の注意を確認。設定項目の一覧は記載なし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
   }
 ]

@@ -3418,5 +3418,132 @@
       "setup": 2,
       "application": 2
     }
+  },
+  {
+    "id": "vrc-avatar-scaling",
+    "name": "Avatar Scaling（アバタースケーリング）",
+    "aliases": [
+      "アバターの身長変更",
+      "スケール",
+      "大きさ変更",
+      "ScaleFactor"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "parameter",
+      "structure"
+    ],
+    "provider": "VRChat",
+    "icon": "Scaling",
+    "summary": "プレイヤーが自分のアバターの身長（大きさ）を変えられる VRChat の機能。Animator から現在の大きさを読み取れる。",
+    "beginner": "VRChat では、アクションメニューのダイヤルで自分のアバターの身長を変えられます。ギミック側では、「今どれくらいの大きさになっているか」をパラメーターで受け取れるので、大きさに合わせて動きを変えることができます。",
+    "description": "アバタースケーリングは、プレイヤーが現在のアバターの身長を変更できる機能です。スケールはアバターのルート Transform の localScale を変えることで適用されます。スケールは「ターゲットの目の高さ ÷ 既定の目の高さ（SDK で View Position を置いた高さ）」で決まります。他のプレイヤーへは目の高さとして小数点以下 3 桁で同期されます（公式）。Playable Layer では ScaleModified・ScaleFactor・ScaleFactorInverse・EyeHeightAsMeters・EyeHeightAsPercent の組み込みパラメーターで、現在のスケールに反応できます（公式）。",
+    "capabilities": [
+      "アクションメニューのスケールダイヤルで、目の高さ 0.2〜5.0 m の範囲で身長を変える（公式）",
+      "Animator の組み込みパラメーターで、現在のスケールや目の高さを読み取る"
+    ],
+    "examples": [
+      "アバターが拡大・縮小されているか（ScaleModified）で、表示する物を切り替える",
+      "目の高さ（EyeHeightAsMeters など）に合わせて、ギミックの動きを変える"
+    ],
+    "limitations": [
+      "アクションメニューのスケールダイヤルで使える範囲は目の高さ 0.2〜5.0 m（公式）",
+      "Udon からは目の高さ 0.1〜100 m の範囲に制限される（公式）",
+      "ワールド側でスケーリングを無効にしている場合、目の高さは常に既定値（アップロード時の高さ）になる（公式）",
+      "組み込みパラメーターは読み取り専用で、Expressions Menu や OSC から変更できない（公式）"
+    ],
+    "settings": [
+      {
+        "name": "ScaleModified",
+        "type": "bool",
+        "description": "アバタースケーリングで拡大・縮小されていれば true、既定の大きさなら false。同期: Playable。"
+      },
+      {
+        "name": "ScaleFactor",
+        "type": "float",
+        "description": "既定の高さと現在の高さの比。既定の目の高さ 1 m のアバターを 2 m にすると 2。同期: Playable。"
+      },
+      {
+        "name": "ScaleFactorInverse",
+        "type": "float",
+        "description": "ScaleFactor の逆数（1/x）。上の例では 0.5。極端な値では不正確な場合がある。同期: Playable。"
+      },
+      {
+        "name": "EyeHeightAsMeters",
+        "type": "float",
+        "description": "アバターの目の高さ（メートル）。同期: Playable。"
+      },
+      {
+        "name": "EyeHeightAsPercent",
+        "type": "float",
+        "description": "既定のスケーリング範囲（0.2〜5.0）に対する目の高さの割合。2 m なら (2.0 - 0.2) / (5.0 - 0.2) = 0.375。同期: Playable。"
+      }
+    ],
+    "cautions": [
+      "スケーリングのパラメーターは同期方式が Playable（0.1〜1 秒ごとの更新）で、素早い同期には向かない（公式）",
+      "アバターの全体的な大きさはパフォーマンスランクに影響する（公式）",
+      "スケールダイヤルで調整中はミラーの中だけで大きさが変わり、確定したときに自分のアバターへ適用されてから他のプレイヤーへ送られる（公式）"
+    ],
+    "misconceptions": [
+      "アバターのルートの Scale を自分で変えて身長を変える仕組みではない。ルートのスケールは VRChat 側で強制され、ユーザーが上書きする方法はない（Udon の関数を除く。公式）"
+    ],
+    "purposes": [
+      "condition"
+    ],
+    "keywords": [
+      "身長",
+      "大きさ",
+      "巨大化",
+      "縮小",
+      "スケールダイヤル",
+      "目の高さ",
+      "ScaleFactor",
+      "EyeHeight"
+    ],
+    "tags": [
+      "VRChat",
+      "パラメーター",
+      "スケール"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "animator-parameters",
+      "vrc-avatar-descriptor",
+      "expression-parameters",
+      "ma-world-scale-object"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Avatar Scaling",
+        "url": "https://creators.vrchat.com/avatars/avatar-scaling"
+      },
+      {
+        "label": "VRChat: Animator Parameters（Avatar Scaling Parameters）",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-12",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Avatar Scaling",
+          "url": "https://creators.vrchat.com/avatars/avatar-scaling"
+        },
+        {
+          "label": "VRChat: Animator Parameters",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters"
+        }
+      ],
+      "note": "Avatar Scaling ページで用語・範囲（ダイヤル 0.2〜5.0 m、Udon 0.1〜100 m）・適用方法・同期方法を、Animator Parameters ページで 5 つの組み込みパラメーターの名前・型・同期方式を確認。PhysBone などの各コンポーネントへの影響は公式ページに記載がないため書いていない。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-12",
+    "updatedAt": "2026-12-12"
   }
 ]
