@@ -34,7 +34,8 @@
       { "id": "ma-bone-proxy", "tier": "recommended", "reason": "プレハブ配布や非破壊改変ならこれ。ビルド時に指定ボーンの子へ移動する。" },
       { "id": "ma-merge-armature", "tier": "alternative", "reason": "ボーン入りのアクセサリー（揺れものを含む）を統合する場合。" },
       { "id": "vrc-physbone", "tier": "advanced", "reason": "付けたアクセサリーの一部を揺らしたい場合に追加する。" },
-      { "id": "ma-physbone-blocker", "tier": "advanced", "reason": "尻尾や耳など揺れるボーンに付けた小物を、親の揺れに巻き込まれないようにする。" }
+      { "id": "ma-physbone-blocker", "tier": "advanced", "reason": "尻尾や耳など揺れるボーンに付けた小物を、親の揺れに巻き込まれないようにする。" },
+      { "id": "ma-move-to", "tier": "advanced", "reason": "小物の位置・向きを、ビルド時に一度だけ指定したオブジェクトにそろえる（追従はしない）。" }
     ],
     "gimmicks": ["accessory-follow"]
   },
@@ -90,7 +91,9 @@
       { "id": "ma-merge-armature", "tier": "recommended", "reason": "衣装のボーンを同名のアバターのボーンへ統合する。Setup Outfit で自動設定。" },
       { "id": "ma-blendshape-sync", "tier": "alternative", "reason": "体型のシェイプキーを衣装にも反映して、貫通を防ぐ。" },
       { "id": "ma-replace-object", "tier": "advanced", "reason": "元のアバターのオブジェクトを改変版に置き換える場合。" },
-      { "id": "ma-scale-adjuster", "tier": "alternative", "reason": "専用でない衣装のサイズ合わせで、特定のボーンだけを子ボーンを崩さずに拡大縮小する。" }
+      { "id": "ma-scale-adjuster", "tier": "alternative", "reason": "専用でない衣装のサイズ合わせで、特定のボーンだけを子ボーンを崩さずに拡大縮小する。" },
+      { "id": "ma-move-independently", "tier": "alternative", "reason": "衣装の Hips などを、子のボーンを動かさずに位置調整する（エディタ専用）。" },
+      { "id": "ma-floor-adjuster", "tier": "advanced", "reason": "厚底の靴などで足が床に埋まる場合に、床の高さを靴の底に合わせる。" }
     ],
     "gimmicks": ["outfit-switch"]
   },
@@ -127,7 +130,8 @@
       { "id": "animator", "tier": "recommended", "reason": "パラメータの変化を受けて、表情やエフェクトを切り替える。" },
       { "id": "blendshape", "tier": "alternative", "reason": "反応として表情（照れ顔など）を変える場合に使う。" },
       { "id": "vrc-contact-sender", "tier": "alternative", "reason": "手・頭などは標準で用意済み。剣など独自の物で触らせたい場合に追加する。" },
-      { "id": "vrc-raycast", "tier": "advanced", "reason": "触れるのではなく、光線で壁や地面との距離を検知したい場合。" }
+      { "id": "vrc-raycast", "tier": "advanced", "reason": "触れるのではなく、光線で壁や地面との距離を検知したい場合。" },
+      { "id": "ma-rename-collision-tags", "tier": "advanced", "reason": "Contact のタグ名をビルド時に付け替えて、他のギミックや他の人のアバターとの誤反応を防ぐ。" }
     ],
     "gimmicks": ["touch-reaction"]
   },

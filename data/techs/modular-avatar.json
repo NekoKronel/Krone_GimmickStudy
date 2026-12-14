@@ -2979,5 +2979,435 @@
     },
     "addedAt": "2026-12-12",
     "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "ma-rename-collision-tags",
+    "name": "MA Rename VRChat Collision Tags",
+    "aliases": [
+      "Rename Collision Tags",
+      "コリジョンタグの名前変更",
+      "Contact のタグ変更"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "interaction"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "PenLine",
+    "summary": "VRChat Contact のコリジョンタグ（Collision Tags）を、ビルド時に別の名前へ付け替える。タグ名の衝突を避けたり、ギミック同士をつないだりできる。",
+    "beginner": "Contact（触れた判定）は「タグ」という名前が同じもの同士で反応します。別々のギミックが同じタグ名を使っていると、意図しないところで反応してしまうことがあります。この部品を付けると、子にある Contact のタグ名をビルド時に自動で重ならない名前へ変えたり、好きな名前に変えたりできます。",
+    "description": "MA Rename Collision Tags は、VRChat の Contacts で使うコリジョンタグの名前を変更するコンポーネントです。アバター内の任意の GameObject に付けて、変更したいタグを追加します。タグごとに「自動で名前を変える（auto rename）」か、手動で名前を指定できます。同じ GameObject の配下にある Contact のタグが変更されます。このコンポーネントの階層の範囲内では、Animator Controller や単体のモーション（MA Merge Motion で使うクリップやブレンドツリーなど）にある、名前が prefix_CollisionTag_[tag] の形式のパラメーターも、同じ対応表で [tag] の部分が変更されます。入れ子にした場合は、子のコンポーネントの変更が先に適用され、その後に親のコンポーネントの設定が適用されます（公式）。",
+    "capabilities": [
+      "配下の Contact のコリジョンタグを、自動で重ならない名前に変更する",
+      "配下の Contact のコリジョンタグを、手動で指定した名前に変更する",
+      "同じタグ名を使うように設定して、複数のギミック同士を反応させる",
+      "名前が prefix_CollisionTag_[tag] の Animator パラメーターも、同じ対応表で名前を変更する",
+      "入れ子にして、段階的な名前変更のルールを作る"
+    ],
+    "examples": [
+      "自分のギミックの Contact が、他の人のアバターの Contact と反応しないようにする（公式）",
+      "自分のアバター内の別のギミックとタグ名が重ならないようにする（公式）",
+      "複数のギミックで同じタグ名を使い、互いに反応させる（公式）"
+    ],
+    "merits": [
+      "配布ギミックを複数入れても、Contact のタグ名の衝突を避けられる",
+      "簡単なギミックを組み合わせて、複雑なギミックを作りやすくなる（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar",
+      "VRChat Contacts（VRC Contact Sender / Receiver）"
+    ],
+    "limitations": [
+      "名前を変更する対象は、このコンポーネントと同じ GameObject の配下にある Contact",
+      "別の場所にある Contact の Root Transform の親にこのコンポーネントを付けても、その Contact のタグは変更されない（公式）",
+      "パラメーター名の _CollisionTag_ の区切りはちょうど 1 つである必要がある。2 つ以上あると曖昧になるため、ビルドエラーになる（公式）"
+    ],
+    "setupSteps": [
+      "アバター内の GameObject（タグを変えたい Contact の親など）に MA Rename Collision Tags を追加する",
+      "名前を変更したいタグを追加する",
+      "タグごとに auto rename（自動で重ならない名前を選ぶ）にするか、新しい名前を手動で入力する"
+    ],
+    "cautions": [
+      "タグを変えたい Contact は、このコンポーネントを付けた GameObject の配下に置く。Root Transform だけが配下にあっても対象にならない（公式）",
+      "Animator 側でタグ名に合わせてパラメーター名を変えたい場合は、prefix_CollisionTag_[tag] の形式にし、_CollisionTag_ を 1 回だけ含める（公式）"
+    ],
+    "misconceptions": [
+      "アバター全体の Contact のタグが変わるわけではない。変わるのは、このコンポーネントの配下にある Contact のタグ"
+    ],
+    "purposes": [
+      "detect-contact"
+    ],
+    "keywords": [
+      "コンタクト",
+      "タグ",
+      "名前が重なる",
+      "衝突",
+      "誤反応",
+      "他の人と反応しない",
+      "Collision Tags"
+    ],
+    "tags": [
+      "MA",
+      "Contact",
+      "インタラクション"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    },
+    "related": [
+      "vrc-contact-sender",
+      "vrc-contact-receiver",
+      "ma-merge-motion"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Rename VRChat Collision Tags",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/rename-vrchat-collision-tags"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-15",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: rename-vrchat-collision-tags",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/rename-vrchat-collision-tags"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・使い方（auto rename / 手動指定）・対象範囲・prefix_CollisionTag_[tag] 形式のパラメーターの扱い・入れ子の適用順・Root Transform に関する制限を確認。設定項目の一覧は記載なし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-15",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "ma-move-to",
+    "name": "MA Move To",
+    "aliases": [
+      "ムーブトゥ",
+      "位置を合わせる",
+      "ターゲットに合わせる"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "structure"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "ArrowRightToLine",
+    "summary": "オブジェクトの位置・回転・スケールを、アバター内の別のオブジェクトに合わせる。ビルド時に一度だけ合わせ、実行中は追従しない。",
+    "beginner": "小物を「最初だけ」手や頭などの位置にぴったり置きたいときに使います。ターゲットを指定すると、そのオブジェクトと同じ位置・向き・大きさにそろえてくれます。ずっと付いて動くわけではなく、アップロード時に一度そろえるだけです。",
+    "description": "MA Move To は、オブジェクトの Transform をアバター内の別のオブジェクトに合わせるコンポーネントです。最初はターゲットの位置に移動させたいが、実行中はそのオブジェクトに追従させ続けたくない場合に役立ちます。Match position・Match rotation・Match scale で、どの値を合わせるかを選びます。編集中は常に更新され、アバターのビルド時には Bone Proxy の処理の後に選んだ値を一度だけ適用し、ビルド後のアバターからは自身を取り除きます（公式）。",
+    "capabilities": [
+      "ワールド位置をターゲットに合わせる",
+      "ワールド回転をターゲットに合わせる",
+      "スケールをターゲットに合わせる（親のスケールが異なる場合も含む）"
+    ],
+    "examples": [
+      "小物を最初だけ特定のオブジェクトの位置に置き、実行中はそのオブジェクトに追従させない"
+    ],
+    "merits": [
+      "ターゲットの位置・向き・大きさに、手作業ではなく自動で合わせられる",
+      "ビルド後のアバターには残らない（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "合わせるのはビルド時の一度だけで、実行中はターゲットに追従し続けない（公式）"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクトに MA Move To を追加する",
+      "Target にアバター内のオブジェクトを指定する",
+      "Match position・Match rotation・Match scale から、合わせたい値を選ぶ"
+    ],
+    "settings": [
+      {
+        "name": "Target",
+        "type": "object",
+        "description": "位置などを合わせる先となる、アバター内のオブジェクト。"
+      },
+      {
+        "name": "Match position",
+        "type": "bool",
+        "description": "オブジェクトのワールド位置をターゲットに合わせる。"
+      },
+      {
+        "name": "Match rotation",
+        "type": "bool",
+        "description": "オブジェクトのワールド回転をターゲットに合わせる。"
+      },
+      {
+        "name": "Match scale",
+        "type": "bool",
+        "description": "オブジェクトのスケールをターゲットに合わせる（親のスケールが異なる場合も含む）。"
+      }
+    ],
+    "cautions": [
+      "ビルド時の適用は Bone Proxy の処理の後に行われる（公式）"
+    ],
+    "misconceptions": [
+      "ターゲットに付いて動き続けるわけではない。ずっと特定のボーンに付けておきたい場合は、ボーンの子に入れるか MA Bone Proxy を使う"
+    ],
+    "purposes": [
+      "attach-to-body"
+    ],
+    "keywords": [
+      "位置合わせ",
+      "同じ位置",
+      "ぴったり",
+      "移動",
+      "配置",
+      "最初だけ"
+    ],
+    "tags": [
+      "MA",
+      "Transform",
+      "配置"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "transform",
+      "ma-bone-proxy",
+      "parent-child"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Move To",
+        "url": "https://modular-avatar.nadena.dev/docs/reference/move-to"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-15",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: move-to",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/move-to"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・設定項目（Target / Match position / Match rotation / Match scale）・編集中の常時更新・ビルド時の適用タイミング（Bone Proxy の後）と自身の削除を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-15",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "ma-move-independently",
+    "name": "MA Move Independently",
+    "aliases": [
+      "ムーブインディペンデントリー",
+      "子を動かさずに動かす",
+      "親だけ動かす"
+    ],
+    "category": "ma",
+    "kinds": [
+      "tool",
+      "structure"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Move",
+    "summary": "子オブジェクトに影響を与えずに、オブジェクトだけを動かす（エディタ専用）。衣装のフィット調整に使う。",
+    "beginner": "Unity では、親を動かすと子も一緒に動いてしまいます。この部品を付けると、子の位置はそのままで、そのオブジェクトだけを動かせます。衣装の Hips の位置だけ少し直したいときなどに便利です。アップロード後のアバターの動きには影響しません。",
+    "description": "MA Move Independently は、子に影響を与えずにオブジェクトを動かせるコンポーネントです。実行時には何の効果もなく、エディタ上での調整専用です。衣装のフィット調整を想定しており、たとえば衣装の Hips オブジェクトの位置を、他のオブジェクトの位置に影響させずに調整できます。「Objects to move together」のチェックボックスで、一緒に動かすオブジェクトのグループを作れます（公式）。",
+    "capabilities": [
+      "子オブジェクトの位置を保ったまま、オブジェクトだけを動かす",
+      "子オブジェクトに影響させずにスケールを変える",
+      "Objects to move together で、一緒に動かすオブジェクトのグループを作る"
+    ],
+    "examples": [
+      "衣装の Hips の位置だけを調整し、他のボーンの位置は動かさない（公式）",
+      "Hips と UpperLeg をまとめて動かし、LowerLeg はそのままにする（公式）"
+    ],
+    "merits": [
+      "衣装のボーン位置を 1 本ずつ調整しやすい",
+      "実行時には効果がなく、エディタでの調整だけに使える（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "実行時には効果がない（エディタ専用。公式）",
+      "X・Y・Z が同じでない不均一なスケールは完全にはサポートされておらず、予期しない動作になる場合がある（公式）"
+    ],
+    "setupSteps": [
+      "動かしたいオブジェクト（衣装の Hips など）に MA Move Independently を追加する",
+      "一緒に動かしたいオブジェクトがあれば、Objects to move together でチェックを入れる",
+      "Scene ビューでオブジェクトを動かして調整する"
+    ],
+    "settings": [
+      {
+        "name": "Objects to move together",
+        "type": "list",
+        "description": "チェックを入れたオブジェクトは、グループとして一緒に動く。"
+      }
+    ],
+    "cautions": [
+      "軸ごとに違うスケールにしたい場合は、MA Scale Adjuster を併用する（公式）"
+    ],
+    "misconceptions": [
+      "ゲーム中にオブジェクトを動かすギミックではない。エディタでの位置調整を楽にするための部品"
+    ],
+    "purposes": [
+      "merge-outfit"
+    ],
+    "keywords": [
+      "衣装",
+      "フィット",
+      "位置調整",
+      "子が動く",
+      "親だけ",
+      "Hips",
+      "サイズ合わせ"
+    ],
+    "tags": [
+      "MA",
+      "衣装",
+      "エディタ"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "related": [
+      "ma-scale-adjuster",
+      "ma-merge-armature",
+      "transform",
+      "parent-child"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Move Independently",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/move-independently"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-15",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: move-independently",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/move-independently"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途（衣装のフィット調整）・エディタ専用であること・Objects to move together によるグループ化・不均一スケールの制限と Scale Adjuster の併用を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-15",
+    "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "ma-floor-adjuster",
+    "name": "MA Floor Adjuster",
+    "aliases": [
+      "フロアアジャスター",
+      "床の高さ調整",
+      "靴が床に埋まる"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "structure"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Move3d",
+    "summary": "アバターの上下の位置を調整して、床（アバターのルート位置）を靴の底に合わせる。",
+    "beginner": "厚底の靴などを履かせると、靴が床に埋まって見えることがあります。この部品を付けたオブジェクトを靴の底の高さに置くと、そこが床になるようにアバターの高さが調整されます。",
+    "description": "MA Floor Adjuster は、床（アバターのルート位置）が靴の底に合うように、アバターの上下の位置を調整するコンポーネントです。アバターに靴を付けるとき、靴が床に隠れないように位置を調整する必要がある場合に使います。新しい GameObject に付け、その位置を靴の底に上下で合わせて使います。VRChat ではアバターの高さを動的に変えられないため、床の高さが違う複数の衣装を切り替えるような使い方はできません（公式）。",
+    "capabilities": [
+      "アバターの上下の位置を調整して、床を靴の底に合わせる"
+    ],
+    "examples": [
+      "厚底の靴を履かせたときに、靴が床に埋まらないようにする"
+    ],
+    "merits": [
+      "アバター本体を手で動かさずに、床の高さを合わせられる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "limitations": [
+      "VRChat ではアバターの高さを動的に変えられないため、床の高さが異なる複数の衣装を切り替えるような調整はできない（公式）",
+      "Floor Adjuster が複数あると、調整は行われない（公式）"
+    ],
+    "setupSteps": [
+      "新しい GameObject を作り、MA Floor Adjuster を追加する",
+      "その GameObject の位置を、靴の底と上下でそろえる（Scene ビューを横からの等角投影にすると合わせやすい。公式）"
+    ],
+    "cautions": [
+      "アバターに Floor Adjuster を 2 つ以上入れない。複数あると調整されない（公式）"
+    ],
+    "misconceptions": [
+      "衣装の切り替えに合わせて床の高さが変わるわけではない。VRChat では高さを動的に変えられない（公式）"
+    ],
+    "purposes": [
+      "merge-outfit"
+    ],
+    "keywords": [
+      "靴",
+      "厚底",
+      "床に埋まる",
+      "高さ調整",
+      "足が沈む",
+      "浮く"
+    ],
+    "tags": [
+      "MA",
+      "衣装",
+      "高さ"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "ma-merge-armature",
+      "vrc-avatar-descriptor"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Floor Adjuster",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/floor-adjuster"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-15",
+      "version": "Modular Avatar 1.19.5",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: floor-adjuster",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/floor-adjuster"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・使い方・VRChat で高さを動的に変えられない制限・複数配置時は調整されないことを確認。設定項目の記載はなし。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-15",
+    "updatedAt": "2026-12-15"
   }
 ]
