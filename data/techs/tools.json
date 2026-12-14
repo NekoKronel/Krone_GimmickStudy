@@ -155,17 +155,26 @@
     ],
     "source": {
       "status": "unverified",
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-14",
+      "version": "1.15.3",
       "sources": [
         {
           "label": "NDMF",
           "url": "https://ndmf.nadena.dev/"
+        },
+        {
+          "label": "NDMF 1.15.2 リリースノート",
+          "url": "https://github.com/bdunderscore/ndmf/releases/tag/1.15.2"
+        },
+        {
+          "label": "NDMF 1.15.3 リリースノート",
+          "url": "https://github.com/bdunderscore/ndmf/releases/tag/1.15.3"
         }
       ],
-      "note": "公式サイトの存在のみ確認。機能説明は一般的な知識に基づく。"
+      "note": "公式サイトの存在のみ確認。機能説明は一般的な知識に基づく。cautions の 1.15.2 / 1.15.3 の修正内容は公式リリースノートで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-14",
     "difficultyDetail": {
       "concept": 2,
       "setup": 1,
@@ -185,6 +194,11 @@
     "setupSteps": [
       "通常は Modular Avatar などの対応ツールを VCC で追加すると一緒に導入される",
       "エラーが出た場合は NDMF のエラーレポートで原因のツール・オブジェクトを確認する"
+    ],
+    "cautions": [
+      "NDMF 1.15.2 で、NDMF のプレビューが Scene ビューのレイヤーの表示・選択（ピック）設定を無視していた不具合が修正された",
+      "NDMF 1.15.2 から、「Configure Previews」で切り替えたプレビューのオン・オフ設定が、ドメインリロードや Unity の再起動後も保持されるようになった",
+      "NDMF 1.15.3 で、AnimatorOverrideController がレイヤーのルートステートマシンへの遷移（トランジション）を壊す不具合が修正された"
     ]
   },
   {
