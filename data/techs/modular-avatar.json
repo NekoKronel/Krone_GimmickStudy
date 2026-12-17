@@ -3409,5 +3409,140 @@
     },
     "addedAt": "2026-12-15",
     "updatedAt": "2026-12-15"
+  },
+  {
+    "id": "ma-native-facial-tracking",
+    "name": "MA Native Facial Tracking",
+    "aliases": [
+      "ネイティブフェイストラッキング",
+      "MA フェイストラッキング",
+      "Native Facial Tracking"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "parameter"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "ScanFace",
+    "summary": "VRChat 標準（ネイティブ）のフェイストラッキングでシェイプキーを動かす設定を、Avatar Descriptor ではなくコンポーネントとして追加できる（Modular Avatar 1.20.0 で追加）。",
+    "beginner": "VRChat 標準のフェイストラッキングの設定を、Modular Avatar の部品として追加できます。顔のメッシュに表情の動きをそのまま反映したり、ケモミミの動きなど顔以外のシェイプキーを動かしたりできます。",
+    "description": "MA Native Facial Tracking は、VRChat のネイティブ・フェイストラッキングに合わせてシェイプキー（ブレンドシェイプ）が動くように設定できるコンポーネントです（Modular Avatar 1.20.0 で追加）。設定項目は VRChat の Avatar Descriptor にあるフェイストラッキングの設定とほぼ同じで、各項目の意味は VRChat 公式ドキュメント（Face Tracking）を参照するよう案内されています。既定では、Avatar Descriptor の既存の設定に、このコンポーネントの顔メッシュ・Blendshape Sets・Parameter Behaviors が追加されます。「元のアバター設定をクリア（Clear base avatar configuration）」を有効にすると、Avatar Descriptor 側の既存のフェイストラッキング設定を消して、アバター内の MA Native Facial Tracking の設定に置き換えます。現在は VRChat アバターのみに対応しています（公式）。",
+    "capabilities": [
+      "VRChat のネイティブ・フェイストラッキングに合わせてシェイプキーを動かす設定をコンポーネントとして追加する",
+      "表情の動きを顔のメッシュにそのまま反映する",
+      "ケモミミの動きなど、顔以外のシェイプキーをフェイストラッキングで動かす",
+      "Avatar Descriptor のフェイストラッキング設定をコンポーネントへコピーしたり、コンポーネントの設定を Avatar Descriptor に適用したりする"
+    ],
+    "examples": [
+      "ケモミミのシェイプキーをフェイストラッキングに合わせて動かす",
+      "Avatar Descriptor にある既存のフェイストラッキング設定をコンポーネントに移す"
+    ],
+    "merits": [
+      "Avatar Descriptor を直接書き換えずに、フェイストラッキングの設定を追加できる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar 1.20.0 以降",
+      "VRChat アバター（現在は VRChat アバターのみ対応。公式）"
+    ],
+    "limitations": [
+      "現在は VRChat アバターのみに対応（今後拡大される可能性あり。公式）"
+    ],
+    "setupSteps": [
+      "アバター内のオブジェクトに MA Native Facial Tracking を追加する",
+      "顔メッシュ・Blendshape Sets・Parameter Behaviors などを、Avatar Descriptor のフェイストラッキング設定と同じ要領で設定する（各項目の意味は VRChat 公式ドキュメント Face Tracking を参照。公式）",
+      "既存の設定を移したい場合は「Avatar Descriptor からコピー」で設定全体を取り込む（公式）"
+    ],
+    "cautions": [
+      "既定では Avatar Descriptor の既存設定に追加される。「元のアバター設定をクリア」を有効にすると、Avatar Descriptor の既存のフェイストラッキング設定は消され、コンポーネントの設定に置き換わる（公式）",
+      "Eye Gaze と Viseme Dampening は「Unset」のままなら元のアバター設定を変えず、それ以外にすると Avatar Descriptor の設定がコンポーネントの値に変わる（公式）",
+      "Use Native Tracking Visemes と Use All Tracking Keys は、有効にした場合にだけ Avatar Descriptor の設定を変更する（公式）"
+    ],
+    "misconceptions": [
+      "フェイストラッキング自体を Modular Avatar が行うわけではない。VRChat のネイティブ・フェイストラッキングの設定を、コンポーネントから Avatar Descriptor に反映する仕組み（公式）"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "フェイストラッキング",
+      "表情トラッキング",
+      "ケモミミを動かす",
+      "シェイプキー",
+      "顔の動き",
+      "アイトラッキング"
+    ],
+    "tags": [
+      "MA",
+      "表情",
+      "トラッキング",
+      "シェイプキー"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "settings": [
+      {
+        "name": "Clear base avatar configuration（元のアバター設定をクリア）",
+        "description": "有効にすると、Avatar Descriptor の既存のフェイストラッキング設定を消し、アバター内の MA Native Facial Tracking の設定に置き換える。無効（既定）なら既存設定に追加される（公式）。"
+      },
+      {
+        "name": "Eye Gaze / Viseme Dampening",
+        "description": "「Unset」のときは元のアバター設定を変更しない。それ以外の値にすると Avatar Descriptor の設定をその値に変更する（公式）。"
+      },
+      {
+        "name": "Use Native Tracking Visemes / Use All Tracking Keys",
+        "description": "有効にした場合にだけ Avatar Descriptor の設定を変更する（公式）。"
+      },
+      {
+        "name": "Avatar Descriptor からコピー / Avatar Descriptor に適用",
+        "description": "Avatar Descriptor のフェイストラッキング設定全体をコンポーネントに取り込む、またはコンポーネントの設定全体を Avatar Descriptor に書き込む。既存の設定をコンポーネントへ移すのに使える（公式）。"
+      }
+    ],
+    "related": [
+      "vrc-face-tracking",
+      "vrc-avatar-descriptor",
+      "blendshape",
+      "ma-blendshape-sync"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Native Facial Tracking",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/native-ft"
+      },
+      {
+        "label": "VRChat Creators: Face Tracking",
+        "url": "https://creators.vrchat.com/avatars/face-tracking"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-17",
+      "version": "Modular Avatar 1.20.0",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: native-ft",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/native-ft"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: native-ft",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/native-ft"
+        },
+        {
+          "label": "Modular Avatar 1.20.0 リリースノート",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.20.0"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・VRChat アバターのみ対応・元設定のクリア／Unset の扱い・Avatar Descriptor とのコピー機能を確認。個々の設定項目の意味は VRChat 公式ドキュメントに委ねられている。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-17",
+    "updatedAt": "2026-12-17"
   }
 ]
