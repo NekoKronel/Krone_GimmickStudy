@@ -1,6 +1,6 @@
 {
   "$comment": "定期更新チェック（npm run check-updates）が参照する公式の更新元。lastSeen は図鑑に取り込み済みの最新版。--write で更新される。",
-  "lastRun": "2026-12-14",
+  "lastRun": "2026-12-17",
   "sources": [
     {
       "id": "vrchat-sdk-avatars",
@@ -23,7 +23,7 @@
       "label": "Modular Avatar",
       "type": "github",
       "repo": "bdunderscore/modular-avatar",
-      "lastSeen": "1.19.5"
+      "lastSeen": "1.20.0"
     },
     {
       "id": "ndmf",
@@ -94,6 +94,7 @@
         "https://modular-avatar.nadena.dev/ja/docs/reference/mmd-layer-control",
         "https://modular-avatar.nadena.dev/ja/docs/reference/move-independently",
         "https://modular-avatar.nadena.dev/ja/docs/reference/move-to",
+        "https://modular-avatar.nadena.dev/ja/docs/reference/native-ft",
         "https://modular-avatar.nadena.dev/ja/docs/reference/outfit-root",
         "https://modular-avatar.nadena.dev/ja/docs/reference/parameters",
         "https://modular-avatar.nadena.dev/ja/docs/reference/physbone-blocker",
