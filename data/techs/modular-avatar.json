@@ -1970,8 +1970,8 @@
     },
     "source": {
       "status": "official",
-      "checkedAt": "2026-12-03",
-      "version": "Modular Avatar 1.18.7",
+      "checkedAt": "2026-12-23",
+      "version": "Modular Avatar 1.20.1",
       "sources": [
         {
           "label": "Modular Avatar: Blendshape Sync",
@@ -1980,12 +1980,16 @@
         {
           "label": "Modular Avatar ドキュメント（英語版）: blendshape-sync",
           "url": "https://modular-avatar.nadena.dev/docs/reference/blendshape-sync"
+        },
+        {
+          "label": "Modular Avatar 1.20.1 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.20.1"
         }
       ],
-      "note": "MA 1.18.7 のソースで Bindings（ReferenceMesh / Blendshape / LocalBlendshape）を確認。 2026-12-03: 公式ドキュメント本文で基本仕様・使い方・制限（When shouldn't I use it?）を確認。Unity 上での検証は未実施。"
+      "note": "MA 1.18.7 のソースで Bindings（ReferenceMesh / Blendshape / LocalBlendshape）を確認。 2026-12-03: 公式ドキュメント本文で基本仕様・使い方・制限（When shouldn't I use it?）を確認。Unity 上での検証は未実施。cautions の 1.20.1 のプレビュー不具合の修正はリリースノートで確認。"
     },
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-23",
     "difficultyDetail": {
       "concept": 2,
       "setup": 1,
@@ -2009,6 +2013,9 @@
       "+ ボタンから同期したいシェイプキーを選ぶ（ダブルクリックで追加）",
       "名前が違う場合は Target blendshape で対応先を選ぶ",
       "必要なら Remap カーブで値の対応を調整する"
+    ],
+    "cautions": [
+      "MA 1.20.1 で、有効な設定（Bindings）がない MA Blendshape Sync を持つアバターがあると、Scene ビューのプレビューが失敗する問題が修正された"
     ]
   },
   {
@@ -2524,18 +2531,25 @@
     ],
     "source": {
       "status": "spec",
-      "checkedAt": "2026-12-08",
-      "version": "Modular Avatar 1.19.3",
+      "checkedAt": "2026-12-23",
+      "version": "Modular Avatar 1.20.1",
       "sources": [
         {
           "label": "Modular Avatar ドキュメント（英語版）: scale-adjuster",
           "url": "https://modular-avatar.nadena.dev/docs/reference/scale-adjuster"
+        },
+        {
+          "label": "Modular Avatar 1.20.1 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.20.1"
         }
       ],
-      "note": "公式ドキュメント本文で用途・Adjust child positions の挙動・スケールツールのみ有効などの注意点を確認。既定値は記載なし。Unity 上での検証は未実施。"
+      "note": "公式ドキュメント本文で用途・Adjust child positions の挙動・スケールツールのみ有効などの注意点を確認。既定値は記載なし。Unity 上での検証は未実施。cautions の 1.20.1 のプレビュー不具合の修正はリリースノートで確認。"
     },
     "addedAt": "2026-12-08",
-    "updatedAt": "2026-12-08"
+    "updatedAt": "2026-12-23",
+    "cautions": [
+      "MA 1.20.1 で、MA Scale Adjuster の対象となるスキンメッシュ（Skinned Mesh Renderer）がないアバターがあると、Scene ビューのプレビューが失敗する問題が修正された"
+    ]
   },
   {
     "id": "ma-physbone-blocker",

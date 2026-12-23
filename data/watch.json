@@ -1,6 +1,6 @@
 {
   "$comment": "定期更新チェック（npm run check-updates）が参照する公式の更新元。lastSeen は図鑑に取り込み済みの最新版。--write で更新される。",
-  "lastRun": "2026-12-17",
+  "lastRun": "2026-12-23",
   "sources": [
     {
       "id": "vrchat-sdk-avatars",
@@ -23,14 +23,14 @@
       "label": "Modular Avatar",
       "type": "github",
       "repo": "bdunderscore/modular-avatar",
-      "lastSeen": "1.20.0"
+      "lastSeen": "1.20.1"
     },
     {
       "id": "ndmf",
       "label": "NDMF",
       "type": "github",
       "repo": "bdunderscore/ndmf",
-      "lastSeen": "1.15.3"
+      "lastSeen": "1.15.4"
     },
     {
       "id": "vrchat-docs-avatar-components",
