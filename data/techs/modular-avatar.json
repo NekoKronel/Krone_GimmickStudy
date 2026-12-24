@@ -3558,5 +3558,512 @@
     },
     "addedAt": "2026-12-17",
     "updatedAt": "2026-12-17"
+  },
+  {
+    "id": "ma-mesh-cutter",
+    "name": "MA Mesh Cutter",
+    "aliases": [
+      "メッシュカッター",
+      "メッシュ削除",
+      "貫通防止",
+      "Vertex Filter"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "rendering"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Shapes",
+    "summary": "メッシュの一部を、マスク画像やボーンなどで範囲指定して削除・非表示にする Reactive Component。",
+    "beginner": "服の下から体が突き抜けて見えるときなどに、見えてほしくない部分のメッシュだけを消せる部品です。「どこを消すか」は、頂点フィルター（Vertex Filter）という別の部品を一緒に付けて指定します。",
+    "description": "MA Mesh Cutter は、1 つ以上の頂点フィルター（Vertex Filter）で指定したメッシュの一部を、削除または非表示にするコンポーネントです。Reactive Component の一種なので、GameObject の表示状態や Menu Item に反応します。常にアクティブなら選択したポリゴンを完全に削除し、非アクティブになることがある場合は非表示にします（公式）。",
+    "capabilities": [
+      "メッシュの一部を削除または非表示にする",
+      "マスク画像・平面・ボーンウェイト・ブレンドシェイプ・UV の範囲で消す場所を選ぶ",
+      "複数の頂点フィルターを組み合わせる（どれかに当てはまる頂点、またはすべてに当てはまる頂点を選ぶ）",
+      "常にアクティブにして、ポリゴン数を削減する"
+    ],
+    "examples": [
+      "衣装を突き抜ける素体のメッシュを消す",
+      "リボンの片側だけを短くする",
+      "メッシュの不要な部分を消してポリゴン数を減らす"
+    ],
+    "merits": [
+      "常にアクティブなら選択したポリゴンが完全に削除されるため、パフォーマンスランクのポリゴン数対策にも使える（公式）",
+      "メニューや衣装の表示状態に合わせて、消す・戻すを切り替えられる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "非アクティブになることがある構成ではポリゴンは削除されず非表示になるだけで、場合によっては Constraint が生成され、パフォーマンスランクに影響することがある（公式）"
+    ],
+    "limitations": [
+      "Mesh Cutter だけでは動かず、最低 1 つの頂点フィルターが必要（公式）",
+      "By Mask は 1 つにつき 1 つのマテリアルスロットだけが対象。複数のスロットから消す場合は、GameObject を分けてそれぞれに Mesh Cutter と頂点フィルターを付ける（公式）",
+      "By Bone はボーンウェイトを持つ Skinned Mesh Renderer でのみ機能する（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "反応のきっかけにするオブジェクト（常に消すなら常に有効なオブジェクト）に MA Mesh Cutter を追加する",
+      "メッシュの一部を消したいオブジェクトを対象として設定する",
+      "「頂点フィルターを追加」ボタンで、同じオブジェクトに頂点フィルターを 1 つ以上追加する",
+      "頂点フィルターで消す範囲を指定する（By Mask ならマテリアルスロットとマスク画像を選び、Delete Mode で白と黒のどちらを消すか決める）",
+      "非アクティブのときに消したい場合は Invert を ON にする"
+    ],
+    "cautions": [
+      "他のメッシュで完全に隠れているメッシュを消すだけなら、MA Object Toggle の方が効率的。Mesh Cutter は全体が隠れていてもメッシュ全体を処理する必要がある（公式）",
+      "配布用アセットで By Axis を使う場合は注意が必要。利用者が Scale Adjuster を使うと選択範囲が変わることがあるため、左右の区別のような大まかな選択にとどめ、正確な選択は By Mask などで行うことが推奨されている（公式）",
+      "左右で同じ UV を使うメッシュでは、By UV Tile は左右両方を選択する。片側だけにするには By Axis を組み合わせる（公式）"
+    ],
+    "misconceptions": [
+      "ポリゴン数が減るのは、Mesh Cutter が常にアクティブな場合だけ。メニューなどで切り替える構成では、選択した部分は非表示になるだけで削除されない（公式）"
+    ],
+    "purposes": [
+      "switch-outfit",
+      "merge-outfit"
+    ],
+    "keywords": [
+      "貫通",
+      "突き抜け",
+      "はみ出す",
+      "体を消す",
+      "メッシュを消す",
+      "ポリゴン削減",
+      "一部だけ消す"
+    ],
+    "tags": [
+      "MA",
+      "メッシュ",
+      "衣装",
+      "貫通対策"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "settings": [
+      {
+        "name": "Invert",
+        "type": "bool",
+        "description": "ON にすると、アクティブなときではなく非アクティブなときに削除・非表示にする（公式）。"
+      },
+      {
+        "name": "Vertex Filter - By Mask",
+        "description": "マスク画像で範囲を選ぶ。マテリアルスロットとマスク画像を指定し、Delete Mode で白い部分と黒い部分のどちらを消すかを選ぶ（公式）。"
+      },
+      {
+        "name": "Vertex Filter - By Axis",
+        "description": "平面の片側にある頂点を選ぶ。Edit ボタンで表示されるギズモで平面の位置と向きを調整する。白い矢印の側が消える（公式）。"
+      },
+      {
+        "name": "Vertex Filter - By Bone",
+        "description": "Target Bone へのウェイトが Weight Threshold（0.0〜1.0）以上の頂点を選ぶ（公式）。"
+      },
+      {
+        "name": "Vertex Filter - By Blendshape",
+        "description": "指定したブレンドシェイプを最大にしたとき、Threshold（既定値 0.001）より大きく動く頂点を選ぶ。複数指定した場合は、どれかで動く頂点がすべて選ばれる（公式）。"
+      },
+      {
+        "name": "Vertex Filter - By UV Tile",
+        "description": "UV 座標が指定した四角形の範囲に入る部分を選ぶ。UV Channel（0〜7、既定は 0）、Selection Mode（Any Vertex / All Vertices / Centroid）、Invert を設定できる（公式）。"
+      }
+    ],
+    "related": [
+      "ma-reactive-components",
+      "ma-shape-changer",
+      "ma-object-toggle",
+      "ma-menu-item",
+      "skinned-mesh-renderer"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Mesh Cutter",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/mesh-cutter"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-24",
+      "version": "Modular Avatar 1.20.1",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: reaction/mesh-cutter",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/mesh-cutter"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: reaction/mesh-cutter",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: mesh-cutter/by-mask",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter/by-mask"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: mesh-cutter/by-axis",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter/by-axis"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: mesh-cutter/by-bone",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter/by-bone"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: mesh-cutter/by-shape",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter/by-shape"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: mesh-cutter/by-uv-tile",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/mesh-cutter/by-uv-tile"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・使わない方がよい場合・設定手順・5 種類の頂点フィルター・効率に関する注意を確認。対象オブジェクトの欄の名前は公式ページ内で表記が分かれている（Object / Target Renderer）ため、欄名は記載していない。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-24",
+    "updatedAt": "2026-12-24"
+  },
+  {
+    "id": "ma-material-swap",
+    "name": "MA Material Swap",
+    "aliases": [
+      "マテリアルスワップ",
+      "マテリアル一括置換",
+      "マテリアル入れ替え"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "rendering"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "PaintBucket",
+    "summary": "条件に反応して、アバター内の特定のマテリアルを別のマテリアルに一括で置き換える Reactive Component。",
+    "beginner": "「このマテリアルを、こっちのマテリアルに変える」という組み合わせを登録しておくと、アバターの中で使われている場所をまとめて置き換えてくれる部品です。メニューのボタンに反応させて、色違いを切り替えることもできます。",
+    "description": "MA Material Swap は、付けた GameObject が有効なときに、アバター内のマテリアルを別のマテリアルへ一括で置き換えます。MA Material Setter が「変更するレンダラー」を指定するのに対し、Material Swap は「置き換えるマテリアル」を指定します（公式）。",
+    "capabilities": [
+      "置換元と置換先のマテリアルを指定して一括で置き換える",
+      "Menu Item や、他のオブジェクトの表示・非表示に反応して置き換える",
+      "常に有効なオブジェクトに付けて、固定で置き換える",
+      "対象を特定の階層の下だけに限定する",
+      "クイックスワップで候補のマテリアルを順に切り替え、見た目をプレビューする"
+    ],
+    "examples": [
+      "同じマテリアルを使っている複数のメッシュを、メニューでまとめて色違いに切り替える",
+      "衣装のマテリアルを、別の色のフォルダーにあるマテリアルへ置き換える"
+    ],
+    "merits": [
+      "レンダラーを 1 つずつ指定しなくても、同じマテリアルを使う場所をまとめて置き換えられる",
+      "アニメーションを作らずに切り替えられる"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "差し替え先のマテリアルを用意する必要がある"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "切り替えのきっかけにするオブジェクト（Menu Item のオブジェクトや、その子など）に MA Material Swap を追加する",
+      "+ ボタンで項目を追加する",
+      "左の欄に置換元のマテリアル、右の欄に置換先のマテリアルをドラッグする",
+      "特定の階層の下だけを対象にする場合は「対象のルート」を指定する",
+      "無効のときに置き換えたい場合は「条件を反転」を選ぶ"
+    ],
+    "misconceptions": [
+      "特定のレンダラーだけを指定して変える部品ではない。レンダラーを指定して変えたい場合は MA Material Setter を使う（公式）"
+    ],
+    "purposes": [
+      "change-material",
+      "change-color"
+    ],
+    "keywords": [
+      "マテリアル",
+      "一括",
+      "まとめて変更",
+      "色変え",
+      "カラバリ",
+      "色違い"
+    ],
+    "tags": [
+      "MA",
+      "マテリアル",
+      "色変え"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "settings": [
+      {
+        "name": "対象のルート（Target Root）",
+        "type": "object",
+        "description": "置き換える範囲を、指定した階層の下だけに限定する（公式）。"
+      },
+      {
+        "name": "条件を反転（Inverse condition）",
+        "type": "bool",
+        "description": "GameObject が無効のときにマテリアルを置き換える（公式）。"
+      },
+      {
+        "name": "クイックスワップ（Quick Swap）",
+        "type": "enum",
+        "description": "置換先の横の矢印で、候補のマテリアルを順に切り替える機能。「なし」「同じフォルダー」（現在の置換先と同じフォルダーから探す）「隣接フォルダー」（隣のフォルダーから似た名前のものを探す）から選ぶ（公式）。"
+      }
+    ],
+    "related": [
+      "ma-material-setter",
+      "ma-reactive-components",
+      "ma-menu-item",
+      "material"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Material Swap",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-swap"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-24",
+      "version": "Modular Avatar 1.20.1",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: reaction/material-swap",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/material-swap"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: reaction/material-swap",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/material-swap"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・Material Setter との違い・設定項目・クイックスワップの各モードを確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-24",
+    "updatedAt": "2026-12-24"
+  },
+  {
+    "id": "ma-mmd-layer-control",
+    "name": "MA MMD Layer Control",
+    "aliases": [
+      "MMD ワールド対応",
+      "MMD ワールド対策",
+      "MA VRChat Settings"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "animator"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Layers",
+    "summary": "MMD ワールドで、指定した FX レイヤーも表情レイヤーと同じように無効化されるようにするステートマシンビヘイビア。",
+    "beginner": "一部の MMD ワールドは、ダンスに合わせて表情を動かすために、アバター側の表情用レイヤーを止めます。Modular Avatar はこの動作に自動で対応しますが、後から追加したレイヤーは止まりません。追加したレイヤーも MMD ワールドで止めたいときに、この部品をレイヤーに付けます。",
+    "description": "一部の MMD ワールドは、FX アニメーターコントローラーの 2 番目と 3 番目のレイヤーを無効にして、表情をワールド側で上書きできるようにします。Modular Avatar は、元々 2・3 番目だったレイヤーがこの状況で無効になるよう自動で調整します。一方、MA Merge Animator で追加したレイヤーは（置換モードでも）影響を受けません。追加したレイヤーも無効化の対象にしたい場合に、MA MMD Layer Control をそのレイヤーに付けます（公式）。",
+    "howItWorks": "元の 2・3 番目のレイヤーより前にレイヤーが追加された場合、Modular Avatar はリレー用のレイヤーを追加して、元のレイヤーを適切に ON/OFF します。Merge Animator で追加されたレイヤーが影響を受けないよう、必要に応じて保護用のレイヤーも追加されます（公式）。",
+    "capabilities": [
+      "指定したレイヤーを、MMD ワールドによるレイヤー無効化の対象に含める",
+      "MMD ワールドへの対応全体を止めたい場合は、MA VRChat Settings の「MMD ワールド対応」で無効にできる"
+    ],
+    "examples": [
+      "MA Merge Animator で追加した表情用のレイヤーを、MMD ワールドでは止める"
+    ],
+    "merits": [
+      "元のアバターの 2・3 番目のレイヤーへの対応は、何も付けなくても Modular Avatar が自動で行う（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要",
+      "Animator のレイヤーの知識が必要"
+    ],
+    "limitations": [
+      "2 番目と 3 番目のレイヤーを無効にするワールドでのみ正しく働く。VRChat の制約により、より一般的な解決策は提供できないとされている（公式）",
+      "現在は FX アニメーターコントローラーのレイヤーにのみ適用される（公式・日本語版）",
+      "MA VRChat Settings は、アバターに 1 個だけ置ける（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "MMD ワールドで止めたい FX レイヤーを、Animator Controller で開く",
+      "ステートではなくレイヤー自体に、ステートマシンビヘイビアの MA MMD Layer Control を追加する",
+      "MMD ワールドへの対応自体が不要な場合は、アバターに MA VRChat Settings を追加し、「MMD ワールド対応」を無効にする"
+    ],
+    "cautions": [
+      "個々のステートに付けるとビルドが失敗する。必ずレイヤーに直接付ける（公式）"
+    ],
+    "misconceptions": [
+      "MMD ワールドに対応させるために必ず付ける部品ではない。元の 2・3 番目のレイヤーは Modular Avatar が自動で扱うため、追加したレイヤーも止めたいときにだけ使う（公式）"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "MMD",
+      "ダンス",
+      "ダンスワールド",
+      "表情が動かない",
+      "表情",
+      "レイヤー"
+    ],
+    "tags": [
+      "MA",
+      "MMD",
+      "表情",
+      "FX"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "ma-merge-animator",
+      "fx-layer",
+      "animator-controller",
+      "vrc-animator-layer-control"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: MMD ワールド対策",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/general-behavior/mmd"
+      },
+      {
+        "label": "Modular Avatar: VRChat Settings",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/vrchat-settings"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-24",
+      "version": "Modular Avatar 1.20.1",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: general-behavior/mmd",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/general-behavior/mmd"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: general-behavior/mmd",
+          "url": "https://modular-avatar.nadena.dev/docs/general-behavior/mmd"
+        },
+        {
+          "label": "Modular Avatar ドキュメント: mmd-layer-control",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/mmd-layer-control"
+        },
+        {
+          "label": "Modular Avatar ドキュメント: vrchat-settings",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/vrchat-settings"
+        }
+      ],
+      "note": "公式ドキュメント本文で MMD ワールドの動作・自動対応・レイヤーへの付け方・無効化の方法を確認。FX レイヤーにのみ適用される旨は日本語版にのみ記載。Unity / VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-24",
+    "updatedAt": "2026-12-24"
+  },
+  {
+    "id": "ma-remove-vertex-color",
+    "name": "MA Remove Vertex Color",
+    "aliases": [
+      "頂点カラー削除",
+      "リムーブバーテックスカラー"
+    ],
+    "category": "ma",
+    "kinds": [
+      "build",
+      "rendering"
+    ],
+    "provider": "Modular Avatar (bd_)",
+    "icon": "Palette",
+    "summary": "メッシュに残っている不要な頂点カラーを非破壊で取り除き、シェーダー変更時の変色を防ぐ。",
+    "beginner": "モデルには「頂点カラー」という色の情報が入っていることがあり、VRChat のモバイル用シェーダーなどに変えると、髪などがおかしな色になる場合があります。この部品を付けると、元のモデルを書き換えずにその色情報を取り除けます。",
+    "description": "MA Remove Vertex Color は、付けたオブジェクトとその子オブジェクトから頂点カラーを削除します。表示用ではない頂点カラーが付いたモデルを、VRChat のモバイル用シェーダーなど頂点カラーを使うシェーダーに変えたときの、意図しない変色を防げます（公式）。",
+    "capabilities": [
+      "付けたオブジェクトとその子の頂点カラーをまとめて削除する",
+      "モードを切り替えて、特定のオブジェクト以下を削除の対象から除外する"
+    ],
+    "examples": [
+      "シェーダーを VRChat のモバイル用に変えたら髪が変色したアバターを、正しい色に戻す"
+    ],
+    "merits": [
+      "元のモデルを書き換えずに（非破壊で）頂点カラーを取り除ける（公式）",
+      "多くの場合、ルートオブジェクトに 1 つ付けるだけでよい（公式）"
+    ],
+    "demerits": [
+      "Modular Avatar の導入が必要"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "アバターのルートオブジェクト（または変色しているオブジェクト）に MA Remove Vertex Color を追加する",
+      "頂点カラーを残したいオブジェクトがある場合は、そのオブジェクトにも追加し、モードを「頂点カラーを削除しない」にする"
+    ],
+    "misconceptions": [
+      "マテリアルの色やテクスチャを変える部品ではない。取り除くのはメッシュが持つ頂点カラーだけ"
+    ],
+    "purposes": [
+      "change-material"
+    ],
+    "keywords": [
+      "変色",
+      "色がおかしい",
+      "髪の色が変",
+      "頂点カラー",
+      "Quest",
+      "モバイル",
+      "シェーダー変更"
+    ],
+    "tags": [
+      "MA",
+      "メッシュ",
+      "シェーダー",
+      "モバイル対応"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 1
+    },
+    "settings": [
+      {
+        "name": "モード",
+        "type": "enum",
+        "description": "「頂点カラーを削除しない」（Keep Vertex Colors）にすると、そのオブジェクト以下は頂点カラーを削除する対象から外れる（公式）。"
+      }
+    ],
+    "related": [
+      "shader",
+      "material",
+      "ma-mesh-settings",
+      "ma-platform-filter"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Remove Vertex Color",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/remove-vertex-color"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-24",
+      "version": "Modular Avatar 1.20.1",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: remove-vertex-color",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/remove-vertex-color"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: remove-vertex-color",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/remove-vertex-color"
+        }
+      ],
+      "note": "公式ドキュメント本文で用途・対象範囲・除外方法を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-24",
+    "updatedAt": "2026-12-24"
   }
 ]
