@@ -93,7 +93,8 @@
       { "id": "ma-replace-object", "tier": "advanced", "reason": "元のアバターのオブジェクトを改変版に置き換える場合。" },
       { "id": "ma-scale-adjuster", "tier": "alternative", "reason": "専用でない衣装のサイズ合わせで、特定のボーンだけを子ボーンを崩さずに拡大縮小する。" },
       { "id": "ma-move-independently", "tier": "alternative", "reason": "衣装の Hips などを、子のボーンを動かさずに位置調整する（エディタ専用）。" },
-      { "id": "ma-floor-adjuster", "tier": "advanced", "reason": "厚底の靴などで足が床に埋まる場合に、床の高さを靴の底に合わせる。" }
+      { "id": "ma-floor-adjuster", "tier": "advanced", "reason": "厚底の靴などで足が床に埋まる場合に、床の高さを靴の底に合わせる。" },
+      { "id": "ma-mesh-cutter", "tier": "advanced", "reason": "衣装を突き抜ける素体のメッシュを、範囲を指定して消す。" }
     ],
     "gimmicks": ["outfit-switch"]
   },
@@ -183,7 +184,8 @@
       { "id": "ma-menu-item", "tier": "recommended", "reason": "衣装切替メニューを作る（同じパラメータ・異なる値で 1 着を選ぶ構成も可）。" },
       { "id": "ma-merge-armature", "tier": "alternative", "reason": "切り替える衣装をアバターに着せておく（前提）。" },
       { "id": "ma-shape-changer", "tier": "alternative", "reason": "衣装に合わせて体のシェイプキーを縮め、貫通を防ぐ。" },
-      { "id": "ma-material-setter", "tier": "advanced", "reason": "同じ衣装の色違いをマテリアルで切り替える。" }
+      { "id": "ma-material-setter", "tier": "advanced", "reason": "同じ衣装の色違いをマテリアルで切り替える。" },
+      { "id": "ma-mesh-cutter", "tier": "advanced", "reason": "衣装を着ている間だけ、突き抜ける体の一部を非表示にする。" }
     ],
     "gimmicks": ["outfit-switch"]
   },
@@ -200,7 +202,8 @@
       { "id": "vrc-playable-layer-control", "tier": "advanced", "reason": "Action レイヤーのエモートなどで、Playable Layer 全体の重みを切り替える。" },
       { "id": "vrc-animator-layer-control", "tier": "advanced", "reason": "特定の Animator レイヤーだけ効かせる・止める。" },
       { "id": "vrc-locomotion-control", "tier": "advanced", "reason": "ポーズやエモートの間、スティックでの移動を止める。" },
-      { "id": "vrc-temporary-pose-space", "tier": "advanced", "reason": "座る・寝るポーズで、視点の高さを頭の位置に合わせる。" }
+      { "id": "vrc-temporary-pose-space", "tier": "advanced", "reason": "座る・寝るポーズで、視点の高さを頭の位置に合わせる。" },
+      { "id": "ma-mmd-layer-control", "tier": "advanced", "reason": "MMD ワールドで、MA で追加した表情などのレイヤーも止まるようにする。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },
@@ -330,7 +333,8 @@
       { "id": "ma-material-setter", "tier": "recommended", "reason": "アニメーションなしで、メニューに応じてマテリアルを差し替える。" },
       { "id": "material", "tier": "recommended", "reason": "色はマテリアルのプロパティ。アニメーションで値を変える。" },
       { "id": "blend-tree", "tier": "alternative", "reason": "ラジアルメニューでなめらかに色を変える。" },
-      { "id": "animation-clip", "tier": "advanced", "reason": "プロパティ値を変えるアニメーションを自作する。" }
+      { "id": "animation-clip", "tier": "advanced", "reason": "プロパティ値を変えるアニメーションを自作する。" },
+      { "id": "ma-material-swap", "tier": "alternative", "reason": "同じマテリアルを使う場所を、色違いのマテリアルへまとめて置き換える。" }
     ]
   },
   {
@@ -342,7 +346,9 @@
       { "id": "material", "tier": "alternative", "reason": "差し替える対象。" },
       { "id": "animation-clip", "tier": "alternative", "reason": "マテリアル参照を切り替えるアニメーションを自作する。" },
       { "id": "shader", "tier": "advanced", "reason": "質感の表現方法そのもの。" },
-      { "id": "ma-mesh-settings", "tier": "advanced", "reason": "衣装と本体の明るさのずれを揃える。" }
+      { "id": "ma-mesh-settings", "tier": "advanced", "reason": "衣装と本体の明るさのずれを揃える。" },
+      { "id": "ma-material-swap", "tier": "alternative", "reason": "置き換えるマテリアルを指定して、アバター内をまとめて差し替える。" },
+      { "id": "ma-remove-vertex-color", "tier": "advanced", "reason": "シェーダーを変えたら変色した場合に、不要な頂点カラーを取り除く。" }
     ]
   },
   {
