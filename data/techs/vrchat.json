@@ -3545,5 +3545,277 @@
     },
     "addedAt": "2026-12-12",
     "updatedAt": "2026-12-12"
+  },
+  {
+    "id": "vrc-spatial-audio-source",
+    "name": "VRC Spatial Audio Source",
+    "officialName": "VRC_SpatialAudioSource",
+    "aliases": [
+      "スペーシャルオーディオ",
+      "立体音響",
+      "空間音響",
+      "VRCSpatialAudioSource"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "audio"
+    ],
+    "provider": "VRChat",
+    "icon": "Volume2",
+    "summary": "AudioSource の音を立体的に聞こえるようにし、音量の上乗せや届く距離を決める VRChat のコンポーネント。",
+    "beginner": "アバターの音が「どこから」「どのくらいの距離まで」聞こえるかを決める部品です。音を鳴らす AudioSource とセットで使います。付け忘れると SDK が既定の設定で自動的に付けるため、思わぬ聞こえ方になることがあります。",
+    "description": "VRC Spatial Audio Source は、Unity の AudioSource に 3D の立体音響を加えるコンポーネントです。追加すると AudioSource も自動で追加されます。アバターとワールドの両方で使えますが、アバターでは Gain は 10 dB まで、Far は 40 m までに制限され、この制限は実行時に適用されます（公式）。音量は既定ではおおよそ逆二乗で距離に応じて小さくなり、AudioSource 側のカーブを使うように変えることもできます（公式）。",
+    "capabilities": [
+      "AudioSource の音を 3D の立体音響にする",
+      "音量の上乗せ（Gain）と、音が聞こえなくなる距離（Far）を決める",
+      "AudioSource の「3D Sound Settings」の音量カーブを使った、独自の減衰にする"
+    ],
+    "examples": [
+      "手元の小さな効果音を、近くの人にだけ聞こえるように Far を短くする",
+      "武器の効果音を、武器の位置から聞こえるようにする"
+    ],
+    "merits": [
+      "音の届く距離をメートルで決められる",
+      "付けておくことで、SDK が自動で付ける既定の設定による想定外の聞こえ方を避けられる"
+    ],
+    "demerits": [
+      "設定値を実行中にアニメーションで変えることはできない"
+    ],
+    "limitations": [
+      "アバターでは Gain は最大 10 dB、Far は最大 40 m（公式）",
+      "このコンポーネントの設定をアニメーションで実行中に変えることはサポートされない。値は初期化のときに決まる（公式）",
+      "Android / Quest のアバターでは AudioSource 自体が完全に無効になる（公式）"
+    ],
+    "requirements": [
+      "VRChat SDK",
+      "AudioSource（追加すると自動で付く）"
+    ],
+    "setupSteps": [
+      "音を鳴らしたいオブジェクトに VRC Spatial Audio Source を追加する（AudioSource も自動で追加される）",
+      "AudioSource に鳴らしたい音声ファイルを設定する",
+      "Gain と Far を調整する（Scene ビューに Far と Near の範囲が表示される）",
+      "鳴らす・止めるは、GameObject ではなく AudioSource コンポーネントの有効・無効を切り替えて行う（アバターでの公式の推奨）"
+    ],
+    "settings": [
+      {
+        "name": "Gain",
+        "type": "float",
+        "description": "音量の上乗せ（0〜24 dB）。アバターでは最大 10 dB。"
+      },
+      {
+        "name": "Far",
+        "type": "float",
+        "default": "40 m",
+        "description": "音量が下がって無音になる距離（メートル）。アバターでは最大 40 m。"
+      },
+      {
+        "name": "Near",
+        "type": "float",
+        "default": "0 m",
+        "description": "音量が下がり始める距離（メートル）。Advanced の項目。自然な聞こえ方のため 0 のままが推奨。"
+      },
+      {
+        "name": "Volumetric Radius",
+        "type": "float",
+        "default": "0 m",
+        "description": "音を点ではなく広い範囲から聞こえるようにする半径。Advanced の項目。",
+        "effect": "必ず Far より小さくする。主に遠くの「大きな」音のためのもので、よくわからない場合は 0 のままにする（公式）。"
+      },
+      {
+        "name": "Use AudioSource Volume Curve",
+        "type": "bool",
+        "default": "False",
+        "description": "AudioSource の「3D Sound Settings」の音量カーブを使う。Advanced の項目。",
+        "effect": "OFF のときは逆二乗の減衰。自然な聞こえ方のため OFF が推奨。"
+      },
+      {
+        "name": "Enable Spatialization",
+        "type": "bool",
+        "default": "True",
+        "description": "OFF にすると、既定の逆二乗の減衰をやめて AudioSource 側の立体音響の設定を使う。Advanced の項目。"
+      }
+    ],
+    "cautions": [
+      "アバターの AudioSource には必ず付ける。付いていないと SDK が既定の設定で自動的に作り、想定外の聞こえ方になることがある（公式）",
+      "既存のアバターの AudioSource を流用する場合も、このコンポーネントが付いているか確認する（公式）",
+      "アバターの音には、極端な大音量を防ぐコンプレッサーがかかる。音声ファイルは -6〜-12 dB で正規化し、リバーブやディレイのない音にすると影響を受けにくい（公式）",
+      "ワールド側の設定（Player Audio）で、これらの設定が上書きされることがある（公式）"
+    ],
+    "misconceptions": [
+      "Gain や Far をアニメーションで変えて、途中で音の届く距離を変えることはできない。ピッチなど、立体音響と関係のない AudioSource のプロパティのアニメーションは使える（公式）"
+    ],
+    "performance": [
+      "PC では AudioSource の数がパフォーマンスランクの評価対象（公式）"
+    ],
+    "purposes": [
+      "sound"
+    ],
+    "keywords": [
+      "音",
+      "効果音",
+      "音の距離",
+      "音が届く範囲",
+      "立体音響",
+      "音量",
+      "音が大きい",
+      "音が小さい"
+    ],
+    "tags": [
+      "VRChat",
+      "サウンド"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "audiosource",
+      "vrc-animator-play-audio",
+      "animator"
+    ],
+    "environment": [
+      "PC",
+      "Android / Quest: 使用不可（アバターの AudioSource が無効のため）"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: VRC Spatial Audio Source",
+        "url": "https://creators.vrchat.com/worlds/components/vrc_spatialaudiosource"
+      },
+      {
+        "label": "VRChat: Allowed Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-25",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: VRC Spatial Audio Source",
+          "url": "https://creators.vrchat.com/worlds/components/vrc_spatialaudiosource"
+        },
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Android Content Limitations",
+          "url": "https://creators.vrchat.com/platforms/android/quest-content-limitations/"
+        },
+        {
+          "label": "VRChat: Performance Ranks",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system"
+        }
+      ],
+      "note": "公式ページのプロパティ表と「Avatar Limitations」を確認。設定名は表の表記に合わせた（同じページの本文では「Use Spatialized Audio」「Use Spatializer Falloff」という別の表記も使われている）。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-25",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "vrc-shader-fallback",
+    "name": "Shader Fallback（シェーダーのフォールバック）",
+    "officialName": "Shader Blocking and Fallback System",
+    "aliases": [
+      "シェーダーフォールバック",
+      "VRCFallback",
+      "シェーダーブロック",
+      "代替シェーダー"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "rendering"
+    ],
+    "provider": "VRChat",
+    "icon": "ShieldAlert",
+    "summary": "見る側の設定でシェーダーがブロックされたときに、代わりのシェーダーで表示する仕組み。",
+    "beginner": "VRChat では、見る人の安全設定によって、アバターの特殊なシェーダーが使われないことがあります。そのときは簡単なシェーダーに置き換えて表示されます。シェーダーを使った演出が「他の人にはどう見えるか」を考えるときに知っておきたい仕組みです。",
+    "description": "シェーダーが Safety System でブロックされると、VRChat は代わりのシェーダー（フォールバック）でマテリアルを表示します。シェーダーの作者は、シェーダーの Tags に VRCFallback というタグを書いて、どの種類の代替シェーダーを使うかを指定できます。タグがない場合は、シェーダー名やキーワードなどから判断する古い方式が使われます（公式）。標準的なパラメーター（_MainTex、_Color、_EmissionMap など）は代替のマテリアルにコピーされます（公式）。",
+    "howItWorks": "シェーダーがブロックされる → VRCFallback タグを見る（なければシェーダー名などから推定）→ 対応する代替シェーダーのマテリアルを作り、標準的なパラメーターをコピーして表示する。",
+    "capabilities": [
+      "VRCFallback タグで代替シェーダーの種類を指定する（例: Toon、Unlit、Transparent、Cutout、Particle、Matcap）",
+      "タグを組み合わせる（例: ToonCutout）",
+      "Hidden を指定して、ブロックされたときにメッシュを見えなくする",
+      "toonstandard / toonstandardoutline を指定して、VRChat/Mobile/Toon Standard（Outline）で表示する",
+      "アクションメニューから、自分のアバターを代替シェーダーで表示して確認する"
+    ],
+    "examples": [
+      "レイマーチングなどの特殊なエフェクト用メッシュを、ブロックされたときは隠す（Hidden）",
+      "シェーダーの演出が使えないときに、アバターがどう見えるかを確認する"
+    ],
+    "merits": [
+      "シェーダーがブロックされても、元に近い見た目を保ちやすい",
+      "自分の見え方をゲーム内で確認できる"
+    ],
+    "demerits": [
+      "タグはシェーダー側に書くため、指定を変えるにはシェーダーのコードの知識が必要"
+    ],
+    "limitations": [
+      "対応していないタグを指定すると Standard シェーダーになる（公式）",
+      "Toon に Transparent や Fade を組み合わせると、Unlit の Transparent になる（公式）",
+      "toonstandard と toonstandardoutline は他のタグと組み合わせられない（公式）"
+    ],
+    "setupSteps": [
+      "（シェーダーを自作・改変する場合）シェーダーの Tags に \"VRCFallback\"=\"Toon\" のように書く",
+      "VRChat でアクションメニューを開き、「Options」→「Avatar」→「Fallback Shaders」を ON にする",
+      "自分のアバターの見た目を確認し、崩れて困る部分を見直す"
+    ],
+    "cautions": [
+      "「Fallback Shaders」の表示は自分の画面だけの確認用で、他の人からの見え方は変わらない。アバターを替えても続くが、ワールドを移動すると元に戻る（公式）",
+      "タグがない場合の古い方式は、シェーダー名の大文字・小文字を区別して判断される。仕様は今後変わる可能性がある（公式）"
+    ],
+    "misconceptions": [
+      "シェーダーで作った演出が、すべての人に同じように見えるとは限らない。ブロックされている人には代替シェーダーで表示される"
+    ],
+    "purposes": [
+      "change-material"
+    ],
+    "keywords": [
+      "シェーダーが効かない",
+      "他の人から見た目が違う",
+      "見た目が変わる",
+      "セーフティ",
+      "ブロック",
+      "VRCFallback"
+    ],
+    "tags": [
+      "VRChat",
+      "シェーダー",
+      "見た目"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 2
+    },
+    "related": [
+      "shader",
+      "material"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Shader Blocking and Fallback System",
+        "url": "https://creators.vrchat.com/avatars/shader-fallback-system"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-25",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Shader Blocking and Fallback System",
+          "url": "https://creators.vrchat.com/avatars/shader-fallback-system"
+        }
+      ],
+      "note": "公式ページで、VRCFallback タグの種類・組み合わせの制限・コピーされるパラメーター・アクションメニューでの確認方法を確認。個々のシェーダーがどのタグを設定しているかは確認していない。VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-25",
+    "updatedAt": "2026-12-25"
   }
 ]
