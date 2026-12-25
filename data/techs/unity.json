@@ -3551,5 +3551,356 @@
       "Animation ウィンドウで録画し、表情などのクリップを作る",
       "Animator（FX レイヤー）でハンドサインやメニューに合わせて再生する"
     ]
+  },
+  {
+    "id": "camera",
+    "name": "Camera",
+    "officialName": "Camera",
+    "aliases": [
+      "カメラ",
+      "レンダーテクスチャ",
+      "Render Texture",
+      "モニター"
+    ],
+    "category": "unity",
+    "kinds": [
+      "rendering"
+    ],
+    "provider": "Unity",
+    "icon": "Film",
+    "summary": "ある視点からの映像を作るコンポーネント。Render Texture に映して、アバターの物に表示できる。",
+    "beginner": "もう 1 つの「目」をアバターに付けて、そこから見た映像を作る部品です。映像を Render Texture という特別な画像に映すと、モニターのような物に表示できます。ただし、他の人の画面で動くには条件があり、Android / Quest では使えません。",
+    "description": "Camera は、特定の視点から見た映像を作るコンポーネントです。Target Texture に Render Texture を設定すると、画面の代わりにそのテクスチャへ映像が出力され、マテリアルで普通のテクスチャのように使えます。VRChat のアバターでは、着ている本人の画面では制限なく使えますが、他の人の画面では、アバターの読み込み時に無効になり、フレンドか「Show Avatar」をしている相手でない場合は削除されます（公式）。",
+    "capabilities": [
+      "特定の視点からの映像を作る",
+      "映像を Render Texture に出力し、マテリアルに使って物の表面に映す",
+      "Culling Mask で、映すレイヤーを選ぶ"
+    ],
+    "examples": [
+      "手持ちのモニターに、別の位置から見た映像を映す",
+      "監視カメラのような映像を小物に表示する"
+    ],
+    "merits": [
+      "スクリプトなしで、映像を物に映せる",
+      "着ている本人の画面では制限なく使える"
+    ],
+    "demerits": [
+      "フレンドでも「Show Avatar」でもない人の画面では動かない",
+      "Android / Quest のアバターでは使えない"
+    ],
+    "limitations": [
+      "他の人の画面では、Camera はアバターの読み込み時に必ず無効になる。有効にするにはアニメーションを使う（公式）",
+      "見る人がフレンドでも、そのアバターを「Show Avatar」にしているのでもない場合、Camera は削除され、有効にできない（公式）",
+      "Android / Quest のアバターでは完全に無効（公式）"
+    ],
+    "setupSteps": [
+      "Project ウィンドウで Assets > Create > Render Texture から Render Texture を作る",
+      "アバターの映したい位置に Camera を追加し、Target Texture に作った Render Texture を設定する",
+      "表示する物のマテリアルに、その Render Texture をテクスチャとして設定する",
+      "他の人にも見せたい場合は、アニメーションで Camera を有効にする（フレンドか「Show Avatar」の相手に限る）"
+    ],
+    "settings": [
+      {
+        "name": "Target Texture",
+        "type": "object",
+        "description": "カメラの映像を出力する Render Texture。",
+        "effect": "設定すると、このカメラは画面には直接描画しなくなる。"
+      },
+      {
+        "name": "Clear Flags",
+        "type": "enum",
+        "default": "Skybox",
+        "description": "画面のどの部分を消去するか。Skybox / Solid Color / Depth only / Don't Clear。"
+      },
+      {
+        "name": "Culling Mask",
+        "type": "enum",
+        "description": "カメラに映すレイヤーを選ぶ。"
+      },
+      {
+        "name": "Projection",
+        "type": "enum",
+        "description": "遠近感のある Perspective と、遠近感のない Orthographic を切り替える。"
+      },
+      {
+        "name": "Field of View",
+        "type": "float",
+        "description": "カメラの視野の角度（度）。Perspective のときに使う。"
+      },
+      {
+        "name": "Clipping Planes",
+        "type": "float",
+        "description": "描画を始める距離（Near）と終える距離（Far）。"
+      },
+      {
+        "name": "Depth",
+        "type": "float",
+        "description": "カメラの描画順。値の大きいカメラが上に描画される。"
+      }
+    ],
+    "cautions": [
+      "フレンドになっても、相手のアバターが自動で読み込み直されるわけではない（公式）"
+    ],
+    "misconceptions": [
+      "自分の画面で映っていても、他の人の画面でも映っているとは限らない"
+    ],
+    "keywords": [
+      "カメラ",
+      "モニター",
+      "映す",
+      "映像",
+      "画面",
+      "監視カメラ",
+      "レンダーテクスチャ"
+    ],
+    "tags": [
+      "見た目",
+      "映像"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 3,
+      "application": 3
+    },
+    "related": [
+      "material",
+      "gameobject",
+      "animation-clip",
+      "animator"
+    ],
+    "environment": [
+      "PC（他の人の画面では条件あり）",
+      "Android / Quest: 使用不可"
+    ],
+    "vrchatConditions": "着ている本人の画面では使用可。他の人の画面では、フレンドか「Show Avatar」の相手に限り、アニメーションで有効にできる（公式）。",
+    "docs": [
+      {
+        "label": "Unity Manual: Camera component",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Camera.html"
+      },
+      {
+        "label": "Unity Manual: Render Texture",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-RenderTexture.html"
+      },
+      {
+        "label": "VRChat: Allowed Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-25",
+      "version": "Unity 2022.3 / VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Android Content Limitations",
+          "url": "https://creators.vrchat.com/platforms/android/quest-content-limitations/"
+        },
+        {
+          "label": "Unity Manual: Camera component",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Camera.html"
+        },
+        {
+          "label": "Unity Manual: Render Texture",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-RenderTexture.html"
+        }
+      ],
+      "note": "「Cameras on Avatars」で自分・他の人の画面での条件を、Unity マニュアルで主な設定項目と Render Texture の使い方を確認。パフォーマンスへの影響は、VRChat の公式ページに Camera の評価項目がないため書いていない。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-25",
+    "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "light",
+    "name": "Light",
+    "officialName": "Light",
+    "aliases": [
+      "ライト",
+      "光源",
+      "照明",
+      "ポイントライト",
+      "スポットライト"
+    ],
+    "category": "unity",
+    "kinds": [
+      "rendering",
+      "effects"
+    ],
+    "provider": "Unity",
+    "icon": "Lightbulb",
+    "summary": "周りを照らす光源。PC のアバターで使えるが、1 つでもパフォーマンスランクが Poor 以下になる。",
+    "beginner": "懐中電灯や電球のように、周りを実際に照らす部品です。「物を光って見せる」だけならマテリアルの発光（Emission）で足り、Light は「周りを照らしたい」ときに使います。負荷の評価が厳しく、Android / Quest のアバターでは使えません。",
+    "description": "Light は、シーンに光を加えるコンポーネントです。種類（Type）で光の広がり方を、Range・Intensity・Color で届く距離・明るさ・色を決めます。VRChat ではアバターで使える許可コンポーネントに含まれますが、PC のパフォーマンスランクの上限は Excellent・Good・Medium が 0 個、Poor が 1 個です。Android / Quest のアバターでは完全に無効になります（公式）。",
+    "capabilities": [
+      "Point（点）・Spot（円すい）・Directional（平行）などの光を加える",
+      "光の色・明るさ・届く距離を決める",
+      "Cookie のテクスチャで、光に模様を付ける"
+    ],
+    "examples": [
+      "手に持った懐中電灯で前を照らす（Spot）",
+      "ランタンの周りをほのかに照らす（Point）"
+    ],
+    "merits": [
+      "発光（Emission）と違い、周りの物を照らせる"
+    ],
+    "demerits": [
+      "1 つ付けるだけで、PC のパフォーマンスランクが Poor 以下になる",
+      "Android / Quest のアバターでは使えない"
+    ],
+    "limitations": [
+      "PC のパフォーマンスランクの上限は、Medium までが 0 個、Poor が 1 個。2 個以上は Very Poor（公式）",
+      "Android / Quest のアバターでは完全に無効（公式）",
+      "見る人の Minimum Displayed Performance Rank の設定を超えると、すべての Light が取り除かれる（公式）"
+    ],
+    "setupSteps": [
+      "光らせたい位置（手に持つ物など）にオブジェクトを作り、Light を追加する",
+      "Type を選び、Range・Intensity・Color を調整する（Spot は Spot Angle も）",
+      "メニューで切り替える場合は、オブジェクトの表示・非表示を切り替える"
+    ],
+    "settings": [
+      {
+        "name": "Type",
+        "type": "enum",
+        "description": "光の種類。Directional / Point / Spot / Area。"
+      },
+      {
+        "name": "Range",
+        "type": "float",
+        "description": "光が届く距離（Point と Spot のみ）。"
+      },
+      {
+        "name": "Spot Angle",
+        "type": "float",
+        "description": "Spot の円すいの角度（度）。Spot のみ。"
+      },
+      {
+        "name": "Color",
+        "type": "color",
+        "description": "光の色。"
+      },
+      {
+        "name": "Mode",
+        "type": "enum",
+        "description": "Realtime / Mixed / Baked。"
+      },
+      {
+        "name": "Intensity",
+        "type": "float",
+        "default": "Point / Spot / Area は 1、Directional は 0.5",
+        "description": "光の明るさ。"
+      },
+      {
+        "name": "Shadow Type",
+        "type": "enum",
+        "description": "影を付けるか。影なし / Hard Shadows / Soft Shadows。",
+        "effect": "Hard Shadows は Soft Shadows より処理が軽い。"
+      },
+      {
+        "name": "Cookie",
+        "type": "object",
+        "description": "光に模様や影の形を付けるためのテクスチャ。"
+      },
+      {
+        "name": "Render Mode",
+        "type": "enum",
+        "description": "描画の優先度。Auto / Important / Not Important。",
+        "effect": "Important は常にピクセル単位、Not Important はより速い頂点単位で描画する。目立つ演出だけ Important にする。"
+      },
+      {
+        "name": "Culling Mask",
+        "type": "enum",
+        "description": "光の影響を受けるレイヤーを選ぶ。"
+      }
+    ],
+    "cautions": [
+      "普段は OFF にしていても、非表示のコンポーネントもパフォーマンスランクの数に含まれる（公式）"
+    ],
+    "misconceptions": [
+      "物自体を光って見せたいだけなら Light は不要。マテリアルの発光（Emission）を使う"
+    ],
+    "performance": [
+      "PC のパフォーマンスランク: Excellent / Good / Medium は 0 個、Poor は 1 個まで（公式）"
+    ],
+    "purposes": [
+      "glow"
+    ],
+    "keywords": [
+      "照らす",
+      "ライト",
+      "懐中電灯",
+      "ランタン",
+      "光源",
+      "照明",
+      "明るくする",
+      "光らせる"
+    ],
+    "tags": [
+      "演出",
+      "光"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "material",
+      "gameobject",
+      "particle-system",
+      "ma-object-toggle"
+    ],
+    "alternatives": [
+      "material"
+    ],
+    "environment": [
+      "PC",
+      "Android / Quest: 使用不可"
+    ],
+    "docs": [
+      {
+        "label": "Unity Manual: Lights",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Light.html"
+      },
+      {
+        "label": "VRChat: Allowed Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      },
+      {
+        "label": "VRChat: Performance Ranks",
+        "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-25",
+      "version": "Unity 2022.3 / VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Android Content Limitations",
+          "url": "https://creators.vrchat.com/platforms/android/quest-content-limitations/"
+        },
+        {
+          "label": "VRChat: Performance Ranks",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system"
+        },
+        {
+          "label": "Unity Manual: Lights",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Light.html"
+        }
+      ],
+      "note": "許可コンポーネントに含まれること、パフォーマンスランクの上限、Android での無効化を VRChat 公式で、設定項目を Unity マニュアル（Built-in Render Pipeline の項）で確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-25",
+    "updatedAt": "2026-12-25"
   }
 ]

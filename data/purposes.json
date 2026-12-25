@@ -242,7 +242,8 @@
       { "id": "material", "tier": "recommended", "reason": "マテリアルの発光（Emission）を ON にしたり、アニメーションで強さを変えたりする。" },
       { "id": "shader", "tier": "alternative", "reason": "lilToon など、シェーダー側の発光・点滅機能を使う。" },
       { "id": "particle-system", "tier": "alternative", "reason": "光の粒をまとわせる演出。" },
-      { "id": "trail-renderer", "tier": "advanced", "reason": "動いた跡を光らせる（剣を振った軌跡など）。" }
+      { "id": "trail-renderer", "tier": "advanced", "reason": "動いた跡を光らせる（剣を振った軌跡など）。" },
+      { "id": "light", "tier": "advanced", "reason": "物を光って見せるのではなく、周りを実際に照らしたい場合（PC のみ・パフォーマンスランクは Poor 以下になる）。" }
     ]
   },
   {
@@ -268,7 +269,8 @@
       { "id": "audiosource", "tier": "recommended", "reason": "音を再生するコンポーネント。" },
       { "id": "gameobject", "tier": "recommended", "reason": "Play On Awake の AudioSource を ON にして鳴らすのが基本。" },
       { "id": "animator", "tier": "alternative", "reason": "鳴らすタイミング（オブジェクトの ON など）を制御する。" },
-      { "id": "vrc-animator-play-audio", "tier": "alternative", "reason": "ステートに入った瞬間に音を鳴らす・止める。複数の音から選んで鳴らせる。" }
+      { "id": "vrc-animator-play-audio", "tier": "alternative", "reason": "ステートに入った瞬間に音を鳴らす・止める。複数の音から選んで鳴らせる。" },
+      { "id": "vrc-spatial-audio-source", "tier": "recommended", "reason": "AudioSource とセットで付け、音の届く距離と音量の上乗せを決める。" }
     ],
     "gimmicks": ["slash", "grabbable"]
   },
@@ -348,7 +350,8 @@
       { "id": "shader", "tier": "advanced", "reason": "質感の表現方法そのもの。" },
       { "id": "ma-mesh-settings", "tier": "advanced", "reason": "衣装と本体の明るさのずれを揃える。" },
       { "id": "ma-material-swap", "tier": "alternative", "reason": "置き換えるマテリアルを指定して、アバター内をまとめて差し替える。" },
-      { "id": "ma-remove-vertex-color", "tier": "advanced", "reason": "シェーダーを変えたら変色した場合に、不要な頂点カラーを取り除く。" }
+      { "id": "ma-remove-vertex-color", "tier": "advanced", "reason": "シェーダーを変えたら変色した場合に、不要な頂点カラーを取り除く。" },
+      { "id": "vrc-shader-fallback", "tier": "advanced", "reason": "シェーダーがブロックされた人の画面で、どう表示されるかを確認・指定する。" }
     ]
   },
   {
