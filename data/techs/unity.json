@@ -3902,5 +3902,206 @@
     },
     "addedAt": "2026-12-25",
     "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "cloth",
+    "name": "Cloth",
+    "officialName": "Cloth",
+    "aliases": [
+      "クロス",
+      "布シミュレーション"
+    ],
+    "category": "unity",
+    "kinds": [
+      "physics"
+    ],
+    "provider": "Unity",
+    "icon": "Wind",
+    "summary": "布の動きを物理計算するコンポーネント。PC のアバターだけで使える。",
+    "beginner": "マントやスカートなどの布を、ボーンを使わずに物理計算でひらひらさせる部品です。Android / Quest のアバターでは動かず、使える数や頂点数の評価も厳しいため、揺れものはまず PhysBone を検討しましょう。",
+    "description": "Cloth は、Skinned Mesh Renderer と組み合わせて布を物理シミュレーションする Unity のコンポーネントです。頂点ごとに動ける範囲（制約）を設定して、体に固定する部分と揺れる部分を分けます。VRChat ではアバターで使える許可コンポーネントに含まれますが、Android / Quest では完全に無効になります（公式）。",
+    "capabilities": [
+      "メッシュの頂点を布のように動かす",
+      "頂点ごとに、動ける最大距離（Max Distance）と、メッシュにめり込める深さ（Surface Penetration）を設定する",
+      "指定した Sphere Collider・Capsule Collider と衝突させる",
+      "布自身との衝突（Self Collision）や、布どうしの衝突（Intercollision）を設定する"
+    ],
+    "examples": [
+      "マントやスカートの布をなびかせる（PC 向け）"
+    ],
+    "merits": [
+      "揺らすためのボーンを追加しなくても、布を動かせる"
+    ],
+    "demerits": [
+      "Android / Quest のアバターでは使えない",
+      "頂点数がパフォーマンスランクに影響するため、細かいメッシュには向かない"
+    ],
+    "limitations": [
+      "Skinned Mesh Renderer でだけ動く。通常の Mesh Renderer に付けると、Skinned Mesh Renderer に置き換えられる（公式）",
+      "衝突するのは、Cloth に登録したコライダーだけ。使えるのは球・カプセル・球 2 つで作る円すい状のカプセル（公式）",
+      "布はコライダーに反応するが、相手に力は返さない（公式）",
+      "Android / Quest のアバターでは完全に無効（公式）",
+      "見る人の Minimum Displayed Performance Rank の設定を超えると、すべての Cloth が取り除かれる（公式）"
+    ],
+    "requirements": [
+      "Skinned Mesh Renderer の付いたメッシュ"
+    ],
+    "setupSteps": [
+      "布にしたいメッシュ（Skinned Mesh Renderer）を選び、Add Component → Physics → Cloth を追加する",
+      "Inspector の「Edit cloth constraints」を押す",
+      "体に固定する部分と揺れる部分で、頂点の Max Distance を塗り分ける",
+      "体と衝突させる場合は、Capsule Colliders / Sphere Colliders にコライダーを登録する",
+      "Stretching Stiffness・Bending Stiffness・Damping などで動きを調整する"
+    ],
+    "settings": [
+      {
+        "name": "Stretching Stiffness",
+        "type": "float",
+        "description": "布の伸びにくさ。"
+      },
+      {
+        "name": "Bending Stiffness",
+        "type": "float",
+        "description": "布の曲がりにくさ。"
+      },
+      {
+        "name": "Use Tethers",
+        "type": "bool",
+        "description": "動く頂点が固定された頂点から離れすぎないようにする。",
+        "effect": "伸びすぎを抑える。"
+      },
+      {
+        "name": "Use Gravity",
+        "type": "bool",
+        "description": "布に重力をかけるか。"
+      },
+      {
+        "name": "Damping",
+        "type": "float",
+        "description": "動きの減衰。"
+      },
+      {
+        "name": "External Acceleration",
+        "type": "vector",
+        "description": "布に常にかかる一定の加速度。"
+      },
+      {
+        "name": "Random Acceleration",
+        "type": "vector",
+        "description": "布にかかるランダムな加速度。"
+      },
+      {
+        "name": "World Velocity Scale",
+        "type": "float",
+        "description": "キャラクターのワールド上の移動が、布の頂点にどれだけ影響するか。"
+      },
+      {
+        "name": "World Acceleration Scale",
+        "type": "float",
+        "description": "キャラクターのワールド上の加速が、布の頂点にどれだけ影響するか。"
+      },
+      {
+        "name": "Friction",
+        "type": "float",
+        "description": "キャラクターと衝突したときの摩擦。"
+      },
+      {
+        "name": "Capsule Colliders",
+        "type": "list",
+        "description": "布と衝突させる Capsule Collider。"
+      },
+      {
+        "name": "Sphere Colliders",
+        "type": "list",
+        "description": "布と衝突させる Sphere Collider の組。2 つ指定すると円すい状のカプセルになる。"
+      }
+    ],
+    "cautions": [
+      "Self Collision と Intercollision は、シミュレーション時間のかなりの部分を占めることがある（公式）",
+      "普段は OFF にしていても、非表示のコンポーネントもパフォーマンスランクの数に含まれる（公式）"
+    ],
+    "misconceptions": [
+      "シーンにあるコライダーに自動でぶつかるわけではない。衝突させたいコライダーを Cloth に登録する必要がある"
+    ],
+    "performance": [
+      "PC のパフォーマンスランク（Cloth の数）: Excellent は 0 個、Good / Medium / Poor は 1 個まで（公式）",
+      "PC のパフォーマンスランク（Cloth の合計頂点数）: Excellent 0、Good 50、Medium 100、Poor 200 まで（公式）"
+    ],
+    "purposes": [
+      "sway"
+    ],
+    "keywords": [
+      "布",
+      "マント",
+      "スカート",
+      "ひらひら",
+      "なびく",
+      "揺れる",
+      "揺らす",
+      "クロス"
+    ],
+    "tags": [
+      "物理",
+      "揺れもの",
+      "布"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 5,
+      "application": 2
+    },
+    "related": [
+      "skinned-mesh-renderer",
+      "collider",
+      "vrc-physbone"
+    ],
+    "alternatives": [
+      "vrc-physbone"
+    ],
+    "environment": [
+      "PC",
+      "Android / Quest: 使用不可"
+    ],
+    "docs": [
+      {
+        "label": "Unity Manual: Cloth",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Cloth.html"
+      },
+      {
+        "label": "VRChat: Allowed Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+      },
+      {
+        "label": "VRChat: Performance Ranks",
+        "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-27",
+      "version": "Unity 2022.3 / VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "Unity Manual: Cloth",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-Cloth.html"
+        },
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Android Content Limitations",
+          "url": "https://creators.vrchat.com/platforms/android/quest-content-limitations/"
+        },
+        {
+          "label": "VRChat: Performance Ranks",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system"
+        }
+      ],
+      "note": "設定項目・衝突の制限は Unity 公式マニュアル、許可コンポーネント・Android / Quest での制限・パフォーマンスランクは VRChat 公式ページで確認。主な設定項目のみ記載。VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-27",
+    "updatedAt": "2026-12-27"
   }
 ]
