@@ -6,7 +6,8 @@
     "techs": [
       { "id": "vrc-physbone", "tier": "recommended", "reason": "ボーンを揺らす VRChat 公式の揺れもの機能。まずはこれ。" },
       { "id": "vrc-physbone-collider", "tier": "alternative", "reason": "揺れたボーンが体にめり込む場合に、押し返す形を追加する。" },
-      { "id": "joint", "tier": "advanced", "reason": "Rigidbody 同士をつなぐ物理。振り子など特殊な動き向け（PC のみ・同期されない）。" }
+      { "id": "joint", "tier": "advanced", "reason": "Rigidbody 同士をつなぐ物理。振り子など特殊な動き向け（PC のみ・同期されない）。" },
+      { "id": "cloth", "tier": "advanced", "reason": "布の頂点を物理計算で動かす。マントなど特殊な用途向け（PC のみ・頂点数の評価が厳しい）。" }
     ],
     "gimmicks": ["grabbable", "accessory-follow"],
     "tips": ["まず PhysBone の Pull / Spring / Gravity だけを調整するのが近道", "貫通対策は Limits から試すと軽い"]
@@ -203,7 +204,8 @@
       { "id": "vrc-animator-layer-control", "tier": "advanced", "reason": "特定の Animator レイヤーだけ効かせる・止める。" },
       { "id": "vrc-locomotion-control", "tier": "advanced", "reason": "ポーズやエモートの間、スティックでの移動を止める。" },
       { "id": "vrc-temporary-pose-space", "tier": "advanced", "reason": "座る・寝るポーズで、視点の高さを頭の位置に合わせる。" },
-      { "id": "ma-mmd-layer-control", "tier": "advanced", "reason": "MMD ワールドで、MA で追加した表情などのレイヤーも止まるようにする。" }
+      { "id": "ma-mmd-layer-control", "tier": "advanced", "reason": "MMD ワールドで、MA で追加した表情などのレイヤーも止まるようにする。" },
+      { "id": "vrc-action-layer", "tier": "advanced", "reason": "エモートのように、全身の動きを一時的に上書きする。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },

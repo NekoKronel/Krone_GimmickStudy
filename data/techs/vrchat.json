@@ -3817,5 +3817,339 @@
     },
     "addedAt": "2026-12-25",
     "updatedAt": "2026-12-25"
+  },
+  {
+    "id": "vrc-impostor",
+    "name": "Impostor（インポスター）",
+    "officialName": "Impostors / VRCImpostorSettings",
+    "aliases": [
+      "インポスター",
+      "VRCImpostorSettings",
+      "代役アバター"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "rendering",
+      "build"
+    ],
+    "provider": "VRChat",
+    "icon": "Users",
+    "summary": "アバターを本来の姿で表示できない相手に、自動生成した「代役」を見せる仕組み。",
+    "beginner": "アバターが重すぎてブロックされたときや、相手の機種用にアップロードしていないときに、代わりに表示される「そっくりさん」です。VRChat が自動で作ります。羽や尻尾の見え方などは、VRCImpostorSettings というコンポーネントで調整できます。",
+    "description": "Impostor は、通常ならフォールバックアバターやロボットが表示される場面で、元のアバターに似た代役を表示する仕組みです。自動で生成されますが、VRChat の Web サイトから自分で生成・再生成することもできます。アップロード前のアバターに VRCImpostorSettings を付けると、部位ごとのテクスチャの割り当てや、写したくない部分の除外などを調整できます（公式）。",
+    "capabilities": [
+      "パフォーマンスランクでブロックされたときや、相手のプラットフォーム用のアバターがないときに代役を表示する",
+      "VRCImpostorSettings で、部位ごとの解像度の割り当てを変える",
+      "指定した Transform を代役に写さない",
+      "羽や尻尾などを独立したスプライトにする、または別の部位にまとめる"
+    ],
+    "examples": [
+      "頭のボーンに VRCImpostorSettings を付け、顔に割り当てるテクスチャの領域を増やす",
+      "代役に写したくないオブジェクトを Transforms To Ignore に入れて隠す",
+      "羽の根元のボーンを Re-parent Here で胸にまとめる"
+    ],
+    "merits": [
+      "別プラットフォーム用のアバターを用意していなくても、元に似た姿を見せられる",
+      "VRCImpostorSettings は複数付けて、部位ごとに調整できる"
+    ],
+    "demerits": [
+      "スプライトで作った代役のため、元のアバターと同じ見た目にはならない"
+    ],
+    "limitations": [
+      "Humanoid のアバターだけに対応（公式）",
+      "生成できるのは、自分が所有しアップロード済みのアバターだけ（公式）",
+      "表示されるのは、アバターのプレビュー・パフォーマンスによるブロック・プラットフォームの不一致の 3 つの場合（公式）"
+    ],
+    "setupSteps": [
+      "（調整する場合）アップロード前に、対象のボーンなどへ VRCImpostorSettings を追加して設定する",
+      "アバターをアップロードする",
+      "VRChat の Web サイトにログインし、「Avatars」→「My Avatars」から対象のアバターのページを開く",
+      "「Generate Impostors」（作成済みなら「Regenerate Impostors」）を押し、しばらく待ってページを更新する",
+      "VRChat のアバターメニューで対象のアバターを選び、プレビューを Impostor に切り替えて確認する"
+    ],
+    "settings": [
+      {
+        "name": "Resolution Scale",
+        "description": "テクスチャアトラスのうち、この部位に割り当てる領域の大きさ。コンポーネントを付けたボーンが対象。",
+        "effect": "大きくするとその部位の画質が上がるが、他の部位の領域が小さくなることがある。"
+      },
+      {
+        "name": "Transforms To Ignore",
+        "type": "list",
+        "description": "代役を作るときに無視する Transform。最終結果に写らなくなる。付けたボーンの位置とは無関係。"
+      },
+      {
+        "name": "Extra Child Transforms",
+        "type": "list",
+        "description": "羽や尻尾などを独立したスプライトとして作らせる。付けたボーンの位置とは無関係。",
+        "effect": "すべてのスプライトが 1 枚のテクスチャを共有するため、増やしすぎると他の部分の画質が下がる。"
+      },
+      {
+        "name": "Re-parent Here",
+        "type": "list",
+        "description": "別のボーンを、このコンポーネントを付けた部位のスプライトにまとめる。"
+      }
+    ],
+    "cautions": [
+      "メニューのプレビューでは、他のプレイヤーとして見るときより表示の乱れが多く出ることがある（公式）",
+      "Impostor を OFF にすると、代わりにフォールバックアバターが表示される（公式）"
+    ],
+    "misconceptions": [
+      "Shader Fallback はシェーダーだけを置き換える仕組み。Impostor はアバター全体を代役に置き換える"
+    ],
+    "keywords": [
+      "代役",
+      "軽量化",
+      "Quest",
+      "Android",
+      "ブロック",
+      "他の人からの見え方",
+      "表示されない",
+      "羽",
+      "尻尾"
+    ],
+    "tags": [
+      "見え方",
+      "クロスプラットフォーム"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 1
+    },
+    "related": [
+      "vrc-shader-fallback",
+      "vrc-per-platform-overrides",
+      "vrc-avatar-descriptor"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Impostors",
+        "url": "https://creators.vrchat.com/avatars/avatar-impostors"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-27",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Impostors",
+          "url": "https://creators.vrchat.com/avatars/avatar-impostors"
+        }
+      ],
+      "note": "公式ページで、表示される条件・生成手順・VRCImpostorSettings の設定項目を確認。設定項目の型は説明文からの目安。VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-27",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "vrc-per-platform-overrides",
+    "name": "Per-Platform Avatar Overrides（プラットフォーム別オーバーライド）",
+    "officialName": "Per-Platform Avatar Overrides / VRC Per Platform Overrides",
+    "aliases": [
+      "プラットフォーム別オーバーライド",
+      "VRC Per Platform Overrides",
+      "マルチプラットフォームビルド"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "build"
+    ],
+    "provider": "VRChat",
+    "icon": "ArrowLeftRight",
+    "summary": "PC 用と Android 用など、プラットフォームごとに別のアバターを同じアバター ID でアップロードする。",
+    "beginner": "「PC では全部入り、Android では軽い版」のように、機種ごとに違うアバターを 1 つのアバターとしてまとめてアップロードできる機能です。Android で使えない部品を外した版を用意するときに役立ちます。",
+    "description": "Per-Platform Avatar Overrides は、プラットフォームごとに使うアバターを SDK の Builder で指定しておく機能です。複数のプラットフォームに向けてビルド・公開すると、SDK がそれぞれのプラットフォーム用のアバターを、同じアバター ID で自動的にアップロードします。設定すると、アバターのルートに VRC Per Platform Overrides コンポーネントが追加されます（公式）。",
+    "capabilities": [
+      "プラットフォームごとに、ビルドするアバターを指定する",
+      "複数のプラットフォーム用のアバターを、同じアバター ID でまとめてアップロードする",
+      "エディター拡張から設定を取得・変更する（PerPlatformOverrides）"
+    ],
+    "examples": [
+      "PC はすべてのギミック入り、Android は最適化した軽量版にする"
+    ],
+    "merits": [
+      "アバター ID を保ったまま手動で何度もアップロードするより手間が少ない"
+    ],
+    "demerits": [
+      "プラットフォームごとのアバターを、それぞれ用意して管理する必要がある"
+    ],
+    "requirements": [
+      "使うバージョンのアバターを、すべて同じシーンに置く"
+    ],
+    "limitations": [
+      "設定は、元になる「メイン」のアバターにだけ保存される（公式）"
+    ],
+    "setupSteps": [
+      "使うバージョンのアバターを、すべて同じシーンに用意する",
+      "SDK の Builder タブを開き、元になるアバターを選ぶ",
+      "「Selected Avatar」の横の「⋮」ボタンを押し、「Add per-platform override」を選ぶ",
+      "プラットフォームと、そのプラットフォームで使うアバターを選ぶ",
+      "必要なプラットフォームの分だけ繰り返す（変更は自動で保存される）",
+      "「Multi-Platform Build & Publish」でアップロードする"
+    ],
+    "cautions": [
+      "VRC Per Platform Overrides コンポーネントは、主に設定の確認やツール向け。設定は Builder で行うことが推奨されている（公式）"
+    ],
+    "keywords": [
+      "Quest対応",
+      "Android対応",
+      "軽量版",
+      "クロスプラットフォーム",
+      "PC版",
+      "機種ごと",
+      "アップロード"
+    ],
+    "tags": [
+      "クロスプラットフォーム",
+      "アップロード"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "ma-platform-filter",
+      "ma-sync-parameter-sequence",
+      "vrc-impostor",
+      "vrc-avatar-descriptor"
+    ],
+    "alternatives": [
+      "ma-platform-filter"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Per-Platform Avatar Overrides",
+        "url": "https://creators.vrchat.com/avatars/per-platform-avatar-overrides"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-27",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Per-Platform Avatar Overrides",
+          "url": "https://creators.vrchat.com/avatars/per-platform-avatar-overrides"
+        }
+      ],
+      "note": "公式ページで、機能・設定手順・追加されるコンポーネントの役割を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-27",
+    "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "vrc-action-layer",
+    "name": "Action Layer",
+    "officialName": "Action Playable Layer",
+    "aliases": [
+      "アクションレイヤー",
+      "Action レイヤー"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Clapperboard",
+    "summary": "エモートなど、全身の動きを他のレイヤーより優先して上書きする Playable Layer。",
+    "beginner": "ダンスやポーズのように、体全体の動きを一時的に乗っ取るための Animator の置き場所です。普段は効いていない（重み 0）ので、使うときに効かせて、終わったら元に戻します。",
+    "description": "Action レイヤーは、アバターの動きを完全に制御したいときに、他のレイヤーを上書きするボーンアニメーション用の Playable Layer です。Avatars 2.0 の「エモート」に近い役割です。既定では重みが 0 のため、動作に移る前に Playable Layer Control で重みを上げ、終わったら 0 に戻します（公式）。",
+    "howItWorks": "動作の開始 → Playable Layer Control で Action の重みを上げる → 全身のアニメーションを再生 → 終わったら重みを 0 に戻す。",
+    "capabilities": [
+      "Base・Additive・Gesture で動かしているボーンを上書きして、全身を動かす"
+    ],
+    "examples": [
+      "メニューから再生するダンスやポーズのエモート"
+    ],
+    "merits": [
+      "移動などのアニメーションを作り直さずに、全身の動きを一時的に差し替えられる"
+    ],
+    "demerits": [
+      "重みを上げる・戻す処理を自分で組む必要がある"
+    ],
+    "limitations": [
+      "アニメーションさせるのは Transform だけにする（公式）",
+      "既定の重みは 0。上げないと動きが反映されない（公式）"
+    ],
+    "prerequisites": [
+      "playable-layers",
+      "animator-controller"
+    ],
+    "setupSteps": [
+      "SDK のサンプル vrc_AvatarV3ActionLayer（Packages/com.vrchat.avatars/Samples/AV3 Demo Assets/Animation/Controllers）を参考に、Animator Controller を用意する",
+      "VRC Avatar Descriptor の Playable Layers で、Action に設定する",
+      "動作の前のステートに Playable Layer Control を付け、Action の重みを上げる",
+      "動作のステートへ遷移して、アニメーションを再生する",
+      "終わりのステートで、Playable Layer Control を使って重みを 0 に戻す"
+    ],
+    "cautions": [
+      "終わったら必ず重みを 0 に戻す（公式）",
+      "同じ Animator Controller を複数の Playable Layer に設定しない（公式）"
+    ],
+    "misconceptions": [
+      "マテリアル・シェイプキー・表示の切り替えは Action ではなく FX に置く。FX 以外ではミラーに映る分身へ反映されない（公式）"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "エモート",
+      "ダンス",
+      "ポーズ",
+      "全身",
+      "アクション",
+      "踊る"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "エモート"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 4,
+      "application": 3
+    },
+    "related": [
+      "playable-layers",
+      "vrc-playable-layer-control",
+      "fx-layer",
+      "gesture-layer",
+      "tracking-control"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      },
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-27",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        },
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "公式ページで、Action レイヤーの役割・既定の重み・重みを戻す必要があること・サンプルの場所を確認。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-27",
+    "updatedAt": "2026-12-27"
   }
 ]
