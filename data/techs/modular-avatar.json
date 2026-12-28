@@ -73,7 +73,8 @@
     ],
     "cautions": [
       "ボーン名が一致しないと統合されない（Prefix / Suffix を確認）",
-      "衣装のボーンの位置・向きがアバターと大きく異なると崩れる"
+      "衣装のボーンの位置・向きがアバターと大きく異なると崩れる",
+      "MA 1.20.2 で、MA Merge Armature コンポーネントを追加・削除するときに、動作が著しく重くなる場合がある問題が修正された"
     ],
     "related": [
       "ma-bone-proxy",
@@ -129,19 +130,23 @@
     },
     "source": {
       "status": "partial",
-      "checkedAt": "2026-12-01",
-      "version": "Modular Avatar 1.18.7",
+      "checkedAt": "2026-12-28",
+      "version": "Modular Avatar 1.20.2",
       "sources": [
         {
           "label": "Modular Avatar: Merge Armature",
           "url": "https://modular-avatar.nadena.dev/ja/docs/reference/merge-armature"
+        },
+        {
+          "label": "Modular Avatar 1.20.2 リリース",
+          "url": "https://github.com/bdunderscore/modular-avatar/releases/tag/1.20.2"
         }
       ],
-      "note": "MA 1.18.7 のソースでフィールド（mergeTarget / prefix / suffix / LockMode / mangleNames）を確認。"
+      "note": "MA 1.18.7 のソースでフィールド（mergeTarget / prefix / suffix / LockMode / mangleNames）を確認。cautions の 1.20.2 の動作の重さの修正はリリースノートで確認。"
     },
     "featured": true,
     "addedAt": "2026-12-01",
-    "updatedAt": "2026-12-03",
+    "updatedAt": "2026-12-28",
     "difficultyDetail": {
       "concept": 1,
       "setup": 1,
