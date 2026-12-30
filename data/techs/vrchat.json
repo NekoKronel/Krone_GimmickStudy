@@ -4151,5 +4151,607 @@
     },
     "addedAt": "2026-12-27",
     "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "vrc-base-layer",
+    "name": "Base Layer",
+    "officialName": "Base Playable Layer",
+    "aliases": [
+      "ベースレイヤー",
+      "Base レイヤー",
+      "ロコモーションレイヤー"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Move",
+    "summary": "歩く・走る・しゃがむ・落ちるなど、移動の動きを担当する Playable Layer。",
+    "beginner": "アバターの「歩き方」や「しゃがみ方」を決めている Animator の置き場所です。自分で作った Animator に差し替えると、歩き方などを変えられます。",
+    "description": "Base レイヤーは、歩く・走る・横歩きのブレンドツリーや、ジャンプ・落下・しゃがみ・ほふくなどのステートを持つ、移動（ロコモーション）用の Playable Layer です。Playable Layers の中で最初に適用され、その上に Additive・Gesture・Action・FX が順に重なります（公式）。",
+    "howItWorks": "移動の速さや姿勢のビルトインパラメータが変わる → Base のブレンドツリーやステートが切り替わる → 歩く・しゃがむなどの動きになる → 上のレイヤーが順に重なる。",
+    "capabilities": [
+      "歩く・走る・横歩き・ジャンプ・落下・しゃがみ・ほふくなどの動きを差し替える"
+    ],
+    "examples": [
+      "歩き方・走り方を、キャラクターに合わせた動きに変える",
+      "しゃがみやほふくの姿勢を変える"
+    ],
+    "merits": [
+      "立つ・歩く・しゃがむといった基本の動きを、自分のアバター専用にできる"
+    ],
+    "demerits": [
+      "移動用のステートをすべて自分で定義し直す必要があり、構成が複雑になる（公式）"
+    ],
+    "limitations": [
+      "アニメーションさせるのは Transform だけにする（公式）"
+    ],
+    "prerequisites": [
+      "playable-layers",
+      "animator-controller",
+      "blend-tree"
+    ],
+    "setupSteps": [
+      "SDK のサンプル vrc_AvatarV3LocomotionLayer（Packages/com.vrchat.avatars/Samples/AV3 Demo Assets/Animation/Controllers）の作りを確認し、それを参考に Animator Controller を用意する",
+      "差し替えたい動き（歩く・しゃがむなど）のアニメーションを入れ替える",
+      "各レイヤーに Avatar Mask を設定し、必要な Transform にだけ影響するようにする",
+      "VRC Avatar Descriptor の Playable Layers で、Base に設定する"
+    ],
+    "cautions": [
+      "自分のコントローラーを入れると、移動のステートをすべて定義し直すことになる（公式）",
+      "すべてのレイヤーで Avatar Mask を使い、必要な Transform にだけ影響させる（公式）",
+      "同じ Animator Controller を複数の Playable Layer に設定しない（公式）"
+    ],
+    "misconceptions": [
+      "一時的なダンスやポーズのために Base を作り直す必要はない。全身を一時的に上書きする動きは Action レイヤーに置く"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "歩き方",
+      "走り方",
+      "歩く",
+      "走る",
+      "しゃがみ",
+      "ジャンプ",
+      "移動モーション",
+      "ロコモーション"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "移動"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 5,
+      "application": 3
+    },
+    "related": [
+      "playable-layers",
+      "vrc-additive-layer",
+      "vrc-action-layer",
+      "blend-tree",
+      "vrc-locomotion-control",
+      "vrc-built-in-parameters"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-30",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページで、Base レイヤーの役割・適用順・Transform のみという条件・Avatar Mask の使用・サンプルの場所を確認。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-30",
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "vrc-additive-layer",
+    "name": "Additive Layer",
+    "officialName": "Additive Playable Layer",
+    "aliases": [
+      "アディティブレイヤー",
+      "Additive レイヤー",
+      "加算レイヤー"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Layers",
+    "summary": "呼吸のような小さな体の動きを、移動の動きの上に「足し算」する Playable Layer。",
+    "beginner": "歩いたり立ったりしている動きに、呼吸などの小さな動きを「足す」ための Animator の置き場所です。元の動きを消さずに、上乗せできます。",
+    "description": "Additive レイヤーは、Base で動いている Humanoid ボーンの上に、呼吸のような動きを加算するための Playable Layer です。常に「Additive」ブレンドに設定されているため、移動中に動いているボーンにも、アニメーションの動きが足されます（公式）。",
+    "howItWorks": "Base が体の動きを決める → Additive のアニメーションがその動きに加算される → さらに Gesture・Action・FX が順に重なる。",
+    "capabilities": [
+      "Base の動きを残したまま、Humanoid ボーンに動きを足す"
+    ],
+    "examples": [
+      "立っているときも歩いているときも続く、呼吸の動き"
+    ],
+    "merits": [
+      "移動のアニメーションを作り直さずに、体の動きを足せる"
+    ],
+    "demerits": [
+      "ボーンを大きく動かすと、おかしな見た目になることがある（公式）"
+    ],
+    "limitations": [
+      "Humanoid ボーン専用。しっぽ・耳・翼などの待機モーションは Gesture レイヤーに置く（公式）",
+      "アニメーションさせるのは Transform だけにする（公式）",
+      "一番上（最初）のレイヤーに設定した Avatar Mask は無視される。2 つ目以降のレイヤーのマスクは使える（公式）",
+      "Generic アバターには Additive の枠がない（Base・Action・FX のみ）（公式）"
+    ],
+    "requirements": [
+      "Humanoid のアバター"
+    ],
+    "prerequisites": [
+      "playable-layers",
+      "animator-controller"
+    ],
+    "setupSteps": [
+      "SDK のサンプル vrc_AvatarV3IdleLayer（Packages/com.vrchat.avatars/Samples/AV3 Demo Assets/Animation/Controllers）を参考に、Animator Controller を用意する",
+      "呼吸など、動きの小さい Humanoid ボーンのアニメーションを入れる",
+      "マスクで動かす部位を絞りたい場合は、2 つ目以降のレイヤーで Avatar Mask を設定する",
+      "VRC Avatar Descriptor の Playable Layers で、Additive に設定する"
+    ],
+    "cautions": [
+      "動きは控えめにする（公式）",
+      "同じ Animator Controller を複数の Playable Layer に設定しない（公式）"
+    ],
+    "misconceptions": [
+      "しっぽや耳を揺らし続ける動きは Additive ではなく Gesture に置く（公式）"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "呼吸",
+      "息",
+      "待機モーション",
+      "アイドル",
+      "加算",
+      "足す",
+      "体の動き"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "待機モーション"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 2
+    },
+    "related": [
+      "playable-layers",
+      "vrc-base-layer",
+      "gesture-layer",
+      "vrc-action-layer",
+      "animator-controller"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-30",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページで、Additive レイヤーの役割・加算ブレンド・Humanoid ボーン専用であること・最初のレイヤーのマスクが無視されること・サンプルの場所を確認。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-30",
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "vrc-lip-sync",
+    "name": "Lip Sync（口パク・Viseme）",
+    "officialName": "LipSync（VRC Avatar Descriptor）",
+    "aliases": [
+      "リップシンク",
+      "口パク",
+      "Viseme",
+      "ビセーム",
+      "LipSync"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "parameter",
+      "rendering"
+    ],
+    "provider": "VRChat",
+    "icon": "Smile",
+    "summary": "話した声に合わせて、アバターの口などを自動で動かす設定。",
+    "beginner": "マイクで話すと、アバターの口が自動で動くようにする設定です。VRC Avatar Descriptor の LipSync で、口の動かし方を選びます。",
+    "description": "Lip Sync は、話したときにアバターの口（または他の部分）を自動で反応させる、VRC Avatar Descriptor の設定です。口の形のシェイプキーを使う Viseme Blend Shape が推奨されています。あごのボーンや 1 つのシェイプキーだけを動かす方式、Animator のパラメータだけを使う方式、フェイストラッキングの仕組みを通す方式もあります（公式）。",
+    "howItWorks": "話す → VRChat が Oculus Audio ライブラリで声から口の形（Viseme）を判定する → 選んだ方式に応じて、シェイプキー・ボーン・パラメータが変わる。",
+    "capabilities": [
+      "声に合わせて、口の形のシェイプキーを自動で切り替える",
+      "声の大きさに合わせて、あごのボーンや 1 つのシェイプキーを動かす",
+      "ビルトインパラメータ Viseme を使って、口以外のギミックを声に反応させる"
+    ],
+    "examples": [
+      "話すと、声に合わせて口の形が変わる",
+      "話している間だけ、ロボットのランプを光らせる（Viseme Parameter Only）"
+    ],
+    "merits": [
+      "メニュー操作なしで、話すだけで自動的に動く",
+      "Auto Detect! を押すと、合う方式を SDK が自動で選ぶ"
+    ],
+    "demerits": [
+      "推奨の Viseme Blend Shape には、口の形のシェイプキーが入ったモデルが必要"
+    ],
+    "limitations": [
+      "Tracking Control で Mouth and Jaw を Animation にすると Viseme が無効になり、Viseme パラメータの更新も止まる（公式）",
+      "Jaw Flap Bone には、Unity の Humanoid リグであごのボーンの設定が必要（公式）"
+    ],
+    "requirements": [
+      "VRC Avatar Descriptor",
+      "選んだ方式に合う、口のシェイプキーまたはあごのボーン（Viseme Parameter Only を除く）"
+    ],
+    "prerequisites": [
+      "vrc-avatar-descriptor",
+      "blendshape"
+    ],
+    "setupSteps": [
+      "VRC Avatar Descriptor の LipSync を開く",
+      "Auto Detect! を押して、合う方式を自動で選ばせる",
+      "Viseme Blend Shape の場合、口の形ごとのシェイプキーが正しく割り当てられているか確認し、違っていれば一覧から選び直す"
+    ],
+    "settings": [
+      {
+        "name": "Default",
+        "type": "mode",
+        "description": "Auto Detect! を押すと、合う方式を SDK が自動で判定して切り替える。"
+      },
+      {
+        "name": "Jaw Flap Bone",
+        "type": "mode",
+        "description": "あごのボーン 1 本を、声の大きさに応じて開く。"
+      },
+      {
+        "name": "Jaw Flap Blend Shape",
+        "type": "mode",
+        "description": "口を動かすシェイプキーが 1 つだけの場合に使う。Jaw Flap Bone と似た動きをする。"
+      },
+      {
+        "name": "Viseme Blend Shape",
+        "type": "mode",
+        "description": "推奨。声から判定した口の形（Viseme）ごとに、シェイプキーを割り当てる。"
+      },
+      {
+        "name": "Viseme Parameter Only",
+        "type": "mode",
+        "description": "上級者向け。ビルトインパラメータを使って、声への反応を Animator で自作する。"
+      },
+      {
+        "name": "Viseme Blend Shape Face Tracking",
+        "type": "mode",
+        "description": "声の口パクを Face Tracking の仕組みに通す。複数のメッシュへの適用、トラッキングの口の動きとの調整、Viseme ごとの強さのパラメータへの転送ができる。Descriptor の Face Tracking を有効にし、メッシュと Blendshapes Sets の設定が必要。"
+      }
+    ],
+    "cautions": [
+      "中身が空のシェイプキーは Unity の読み込み時に削除される。無音の形（SIL）は、頂点を 1 つだけ、見えない程度に動かしておく（公式）",
+      "Tracking Control で Mouth and Jaw を Animation にしたあとは、Tracking に戻すと Viseme の更新も再開する（公式）"
+    ],
+    "misconceptions": [
+      "Viseme Blend Shape Face Tracking は、フェイストラッキング機器がなくても、声の口パクのために使える（公式）"
+    ],
+    "performance": [
+      "シェイプキーの負荷は、影響するモデルの範囲で変わる。頭と体のメッシュを分け、体側のシェイプキーを減らすと、パフォーマンスが改善する場合がある（公式）"
+    ],
+    "purposes": [
+      "animate",
+      "condition"
+    ],
+    "keywords": [
+      "口パク",
+      "リップシンク",
+      "口",
+      "話す",
+      "しゃべる",
+      "声",
+      "マイク",
+      "あいうえお"
+    ],
+    "tags": [
+      "口パク",
+      "表情",
+      "設定"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "vrc-avatar-descriptor",
+      "blendshape",
+      "vrc-face-tracking",
+      "tracking-control",
+      "vrc-built-in-parameters",
+      "ma-blendshape-sync"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Creating Your First Avatar",
+        "url": "https://creators.vrchat.com/avatars/creating-your-first-avatar/"
+      },
+      {
+        "label": "VRChat: Face Tracking",
+        "url": "https://creators.vrchat.com/avatars/face-tracking"
+      },
+      {
+        "label": "VRChat: Animator Parameters",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-30",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Creating Your First Avatar",
+          "url": "https://creators.vrchat.com/avatars/creating-your-first-avatar/"
+        },
+        {
+          "label": "VRChat: Face Tracking",
+          "url": "https://creators.vrchat.com/avatars/face-tracking"
+        },
+        {
+          "label": "VRChat: Animator Parameters",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+        },
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "公式ページで、LipSync の 6 つの方式・SIL の注意・メッシュ分割の助言・Tracking Control との関係を確認。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-30",
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "vrc-built-in-parameters",
+    "name": "Built-in Parameters（ビルトインパラメータ）",
+    "officialName": "Built-in Parameters",
+    "aliases": [
+      "ビルトインパラメータ",
+      "組み込みパラメータ",
+      "IsLocal",
+      "AFK",
+      "VRMode",
+      "TrackingType",
+      "MuteSelf",
+      "GestureLeft",
+      "GestureRight"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "parameter",
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "ListChecks",
+    "summary": "ハンドサイン・移動速度・AFK・ミュートなどの状態を、VRChat が自動で入れてくれるパラメータ。",
+    "beginner": "「今どんな状態か」を VRChat が自動で教えてくれる変数です。決まった名前のパラメータを Animator に作るだけで、手の形・歩く速さ・離席中かどうかなどを、ギミックの条件に使えます。",
+    "description": "Built-in Parameters は、VRChat があらかじめ用意しているパラメータです。Playable Layer の Animator Controller に決まった名前で追加すると、VRChat で起きていることに合わせて値が自動で更新されます。すべて読み取り専用で、メニューや OSC からは変更できません（公式）。",
+    "howItWorks": "Animator Controller に決まった名前のパラメータを追加する → VRChat が状態に合わせて値を更新する → 遷移の条件やブレンドツリーで使う。",
+    "capabilities": [
+      "ハンドサイン・移動・姿勢・AFK・ミュートなどをギミックの条件にする",
+      "自分の画面と他の人の画面で、動作を分ける（IsLocal）",
+      "VR かデスクトップか、トラッキングの点数で動作を分ける"
+    ],
+    "examples": [
+      "AFK のときに「離席中」の表示を出す",
+      "ミュート中にマイクオフのアイコンを出す",
+      "自分だけに見える操作ガイドを出す（IsLocal）",
+      "移動速度に合わせてエフェクトの量を変える"
+    ],
+    "merits": [
+      "センサーやメニューを作らなくても、状態を条件に使える",
+      "カスタムパラメータの上限（256 bit・8192 個）に数えられない（公式）"
+    ],
+    "demerits": [
+      "値を自分で書き換えることはできない"
+    ],
+    "limitations": [
+      "読み取り専用。Expressions Menu や OSC では変更できない（公式）",
+      "同期の速さはパラメータごとに違う。IK は 0.1 秒ごと、Playable は必要に応じて 0.1〜1 秒ごとに更新される（公式）",
+      "Parameter Driver では、値の書き換えも、Copy のコピー元としての利用もできない（公式）",
+      "IsLocal など、同期の種類が None のパラメータは他の人と同期されない（公式）"
+    ],
+    "prerequisites": [
+      "animator-parameters",
+      "animator-controller"
+    ],
+    "setupSteps": [
+      "使いたいパラメータの名前と型を、公式の一覧で確認する",
+      "Playable Layer の Animator Controller（表示の切り替えなら FX）に、同じ名前・同じ型で追加する",
+      "遷移の条件やブレンドツリーで使う"
+    ],
+    "settings": [
+      {
+        "name": "IsLocal",
+        "type": "bool",
+        "description": "アバターを着ている本人の画面では true、他の人の画面では false。"
+      },
+      {
+        "name": "GestureLeft / GestureRight",
+        "type": "int",
+        "description": "手の形。0: Neutral、1: Fist、2: HandOpen、3: FingerPoint、4: Victory、5: RockNRoll、6: HandGun、7: ThumbsUp。"
+      },
+      {
+        "name": "GestureLeftWeight / GestureRightWeight",
+        "type": "float",
+        "description": "トリガーの引き具合（0.0〜1.0）。"
+      },
+      {
+        "name": "Viseme / Voice",
+        "type": "int / float",
+        "description": "Viseme は口の形の番号（0〜14。Jawbone / Jawflap の場合は 0〜100 の音量）。Voice はマイクの音量（0.0〜1.0）。"
+      },
+      {
+        "name": "VelocityX / VelocityY / VelocityZ",
+        "type": "float",
+        "description": "横・上下・前方向の移動速度（m/s）。"
+      },
+      {
+        "name": "VelocityMagnitude / AngularY",
+        "type": "float",
+        "description": "移動速度の合計の大きさ／Y 軸まわりの回転速度。"
+      },
+      {
+        "name": "Upright",
+        "type": "float",
+        "description": "体の起き具合。0 で伏せ、1 で直立。"
+      },
+      {
+        "name": "Grounded",
+        "type": "bool",
+        "description": "地面に触れていると true。"
+      },
+      {
+        "name": "Seated / InStation",
+        "type": "bool",
+        "description": "ステーション（椅子など）に入っていると true。"
+      },
+      {
+        "name": "AFK",
+        "type": "bool",
+        "description": "離席中に true。ヘッドセットを外す、End キーを押すなどで変わる。"
+      },
+      {
+        "name": "VRMode",
+        "type": "int",
+        "description": "VR なら 1、そうでなければ 0。"
+      },
+      {
+        "name": "TrackingType",
+        "type": "int",
+        "description": "トラッキングの状態。VRMode が 1 のとき、3: 頭と両手、4: 頭・両手・腰、5: 頭・両手・両足、6: フルボディ。VRMode が 0 で 3 なら、Humanoid アバターのデスクトップユーザー。"
+      },
+      {
+        "name": "MuteSelf / Earmuffs",
+        "type": "bool",
+        "description": "自分をミュートしている／イヤーマフ機能が ON のとき true。"
+      },
+      {
+        "name": "IsOnFriendsList",
+        "type": "bool",
+        "description": "見ている人が、着ている人のフレンドなら true。本人の画面では false。"
+      },
+      {
+        "name": "UserEyeTracking / UserFaceTracking",
+        "type": "bool",
+        "description": "目の追跡データがある／フェイストラッキングが許可され有効なとき true。"
+      },
+      {
+        "name": "PreviewMode",
+        "type": "int",
+        "description": "アバターがプレビュー表示中なら 1、そうでなければ 0。"
+      },
+      {
+        "name": "IsAnimatorEnabled",
+        "type": "bool",
+        "description": "Animator が有効なとき true。無効になる 1 フレーム前に false になる。"
+      }
+    ],
+    "cautions": [
+      "値はいつでも変わる前提で作り、出口のないステートを作らない（公式）",
+      "TrackingType はアバターの初期化中に変わることがある。VRMode が 1 で値が 0〜2 の間は初期化中なので、分岐に使わない（公式）",
+      "AFK は、SteamVR のメニューを開いたときにも true になる（Oculus Dash ではならない）（公式）"
+    ],
+    "misconceptions": [
+      "UserEyeTracking と UserFaceTracking は、Expression Parameters に登録する必要はない（公式）",
+      "型が違っていても、VRChat が変換を試みる。たとえば AFK を Float で作ると 1.0 / 0.0 になり、ブレンドツリーで使える（公式）"
+    ],
+    "purposes": [
+      "condition"
+    ],
+    "keywords": [
+      "ハンドサイン",
+      "離席",
+      "AFK",
+      "ミュート",
+      "自分だけ",
+      "ローカル",
+      "移動速度",
+      "しゃがんだら",
+      "VRかデスクトップ",
+      "フレンド"
+    ],
+    "tags": [
+      "パラメータ",
+      "条件分岐",
+      "同期"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 2,
+      "application": 4
+    },
+    "related": [
+      "animator-parameters",
+      "expression-parameters",
+      "gesture-layer",
+      "vrc-avatar-scaling",
+      "vrc-face-tracking",
+      "vrc-lip-sync",
+      "vrc-parameter-driver",
+      "blend-tree"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Animator Parameters",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-30",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Animator Parameters",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+        },
+        {
+          "label": "VRChat: State Behaviors",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        }
+      ],
+      "note": "公式ページのビルトインパラメータ一覧・同期の種類・型変換・TrackingType と AFK の説明を確認。主なものを抜粋（大きさに関する ScaleFactor などは Avatar Scaling の項目を参照）。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-30",
+    "updatedAt": "2026-12-30"
   }
 ]

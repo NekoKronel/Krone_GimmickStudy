@@ -205,7 +205,10 @@
       { "id": "vrc-locomotion-control", "tier": "advanced", "reason": "ポーズやエモートの間、スティックでの移動を止める。" },
       { "id": "vrc-temporary-pose-space", "tier": "advanced", "reason": "座る・寝るポーズで、視点の高さを頭の位置に合わせる。" },
       { "id": "ma-mmd-layer-control", "tier": "advanced", "reason": "MMD ワールドで、MA で追加した表情などのレイヤーも止まるようにする。" },
-      { "id": "vrc-action-layer", "tier": "advanced", "reason": "エモートのように、全身の動きを一時的に上書きする。" }
+      { "id": "vrc-action-layer", "tier": "advanced", "reason": "エモートのように、全身の動きを一時的に上書きする。" },
+      { "id": "vrc-lip-sync", "tier": "alternative", "reason": "話した声に合わせて、口を自動で動かす。" },
+      { "id": "vrc-additive-layer", "tier": "advanced", "reason": "呼吸のような小さな体の動きを、移動の動きに足す。" },
+      { "id": "vrc-base-layer", "tier": "advanced", "reason": "歩く・走る・しゃがむなど、移動の動きそのものを差し替える。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },
@@ -367,7 +370,9 @@
       { "id": "vrc-contact-receiver", "tier": "alternative", "reason": "接触を条件にする。" },
       { "id": "vrc-parameter-driver", "tier": "advanced", "reason": "条件を満たしたら別のパラメータを書き換える。" },
       { "id": "vrc-raycast", "tier": "advanced", "reason": "距離や当たりを条件にする。" },
-      { "id": "vrc-avatar-scaling", "tier": "advanced", "reason": "アバターの大きさ（ScaleFactor など）を条件にする。" }
+      { "id": "vrc-avatar-scaling", "tier": "advanced", "reason": "アバターの大きさ（ScaleFactor など）を条件にする。" },
+      { "id": "vrc-built-in-parameters", "tier": "alternative", "reason": "ハンドサイン・AFK・ミュート・移動速度など、VRChat が自動で入れる値を条件にする。" },
+      { "id": "vrc-lip-sync", "tier": "advanced", "reason": "声（口の形）に反応させる。" }
     ],
     "gimmicks": ["conditional-effect", "state-change", "face-link"]
   },
