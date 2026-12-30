@@ -95,7 +95,8 @@
       { "id": "ma-scale-adjuster", "tier": "alternative", "reason": "専用でない衣装のサイズ合わせで、特定のボーンだけを子ボーンを崩さずに拡大縮小する。" },
       { "id": "ma-move-independently", "tier": "alternative", "reason": "衣装の Hips などを、子のボーンを動かさずに位置調整する（エディタ専用）。" },
       { "id": "ma-floor-adjuster", "tier": "advanced", "reason": "厚底の靴などで足が床に埋まる場合に、床の高さを靴の底に合わせる。" },
-      { "id": "ma-mesh-cutter", "tier": "advanced", "reason": "衣装を突き抜ける素体のメッシュを、範囲を指定して消す。" }
+      { "id": "ma-mesh-cutter", "tier": "advanced", "reason": "衣装を突き抜ける素体のメッシュを、範囲を指定して消す。" },
+      { "id": "ma-outfit-root", "tier": "alternative", "reason": "Setup Outfit で自動で付く。衣装のボーンの位置や名前を、素体に合わせる調整ツールを開ける。" }
     ],
     "gimmicks": ["outfit-switch"]
   },
@@ -208,7 +209,8 @@
       { "id": "vrc-action-layer", "tier": "advanced", "reason": "エモートのように、全身の動きを一時的に上書きする。" },
       { "id": "vrc-lip-sync", "tier": "alternative", "reason": "話した声に合わせて、口を自動で動かす。" },
       { "id": "vrc-additive-layer", "tier": "advanced", "reason": "呼吸のような小さな体の動きを、移動の動きに足す。" },
-      { "id": "vrc-base-layer", "tier": "advanced", "reason": "歩く・走る・しゃがむなど、移動の動きそのものを差し替える。" }
+      { "id": "vrc-base-layer", "tier": "advanced", "reason": "歩く・走る・しゃがむなど、移動の動きそのものを差し替える。" },
+      { "id": "vrc-sitting-pose", "tier": "advanced", "reason": "椅子などに座ったときの姿勢と動きを差し替える。" }
     ],
     "gimmicks": ["state-change", "face-link"]
   },

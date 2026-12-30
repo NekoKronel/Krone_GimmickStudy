@@ -4070,5 +4070,118 @@
     },
     "addedAt": "2026-12-24",
     "updatedAt": "2026-12-24"
+  },
+  {
+    "id": "ma-outfit-root",
+    "name": "MA Outfit Root",
+    "officialName": "Modular Avatar Outfit Root",
+    "aliases": [
+      "Outfit Root",
+      "アウトフィットルート"
+    ],
+    "category": "ma",
+    "kinds": [
+      "structure",
+      "build"
+    ],
+    "provider": "Modular Avatar",
+    "icon": "Shirt",
+    "summary": "衣装のルートを示す目印。Setup Outfit で自動で付き、衣装の調整ツールをまとめて開ける。",
+    "beginner": "「ここが衣装の一番上です」と示す目印です。Setup Outfit を使うと自動で付きます。衣装のサイズや位置を合わせる機能が、この画面にまとまっています。",
+    "description": "MA Outfit Root は、衣装のルート GameObject を示すコンポーネントです。Setup Outfit を実行すると自動で追加され、アーマチュアルートも設定されます。これ自体が何かを処理することはなく、ほかのツールが衣装を見分ける目印と、衣装のフィットを調整する機能への入口として使われます（公式）。",
+    "capabilities": [
+      "衣装のボーン名を、素体（統合先）のボーン名に合わせて変更する",
+      "衣装のボーンを、素体のボーンの位置に移動する。A ポーズ・T ポーズの変換、衣装全体のスケール調整、回転やローカルスケールのコピーも選べる",
+      "衣装のボーンの Scale Adjuster を、素体と同じ設定にそろえる"
+    ],
+    "limitations": [
+      "Outfit Root 自体が直接何かを処理することはない（公式）"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "衣装をアバターの中に入れ、Setup Outfit を実行する（Outfit Root が自動で付く）",
+      "衣装のルートを選び、Outfit Root の Inspector を開く",
+      "必要に応じて、「位置を元アバターに合わせてリセット」などの調整を使う"
+    ],
+    "settings": [
+      {
+        "name": "アーマチュアルート",
+        "type": "object",
+        "description": "衣装のメインのボーン階層のルート。Setup Outfit では自動で設定される。手動で追加した場合に指定する。"
+      },
+      {
+        "name": "ボーン名を統合先に合わせる",
+        "description": "衣装のボーン名を、素体のボーン名に合わせて変更する。"
+      },
+      {
+        "name": "位置を元アバターに合わせてリセット",
+        "description": "アーマチュアルート以下にあるすべての Merge Armature について、衣装のボーンを素体のボーンの位置に移動する。"
+      },
+      {
+        "name": "Scale Adjusterを元アバターに合わせる",
+        "description": "衣装のボーンの Scale Adjuster を追加・更新・削除し、素体と同じ設定にする。"
+      }
+    ],
+    "cautions": [
+      "通常は、手動で追加・設定する必要はない（公式）"
+    ],
+    "misconceptions": [
+      "以前の Modular Avatar で設定した衣装でも、Setup Outfit をもう一度実行すれば Outfit Root が自動で追加される（公式）"
+    ],
+    "prerequisites": [
+      "ma-merge-armature"
+    ],
+    "purposes": [
+      "merge-outfit"
+    ],
+    "keywords": [
+      "衣装",
+      "着せ替え",
+      "サイズが合わない",
+      "位置がずれる",
+      "ボーン名",
+      "フィット",
+      "Aポーズ",
+      "Tポーズ"
+    ],
+    "tags": [
+      "衣装",
+      "非破壊",
+      "調整"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 1
+    },
+    "related": [
+      "ma-merge-armature",
+      "ma-scale-adjuster",
+      "ma-move-independently",
+      "ma-blendshape-sync"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Outfit Root",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/outfit-root"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-31",
+      "version": "Modular Avatar 1.20.2",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: outfit-root",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/outfit-root"
+        }
+      ],
+      "note": "公式ドキュメント本文で、役割・自動追加・衣装調整ツールの内容を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-31",
+    "updatedAt": "2026-12-31"
   }
 ]
