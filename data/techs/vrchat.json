@@ -4753,5 +4753,432 @@
     },
     "addedAt": "2026-12-30",
     "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "vrc-performance-rank",
+    "name": "Performance Rank（パフォーマンスランク）",
+    "officialName": "Avatar Performance Ranking System",
+    "aliases": [
+      "パフォーマンスランク",
+      "アバターランク",
+      "Very Poor",
+      "Performance Ranks"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "tool"
+    ],
+    "provider": "VRChat",
+    "icon": "ListChecks",
+    "summary": "アバターの重さの目安を 5 段階で示す仕組み。ギミックの部品の数も評価される。",
+    "beginner": "アバターがどのくらい重いかを、Excellent・Good・Medium・Poor・Very Poor の 5 段階で表す目安です。揺れもの・接触判定・パーティクルなど、ギミックの部品を増やすほど下がりやすくなります。",
+    "description": "Performance Rank は、アバターに付いているコンポーネントなどを調べて、負荷の目安を 5 段階で示す仕組みです。項目ごとに上限があり、1 つでも超えると次のランクに下がります。PC とモバイル（Android / iOS）では上限が異なり、モバイルの方が厳しくなっています。公式は Good を目標とし、難しければ Medium でも問題ないと案内しています（公式）。",
+    "howItWorks": "アバターの三角形数・マテリアルスロット数・各コンポーネントの数などを調べる → 項目ごとに上限と比べる → 最も低い項目に合わせて、アバター全体のランクが決まる。",
+    "capabilities": [
+      "アバターの負荷の目安を、項目ごとの数値とランクで確認できる",
+      "他の人のアバターを、ランクに応じて表示するか決められる（Minimum Displayed Performance Rank）"
+    ],
+    "limitations": [
+      "Animator の内容・シェーダー・テクスチャの解像度などは考慮されない。軽いのに Very Poor になることも、重いのに Excellent になることもある（公式）",
+      "モバイルには、ランクとは別にコンポーネント数の上限がある: PhysBone 8 個・影響する Transform 64・コライダー 16・衝突チェック 64・Contact 16・Constraint 150 個・Constraint の依存の深さ 50。超えると、制限対象のコンポーネントがすべて取り除かれ、「Show Avatar」でも回避できない（公式）",
+      "VRCRaycast は、どのプラットフォームでも 1 アバター 80 個まで（公式）"
+    ],
+    "setupSteps": [
+      "Quick Menu を開いて相手を選び、ランクのアイコンが付いた「Show Avatar Stats」を押すと、そのアバターの詳細を見られる",
+      "自分のアバターは、アバターメニューでアバターを選び、左下の「Avatar Stats」を押して確認する",
+      "ランクを下げている項目を、文字の色で見つける（色は、その項目のランクを表す）",
+      "数の多い部品を減らす・まとめる"
+    ],
+    "settings": [
+      {
+        "name": "PC の上限: PhysBone コンポーネント",
+        "description": "Excellent 4 / Good 8 / Medium 16 / Poor 32"
+      },
+      {
+        "name": "PC の上限: Contact",
+        "description": "Excellent 8 / Good 16 / Medium 24 / Poor 32（Local Only の Receiver は数えない）"
+      },
+      {
+        "name": "PC の上限: Constraint",
+        "description": "Excellent 100 / Good 250 / Medium 300 / Poor 350"
+      },
+      {
+        "name": "PC の上限: Particle System",
+        "description": "Excellent 0 / Good 4 / Medium 8 / Poor 16"
+      },
+      {
+        "name": "PC の上限: Audio Source",
+        "description": "Excellent 1 / Good 4 / Medium 8 / Poor 8"
+      },
+      {
+        "name": "モバイルの上限: PhysBone コンポーネント",
+        "description": "Excellent 0 / Good 4 / Medium 6 / Poor 8"
+      },
+      {
+        "name": "モバイルの上限: Contact",
+        "description": "Excellent 2 / Good 4 / Medium 8 / Poor 16（Local Only の Receiver は数えない）"
+      },
+      {
+        "name": "モバイルの上限: Constraint",
+        "description": "Excellent 30 / Good 60 / Medium 120 / Poor 150"
+      },
+      {
+        "name": "モバイルの上限: Particle System",
+        "description": "Excellent 0 / Good 0 / Medium 0 / Poor 2"
+      }
+    ],
+    "cautions": [
+      "「Minimum Displayed Performance Rank」の初期設定は、PC が Very Poor（負荷を理由に隠さない）、モバイルが Medium。モバイルでは、初期設定のままだと Poor と Very Poor のアバターは表示されない（公式）",
+      "メッシュの Read/Write が無効だと、三角形の数に関係なく Very Poor になる。SDK が警告し、アップロード前の修正を求める（公式）",
+      "モバイルでは、Light・Cloth・物理の Collider と Rigidbody・Audio Source は無効になる（公式）"
+    ],
+    "misconceptions": [
+      "普段 OFF にしている GameObject やコンポーネントも、ランクの計算では数に含まれる（公式）"
+    ],
+    "environment": [
+      "PC",
+      "Android (Quest)",
+      "iOS"
+    ],
+    "keywords": [
+      "重い",
+      "軽い",
+      "軽くしたい",
+      "負荷",
+      "ランク",
+      "最適化",
+      "表示されない",
+      "上限"
+    ],
+    "tags": [
+      "最適化",
+      "制限",
+      "確認"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "vrc-avatar-size-limits",
+      "vrc-physbone",
+      "vrc-contact-receiver",
+      "vrc-constraints",
+      "vrc-raycast",
+      "particle-system",
+      "vrc-shader-fallback",
+      "vrc-per-platform-overrides"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Performance Ranks",
+        "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system/"
+      },
+      {
+        "label": "VRChat: Avatar Optimization Tips",
+        "url": "https://creators.vrchat.com/avatars/avatar-optimizing-tips/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-31",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Performance Ranks",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system/"
+        }
+      ],
+      "note": "公式ページで、ランクの意味・評価項目・PC とモバイルの上限・表示の初期設定・モバイルのコンポーネント制限を確認。上限の表はギミックに関係する主な項目のみ抜粋。上限は変更されることがあるため、最新の値は公式ページを参照。実機での確認は未実施。"
+    },
+    "addedAt": "2026-12-31",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "vrc-avatar-size-limits",
+    "name": "Avatar Size Limits（アバターの容量制限）",
+    "officialName": "Avatar Size Limits",
+    "aliases": [
+      "容量制限",
+      "ダウンロードサイズ",
+      "展開後サイズ",
+      "Download Size",
+      "Uncompressed Size"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "build"
+    ],
+    "provider": "VRChat",
+    "icon": "Box",
+    "summary": "アップロードできるアバターの容量の上限。衣装や音を詰め込むと超えることがある。",
+    "beginner": "アバターには「これより大きいとアップロードできない」という容量の上限があります。衣装・テクスチャ・音声などを増やしすぎると、上限に届くことがあります。",
+    "description": "VRChat のアバターには、ダウンロードサイズ（圧縮後のファイルサイズ）と展開後サイズ（圧縮を解いたサイズ）の 2 つの上限があります。上限はプラットフォームごとに違い、どちらかを超えると SDK がアップロードを止めます（公式）。",
+    "howItWorks": "SDK がアバターをアセットバンドルにまとめて圧縮する（ダウンロードサイズ） → VRChat が受け取って圧縮を解く（展開後サイズ） → それぞれを上限と比べる。",
+    "capabilities": [
+      "ビルド時に、上限を超えていないかを SDK が確認する",
+      "ビルド後に、2 つのサイズと上限を SDK で確認できる"
+    ],
+    "limitations": [
+      "PC: ダウンロードサイズ 200 MB、展開後サイズ 500 MB まで（公式）",
+      "Android: ダウンロードサイズ 10 MB、展開後サイズ 40 MB まで（公式）"
+    ],
+    "setupSteps": [
+      "SDK でビルドし、表示されたサイズと上限を確認する",
+      "テクスチャのインポート設定で最大サイズを下げる。使っていないテクスチャは削除し、まとめられるものはまとめる",
+      "長い音声を短くし、品質を下げるか「Force to Mono」を有効にする",
+      "アニメーションクリップのキーフレームを減らす",
+      "使わないシェイプキーを削除する"
+    ],
+    "cautions": [
+      "「Build & Test」では容量の上限が適用されない。テストで動いても、アップロードで止まることがある（公式）",
+      "古い SDK では上限が確認されない場合がある。Android の展開後サイズは 3.5.2 以降、PC の現在の上限は 3.7.0 以降の SDK で確認される（公式）"
+    ],
+    "misconceptions": [
+      "テクスチャの Compression を「High Quality」にすると、ダウンロードサイズも展開後サイズも増える（公式）",
+      "ダウンロードサイズが小さくても、軽いとは限らない。30 MB のアバターが、高解像度テクスチャのために VRAM を 3 GB 使うこともある（公式）"
+    ],
+    "environment": [
+      "PC",
+      "Android (Quest)"
+    ],
+    "keywords": [
+      "容量",
+      "サイズ",
+      "MB",
+      "アップロードできない",
+      "大きすぎる",
+      "圧縮",
+      "軽くしたい"
+    ],
+    "tags": [
+      "最適化",
+      "制限",
+      "アップロード"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 2,
+      "application": 1
+    },
+    "related": [
+      "vrc-performance-rank",
+      "material",
+      "audiosource",
+      "animation-clip",
+      "blendshape",
+      "vrc-per-platform-overrides"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Avatar Size Limits",
+        "url": "https://creators.vrchat.com/avatars/avatar-size-limits/"
+      },
+      {
+        "label": "VRChat: Avatar Optimization Tips",
+        "url": "https://creators.vrchat.com/avatars/avatar-optimizing-tips/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2026-12-31",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Avatar Size Limits",
+          "url": "https://creators.vrchat.com/avatars/avatar-size-limits/"
+        },
+        {
+          "label": "VRChat: Avatar Optimization Tips",
+          "url": "https://creators.vrchat.com/avatars/avatar-optimizing-tips/"
+        }
+      ],
+      "note": "公式ページで、2 種類のサイズの意味・PC と Android の上限・確認方法・減らし方を確認。iOS の上限は同ページの表に記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-31",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "vrc-tpose-ikpose",
+    "name": "T-Pose / IK Pose（体の測定用ポーズ）",
+    "officialName": "T-Pose / IK Pose（Playable Layers の Additional Poses）",
+    "aliases": [
+      "T ポーズ",
+      "IK ポーズ",
+      "TPose",
+      "IKPose"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator",
+      "structure"
+    ],
+    "provider": "VRChat",
+    "icon": "Bone",
+    "summary": "視点の位置や、ひじ・ひざの曲がる向きを決めるための、アバターの基準ポーズ。",
+    "beginner": "VRChat がアバターの体を測るときに使うポーズです。T-Pose は視点や腕の長さ、IK Pose はひじやひざが曲がる向きを決めます。ひざが変な向きに曲がるときなどに見直します。",
+    "description": "VRC Avatar Descriptor の Playable Layers の下にある、追加のポーズの設定です。T-Pose は、視点の位置・手首の向き・腕を広げた長さなどを測るために使われます。IK Pose は、主な関節がどちらへ曲がるかを決めるために使われます。T-Pose は自分で用意したものを使えます（公式）。",
+    "howItWorks": "T-Pose のアバターを測る → 視点・手首・両目の間隔が決まる。IK Pose の関節の曲がりを見る → ひじとひざの曲がる向きが決まる。",
+    "capabilities": [
+      "T-Pose: 視点の位置、手首のねじれ、腕を広げた長さ、両目の間隔（IPD）の基準になる",
+      "IK Pose: ひじ・ひざなど、主な関節の曲がる向きの基準になる"
+    ],
+    "setupSteps": [
+      "VRC Avatar Descriptor の Playable Layers の下にある、追加ポーズの項目を開く",
+      "IK Pose では、各関節を、曲げたい向きへ少しだけ曲げておく",
+      "ひざを内側に曲げたい場合は足を外向きに、外側に曲げたい場合は足を内向きに回す",
+      "T-Pose では、関節を大きく曲げないようにする"
+    ],
+    "cautions": [
+      "T-Pose でひじなどが大きく曲がっていると、体の比率を使うさまざまな動作に影響することがある（公式）",
+      "T-Pose での腕が長すぎると両目の間隔が広がって周りが小さく見え、短すぎると狭まって周りが大きく見える（公式）"
+    ],
+    "misconceptions": [
+      "ひざの向きは、IK Pose での足の向きと逆になる。足を外向きにすると、ひざは内側へ曲がる（公式）"
+    ],
+    "prerequisites": [
+      "vrc-avatar-descriptor",
+      "playable-layers"
+    ],
+    "keywords": [
+      "ひざ",
+      "ひじ",
+      "関節",
+      "曲がる向き",
+      "視点",
+      "目線",
+      "Tポーズ",
+      "手首",
+      "腕の長さ"
+    ],
+    "tags": [
+      "ポーズ",
+      "設定",
+      "IK"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 3,
+      "application": 2
+    },
+    "related": [
+      "vrc-avatar-descriptor",
+      "playable-layers",
+      "vrc-sitting-pose",
+      "tracking-control"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-31",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページの Additional Poses の説明で、T-Pose と IK Pose の役割・注意点を確認。Inspector の項目の細部と対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-31",
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "vrc-sitting-pose",
+    "name": "Sitting Pose（座りポーズ）",
+    "officialName": "Sitting Pose（Playable Layers の Additional Poses）",
+    "aliases": [
+      "座りポーズ",
+      "座りモーション",
+      "Sitting",
+      "Sit"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "VRChat",
+    "icon": "Armchair",
+    "summary": "椅子などに座ったときの、アバターの姿勢と動きを差し替える設定。",
+    "beginner": "VRChat で椅子などに座ったときのポーズを、自分で作ったものに変えられます。座る瞬間の動きや、座っている間の動きも付けられます。",
+    "description": "Sitting Pose は、VRC Avatar Descriptor の Playable Layers の下にある、追加のポーズの設定です。ここに入れたコントローラーは、アニメーションと姿勢の決定の両方に使われます。座るときには、アバターの視点が位置合わせに使われます（公式）。",
+    "howItWorks": "座る → アバターの視点を使って位置を合わせる → Sitting Pose のコントローラーのアニメーションが再生される。",
+    "capabilities": [
+      "座る瞬間の動きを付ける",
+      "座っている間の待機の動きを付ける"
+    ],
+    "demerits": [
+      "きれいに見せるには、かなりの調整が必要になることがある（公式）"
+    ],
+    "setupSteps": [
+      "座る動きと、座っている間の動きのアニメーションを用意し、Animator Controller を作る",
+      "VRC Avatar Descriptor の Playable Layers の下にある、Sitting Pose の項目に設定する",
+      "座る・立ち上がるときの見た目が不自然なら、間をつなぐステートを追加する"
+    ],
+    "prerequisites": [
+      "vrc-avatar-descriptor",
+      "animator-controller",
+      "animation-clip"
+    ],
+    "keywords": [
+      "座る",
+      "座り",
+      "椅子",
+      "イス",
+      "座った",
+      "ポーズ",
+      "立ち上がる"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "tags": [
+      "ポーズ",
+      "座る",
+      "アニメーション"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 5,
+      "application": 3
+    },
+    "related": [
+      "playable-layers",
+      "vrc-tpose-ikpose",
+      "vrc-station",
+      "vrc-temporary-pose-space",
+      "vrc-base-layer",
+      "animator-controller"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2026-12-31",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Playable Layers",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式ページの Additional Poses の説明で、役割と注意点を確認。Inspector の項目の細部と対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2026-12-31",
+    "updatedAt": "2026-12-31"
   }
 ]
