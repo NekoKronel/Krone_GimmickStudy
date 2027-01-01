@@ -5180,5 +5180,325 @@
     },
     "addedAt": "2026-12-31",
     "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "vrc-puppet-menu",
+    "name": "Puppet メニュー（Radial / Two-Axis / Four-Axis）",
+    "officialName": "Radial Puppet / Two-Axis Puppet / Four-Axis Puppet",
+    "aliases": [
+      "Radial Puppet",
+      "Two-Axis Puppet",
+      "Four-Axis Puppet",
+      "ラジアルパペット",
+      "パペットメニュー"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "parameter"
+    ],
+    "provider": "VRChat",
+    "icon": "SlidersHorizontal",
+    "summary": "メニューから、色や大きさなどをなめらかに調整するための操作項目。",
+    "beginner": "ON / OFF ではなく「少しだけ」「半分くらい」のように、途中の値を選べるメニューです。ゲージのように回すものと、スティックを倒して動かすものがあります。",
+    "description": "Puppet は、Expressions Menu に置ける操作項目（Control）の種類です。Radial Puppet は 1 つ、Two-Axis Puppet は 2 つ、Four-Axis Puppet は 4 つの Float パラメータを操作します。開いている間は IK Sync で同期されるため、素早い動きを他の人にもなめらかに見せたい場合に向いています（公式）。",
+    "howItWorks": "メニューで Puppet を開く → スティックなどの操作に合わせて Float パラメータが変わる → Animator がその値を使って見た目を変える → 閉じても値はそのまま残る。",
+    "capabilities": [
+      "Radial Puppet: 1 つの Float を 0.0〜1.0 で操作する",
+      "Two-Axis Puppet: 縦と横の 2 つの Float を -1.0〜1.0 で操作する",
+      "Four-Axis Puppet: 上・右・下・左の順に割り当てた 4 つの Float を 0.0〜1.0 で操作する",
+      "Parameter を設定すると、Puppet を開いている間だけ値が入り、開いているかどうかを Animator で判定できる"
+    ],
+    "limitations": [
+      "1 つのメニューに置ける項目は、Puppet を含めて 8 個まで（公式）"
+    ],
+    "setupSteps": [
+      "Expression Parameters に、操作用の Float パラメータを追加する",
+      "Expressions Menu で「Add Control」を押し、種類に Puppet を選ぶ",
+      "操作するパラメータを割り当てる",
+      "同じ名前のパラメータを Animator にも用意し、値に応じて見た目が変わるようにする",
+      "Avatar Descriptor の Expressions に、メニューとパラメータを登録する"
+    ],
+    "settings": [
+      {
+        "name": "Parameter",
+        "description": "Puppet では省略できる。設定すると、Puppet を開いている間だけ値が入る。"
+      },
+      {
+        "name": "Parameter Horizontal / Vertical / Radial",
+        "type": "float",
+        "description": "操作した値を入れるパラメータ。閉じた後も、開き直すか別の場所で変えるまで値が残る。"
+      }
+    ],
+    "cautions": [
+      "ON / OFF のように細かい同期がいらないものには、Button や Toggle が適している（公式）"
+    ],
+    "misconceptions": [
+      "Puppet を閉じても値は元に戻らない。好きな位置で止めたまま、ほかのメニューを操作できる（公式）"
+    ],
+    "prerequisites": [
+      "expressions-menu",
+      "expression-parameters",
+      "animator-parameters"
+    ],
+    "purposes": [
+      "change-color",
+      "button-switch"
+    ],
+    "keywords": [
+      "ラジアル",
+      "スライダー",
+      "ゲージ",
+      "なめらか",
+      "調整",
+      "無段階",
+      "スティック",
+      "少しずつ"
+    ],
+    "tags": [
+      "メニュー",
+      "操作",
+      "パラメータ"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 3,
+      "application": 3
+    },
+    "related": [
+      "expressions-menu",
+      "expression-parameters",
+      "blend-tree",
+      "ma-menu-item",
+      "animator-parameters"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Expression Menu and Controls",
+        "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-01",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Expression Menu and Controls",
+          "url": "https://creators.vrchat.com/avatars/expression-menu-and-controls/"
+        }
+      ],
+      "note": "公式ページで、3 種類の Puppet の値の範囲・閉じた後の動作・同期方式を確認。対応プラットフォームは同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "vrc-standard-colliders",
+    "name": "Standard Colliders（標準コライダー）",
+    "officialName": "Standard Colliders（Avatar Descriptor の Colliders）",
+    "aliases": [
+      "標準コライダー",
+      "Standard Colliders",
+      "Colliders"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "interaction",
+      "physics"
+    ],
+    "provider": "VRChat",
+    "icon": "HandHeart",
+    "summary": "どのアバターにもある、頭・手・指などの判定。触る・なでるギミックの土台になる。",
+    "beginner": "頭・胴体・手・足・指には、最初から「触ったことを伝える判定」が付いています。何もしなくても自動で設定され、体に合っていなければ大きさや位置を直せます。",
+    "description": "Standard Colliders は、VRC Avatar Descriptor の「Colliders」にある、すべてのアバターが持つ判定です。主に、体の部位のタグが付いた Contact Sender として働き、他の人のアバターから検知されます。手と指は、他の人やワールドの PhysBone に触れるグローバルコライダーとしても使われます（公式）。",
+    "howItWorks": "自分の手の標準コライダーが、相手の Contact Receiver に触れる → タグが一致すると、相手のアバターのパラメータが変わる。相手の PhysBone に触れた場合は、揺れものを押せる。",
+    "capabilities": [
+      "頭・胴体・左右の手・左右の足・左右の指（人差し指・中指・薬指・小指）の判定を用意する",
+      "体の部位のタグが付いた Contact Sender として、他の人のアバターに検知される",
+      "手と指で、他の人のアバターやワールドの PhysBone に触れる"
+    ],
+    "merits": [
+      "自分で Contact Sender を用意しなくても、部位のタグに対応した相手のギミックに反応してもらえる",
+      "パフォーマンスランクに影響しない（公式）"
+    ],
+    "limitations": [
+      "他の人の PhysBone に影響するのは手と指だけで、頭・胴体・足は含まれない（公式）"
+    ],
+    "setupSteps": [
+      "アバターの VRC Avatar Descriptor を選び、「Colliders」を開く",
+      "自動で設定された判定が、体の形に合っているか確認する",
+      "合っていない部位だけ調整する"
+    ],
+    "cautions": [
+      "相手の PhysBone の Allow Collision が False の場合は、手で触れても反応しない。その PhysBone の Colliders に登録されたものとだけ衝突する（公式）"
+    ],
+    "misconceptions": [
+      "Unity の Collider とは別のもの（公式）"
+    ],
+    "prerequisites": [
+      "vrc-avatar-descriptor"
+    ],
+    "purposes": [
+      "detect-contact"
+    ],
+    "keywords": [
+      "手の判定",
+      "指",
+      "頭",
+      "触る",
+      "なでる",
+      "触れない",
+      "反応しない",
+      "当たり判定"
+    ],
+    "tags": [
+      "接触",
+      "設定",
+      "体"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 2,
+      "application": 2
+    },
+    "related": [
+      "vrc-avatar-descriptor",
+      "vrc-contact-sender",
+      "vrc-contact-receiver",
+      "vrc-physbone",
+      "vrc-physbone-collider",
+      "ma-global-collider"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Contacts",
+        "url": "https://creators.vrchat.com/common-components/contacts"
+      },
+      {
+        "label": "VRChat: PhysBones",
+        "url": "https://creators.vrchat.com/common-components/physbones"
+      }
+    ],
+    "source": {
+      "status": "official",
+      "checkedAt": "2027-01-01",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Contacts（Standard Colliders）",
+          "url": "https://creators.vrchat.com/common-components/contacts"
+        },
+        {
+          "label": "VRChat: PhysBones（Standard Colliders）",
+          "url": "https://creators.vrchat.com/common-components/physbones"
+        }
+      ],
+      "note": "公式ページで、部位の一覧・役割・パフォーマンスランクへの影響を確認。Inspector の項目の細部は同ページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "vrc-avatar-debugging",
+    "name": "PhysBone・Contact のデバッグ表示",
+    "officialName": "Debugging Avatar Components",
+    "aliases": [
+      "Avatar Overlay",
+      "アバターオーバーレイ",
+      "デバッグ表示"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "tool"
+    ],
+    "provider": "VRChat",
+    "icon": "Eye",
+    "summary": "揺れものや接触判定の形を、ゲーム内や Unity 上で目で見て確かめる方法。",
+    "beginner": "「触っても反応しない」「揺れ方がおかしい」ときに、見えない判定の形を表示して原因を探せます。アップロードする前に、Unity の中で試すこともできます。",
+    "description": "PhysBone・Contact・Constraint の動きを確かめるために、VRChat が用意している方法です。ゲーム内では、Action Menu の Avatar Overlay で PhysBone と Contact の形を表示できます。Unity では、Play モードに入ると PhysBone と Contact が VRChat と同じように動きます（公式）。",
+    "capabilities": [
+      "ゲーム内で、アバターの PhysBone と Contact の形をその場で表示する",
+      "Unity の Play モードで、アップロードせずに PhysBone と Contact の動きを試す",
+      "Play モードの Game ビューで、マウスの左右のボタンを使って PhysBone を掴む・ポーズを付ける",
+      "Constraint は、Play モードでも編集中でも試せる"
+    ],
+    "setupSteps": [
+      "Unity で確認する場合は、アバターの Animator に Animator Controller を設定してから Play モードに入る（パラメータも VRChat と同じように更新される）",
+      "Animator Controller がない場合は、各コンポーネントの Inspector で、パラメータに入る値を確認する",
+      "ゲーム内で確認する場合は、Action Menu から Avatar Overlay を選ぶ"
+    ],
+    "settings": [
+      {
+        "name": "Execute VRChat Constraints in Edit Mode",
+        "type": "bool",
+        "description": "編集中に Constraint を動かすかどうか。VRChat SDK → Show Control Panel → Settings にある。"
+      }
+    ],
+    "prerequisites": [
+      "vrc-physbone",
+      "vrc-contact-receiver"
+    ],
+    "purposes": [
+      "detect-contact"
+    ],
+    "keywords": [
+      "反応しない",
+      "動かない",
+      "確認",
+      "テスト",
+      "デバッグ",
+      "判定を見る",
+      "見えない",
+      "原因"
+    ],
+    "tags": [
+      "確認",
+      "テスト",
+      "デバッグ"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "related": [
+      "vrc-physbone",
+      "vrc-contact-receiver",
+      "vrc-contact-sender",
+      "vrc-constraints",
+      "gesture-manager",
+      "ma-reaction-debugger"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Debugging Avatar Components",
+        "url": "https://creators.vrchat.com/avatars/avatar-components/debugging-avatar-components"
+      },
+      {
+        "label": "VRChat: PhysBones",
+        "url": "https://creators.vrchat.com/common-components/physbones"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-01",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Debugging Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/avatar-components/debugging-avatar-components"
+        },
+        {
+          "label": "VRChat: PhysBones",
+          "url": "https://creators.vrchat.com/common-components/physbones"
+        }
+      ],
+      "note": "公式ページで、ゲーム内と Unity 上での確認方法、Constraint の設定の場所を確認。Unity 上・VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
   }
 ]

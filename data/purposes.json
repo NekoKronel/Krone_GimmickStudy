@@ -134,7 +134,9 @@
       { "id": "blendshape", "tier": "alternative", "reason": "反応として表情（照れ顔など）を変える場合に使う。" },
       { "id": "vrc-contact-sender", "tier": "alternative", "reason": "手・頭などは標準で用意済み。剣など独自の物で触らせたい場合に追加する。" },
       { "id": "vrc-raycast", "tier": "advanced", "reason": "触れるのではなく、光線で壁や地面との距離を検知したい場合。" },
-      { "id": "ma-rename-collision-tags", "tier": "advanced", "reason": "Contact のタグ名をビルド時に付け替えて、他のギミックや他の人のアバターとの誤反応を防ぐ。" }
+      { "id": "ma-rename-collision-tags", "tier": "advanced", "reason": "Contact のタグ名をビルド時に付け替えて、他のギミックや他の人のアバターとの誤反応を防ぐ。" },
+      { "id": "vrc-standard-colliders", "tier": "alternative", "reason": "手・頭・指などに最初から付いている判定。体に合っていない場合に調整する。" },
+      { "id": "vrc-avatar-debugging", "tier": "alternative", "reason": "反応しないときに、判定の形を表示して原因を探す。" }
     ],
     "gimmicks": ["touch-reaction"]
   },
@@ -147,7 +149,8 @@
       { "id": "ma-object-toggle", "tier": "recommended", "reason": "メニューに反応して表示を切り替える。アニメーション不要。" },
       { "id": "expressions-menu", "tier": "alternative", "reason": "VRChat 標準のメニュー定義（MA を使わない場合）。" },
       { "id": "expression-parameters", "tier": "alternative", "reason": "メニューで操作する値を同期・保存する（MA を使わない場合）。" },
-      { "id": "animator", "tier": "advanced", "reason": "切り替えの中身を自分で作る場合（条件分岐・演出など）。" }
+      { "id": "animator", "tier": "advanced", "reason": "切り替えの中身を自分で作る場合（条件分岐・演出など）。" },
+      { "id": "vrc-puppet-menu", "tier": "advanced", "reason": "ON / OFF ではなく、途中の値をなめらかに選びたい場合に使う。" }
     ],
     "gimmicks": ["item-toggle", "outfit-switch"]
   },
@@ -161,7 +164,8 @@
       { "id": "animation-clip", "tier": "alternative", "reason": "Active を切り替えるクリップを作る（自分で Animator を組む場合）。" },
       { "id": "fx-layer", "tier": "advanced", "reason": "表示切替のアニメーションを置くレイヤー。" },
       { "id": "vrc-head-chop", "tier": "advanced", "reason": "一人称視点だけの表示／非表示を制御したい場合。" },
-      { "id": "ma-visible-head-accessory", "tier": "advanced", "reason": "頭に付いた髪やアクセサリーを、自分の一人称視点でも見えるようにする。" }
+      { "id": "ma-visible-head-accessory", "tier": "advanced", "reason": "頭に付いた髪やアクセサリーを、自分の一人称視点でも見えるようにする。" },
+      { "id": "ma-reaction-debugger", "tier": "alternative", "reason": "Object Toggle などが思ったとおりに動くか、仮に切り替えて確認する。" }
     ],
     "gimmicks": ["item-toggle", "outfit-switch"]
   },
@@ -343,7 +347,8 @@
       { "id": "material", "tier": "recommended", "reason": "色はマテリアルのプロパティ。アニメーションで値を変える。" },
       { "id": "blend-tree", "tier": "alternative", "reason": "ラジアルメニューでなめらかに色を変える。" },
       { "id": "animation-clip", "tier": "advanced", "reason": "プロパティ値を変えるアニメーションを自作する。" },
-      { "id": "ma-material-swap", "tier": "alternative", "reason": "同じマテリアルを使う場所を、色違いのマテリアルへまとめて置き換える。" }
+      { "id": "ma-material-swap", "tier": "alternative", "reason": "同じマテリアルを使う場所を、色違いのマテリアルへまとめて置き換える。" },
+      { "id": "vrc-puppet-menu", "tier": "alternative", "reason": "メニューのゲージ（Radial Puppet）で、色の変わり具合を無段階に調整する。" }
     ]
   },
   {

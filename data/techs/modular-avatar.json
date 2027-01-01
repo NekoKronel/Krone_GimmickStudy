@@ -4183,5 +4183,112 @@
     },
     "addedAt": "2026-12-31",
     "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "ma-reaction-debugger",
+    "name": "MA Reaction Debugger",
+    "officialName": "Modular Avatar Reaction Debugger（Reaction デバッガー）",
+    "aliases": [
+      "Reaction Debugger",
+      "Reaction デバッガー",
+      "リアクションデバッガー"
+    ],
+    "category": "ma",
+    "kinds": [
+      "tool"
+    ],
+    "provider": "Modular Avatar",
+    "icon": "ListChecks",
+    "summary": "メニューや表示の ON / OFF を仮に切り替えて、MA のギミックの反応を確かめるツール。",
+    "beginner": "Object Toggle などが思ったとおりに動くか、アバターを実際に変更せずに試せる画面です。「なぜ消えるのか」「何が影響しているのか」も調べられます。",
+    "description": "Reaction Debugger は、メニュー項目や GameObject の状態を仮想的に変えて、Reactive Component の動きを試すツールです。Hierarchy 上の状態は変えずに、Scene ビューの見た目で結果を確認できます。選んだオブジェクトに影響するリアクションと、その条件も表示されます（公式）。",
+    "capabilities": [
+      "オブジェクトを、仮にアクティブ / 非アクティブにする",
+      "関連するメニュー項目を、仮に選択 / 選択解除する",
+      "選んだオブジェクトに影響するリアクションと、反応に必要な条件を表示する",
+      "表示された条件を、その場で切り替えて試す"
+    ],
+    "requirements": [
+      "Modular Avatar"
+    ],
+    "setupSteps": [
+      "調べたい GameObject を右クリックし、Modular Avatar → Show Reaction Debugger を選ぶ（Reactive Component の「Open reaction debugger」ボタンでも開ける）",
+      "「-」「+」ボタンで、オブジェクトやメニュー項目の状態を仮に切り替える",
+      "Scene ビューで見た目の変化を確認する",
+      "中央の空白のボタンで、仮の状態を解除する。すべてまとめて解除するボタンもある"
+    ],
+    "settings": [
+      {
+        "name": "Inspecting object",
+        "type": "object",
+        "description": "調べるオブジェクト。最初は、選択中のオブジェクトが表示される。ロックすると、別のオブジェクトを選んでも切り替わらない。"
+      },
+      {
+        "name": "Object state",
+        "description": "そのオブジェクトが（仮想的に）アクティブかどうかの表示。"
+      }
+    ],
+    "misconceptions": [
+      "ここで切り替えても、Hierarchy 上の実際の状態は変わらない。Scene ビューの表示だけが変わる（公式）"
+    ],
+    "prerequisites": [
+      "ma-reactive-components"
+    ],
+    "purposes": [
+      "toggle-visibility"
+    ],
+    "keywords": [
+      "動かない",
+      "消えない",
+      "表示されない",
+      "確認",
+      "テスト",
+      "デバッグ",
+      "原因",
+      "試す"
+    ],
+    "tags": [
+      "確認",
+      "デバッグ",
+      "非破壊"
+    ],
+    "difficulty": 2,
+    "difficultyDetail": {
+      "concept": 2,
+      "setup": 1,
+      "application": 2
+    },
+    "related": [
+      "ma-reactive-components",
+      "ma-object-toggle",
+      "ma-menu-item",
+      "ma-shape-changer",
+      "ma-material-setter",
+      "gesture-manager"
+    ],
+    "docs": [
+      {
+        "label": "Modular Avatar: Reaction デバッガー",
+        "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/debugger"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-01",
+      "version": "Modular Avatar 1.20.2",
+      "sources": [
+        {
+          "label": "Modular Avatar ドキュメント: reaction/debugger",
+          "url": "https://modular-avatar.nadena.dev/ja/docs/reference/reaction/debugger"
+        },
+        {
+          "label": "Modular Avatar ドキュメント（英語版）: reaction/debugger",
+          "url": "https://modular-avatar.nadena.dev/docs/reference/reaction/debugger"
+        }
+      ],
+      "note": "公式ドキュメント本文（日本語版・英語版）で、開き方と画面の各項目の役割を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
   }
 ]
