@@ -5500,5 +5500,255 @@
     },
     "addedAt": "2027-01-01",
     "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "vrc-ft-blendshapes-set",
+    "name": "Animator Face Tracking Blendshapes Set",
+    "officialName": "VRC Animator Face Tracking Blendshapes Set",
+    "aliases": [
+      "Face Tracking Blendshapes Set",
+      "フェイストラッキングの対応表切り替え"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "animator",
+      "parameter"
+    ],
+    "provider": "VRChat",
+    "icon": "ScanFace",
+    "summary": "Animator のステートに入ったときに、フェイストラッキングの表情の対応表を切り替える部品。",
+    "beginner": "フェイストラッキングを使いながら、「笑顔のときの動き方」「怒り顔のときの動き方」をメニューなどで切り替えたいときに使います。",
+    "description": "Animator のステートに付ける State Behavior です。Avatar Descriptor の Face Tracking 欄で作った Blendshapes Set（トラッキングの動きとシェイプキーの対応表）の重みを、ステートに入ったときに変更します。1 つの部品で複数の Blendshapes Set を変更できます（公式）。",
+    "howItWorks": "メニューなどでステートが切り替わる → 入ったステートの設定どおりに、各 Blendshapes Set の重みが変わる → 重みに応じた対応表で、トラッキングの動きがシェイプキーに反映される。",
+    "capabilities": [
+      "Blendshapes Set の重みを、決まった値（0〜1）に変える",
+      "Animator のパラメータの値を読み取って、重みにする",
+      "重みを 0 にして、その Blendshapes Set を無効にする",
+      "指定した速さで、なめらかに重みを変える"
+    ],
+    "limitations": [
+      "パラメータの値を読むのは、ステートに入ったときの 1 回だけ。ステートにいる間、読み続けるわけではない（公式）"
+    ],
+    "examples": [
+      "「Happy」と「Angry」の 2 つの Blendshapes Set を用意し、ステートごとに片方を 1、もう片方を 0 にして切り替える（公式の例）"
+    ],
+    "setupSteps": [
+      "Avatar Descriptor の Face Tracking 欄で、切り替えたい Blendshapes Set を作り、それぞれ別の名前を付ける",
+      "Animator のステートに、VRC Animator Face Tracking Blendshapes Set を追加する",
+      "変更する Blendshapes Set ごとに項目を追加し、Blendshapes Set Name に名前を入れる",
+      "Type を Value にして、Apply Weight に重みを入れる（有効にするものは 1、無効にするものは 0）",
+      "なめらかに切り替えたい場合は、Lerp Speed を設定する"
+    ],
+    "settings": [
+      {
+        "name": "Type",
+        "type": "enum",
+        "description": "Value は決まった値、Parameter はパラメータから読んだ値を重みにする。"
+      },
+      {
+        "name": "Source Parameter",
+        "type": "string",
+        "description": "重みを読み取るパラメータ（Type が Parameter のときだけ）。"
+      },
+      {
+        "name": "Blendshapes Set Name",
+        "type": "string",
+        "description": "変更する Blendshapes Set の名前。Avatar Descriptor で付けた名前と一致させる。"
+      },
+      {
+        "name": "Apply Weight",
+        "type": "float",
+        "description": "設定する重み（0〜1。Type が Value のときだけ）。"
+      },
+      {
+        "name": "Convert Range",
+        "type": "bool",
+        "description": "読み取った値の範囲を、重みの範囲に変換する。0〜1 の外には変換できない。最小と最大を逆に入れると、増減の向きが反転する。"
+      },
+      {
+        "name": "Lerp Speed",
+        "type": "float",
+        "description": "1 秒あたりに重みが変わる量（0〜100）。0 ならすぐに変わる。2 なら、0 から 1 まで 0.5 秒かかる。"
+      },
+      {
+        "name": "Debug Message",
+        "type": "string",
+        "description": "実行されたときにログへ出す文字。動作確認に使う。"
+      }
+    ],
+    "cautions": [
+      "トラッキングの値に合わせて重みを変え続けたい場合は、この部品ではなく、Parameter Behavior の Apply Blend Set Weight を使うのがよい（公式）",
+      "複数の Blendshapes Set が同じシェイプキーを動かす場合は、値が足されるのではなく、一番大きい値が使われる（公式）"
+    ],
+    "performance": [
+      "Default Weight が 0 の Blendshapes Set も、パフォーマンスランクの Face Tracking Operations に数えられる（公式）"
+    ],
+    "prerequisites": [
+      "vrc-face-tracking",
+      "animator-controller",
+      "blendshape"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "表情",
+      "表情切り替え",
+      "フェイストラッキング",
+      "笑顔",
+      "怒り顔",
+      "顔の動き",
+      "シェイプキー"
+    ],
+    "tags": [
+      "表情",
+      "トラッキング",
+      "アニメーション"
+    ],
+    "difficulty": 4,
+    "difficultyDetail": {
+      "concept": 4,
+      "setup": 3,
+      "application": 4
+    },
+    "related": [
+      "vrc-face-tracking",
+      "vrc-parameter-driver",
+      "blendshape",
+      "tracking-control",
+      "fx-layer"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: State Behaviors",
+        "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+      },
+      {
+        "label": "VRChat: Face Tracking",
+        "url": "https://creators.vrchat.com/avatars/face-tracking"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-02",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: State Behaviors（Animator Face Tracking Blendshapes Set）",
+          "url": "https://creators.vrchat.com/avatars/state-behaviors/"
+        },
+        {
+          "label": "VRChat: Face Tracking（Changing Blendshapes Set weights）",
+          "url": "https://creators.vrchat.com/avatars/face-tracking"
+        },
+        {
+          "label": "VRChat: Performance Ranks（Face Tracking Operations）",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system/"
+        }
+      ],
+      "note": "公式ページで、全設定項目・実行されるタイミング・使用例を確認。対応プラットフォームは State Behaviors のページに記載がないため未記載。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-02",
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "vrc-parameter-sync",
+    "name": "パラメータの同期方式（Playable / IK Sync）",
+    "officialName": "Sync Types / Cross-Platform Parameter Sync",
+    "aliases": [
+      "Sync Types",
+      "Playable Sync",
+      "IK Sync",
+      "パラメータ同期",
+      "クロスプラットフォーム同期"
+    ],
+    "category": "vrchat",
+    "kinds": [
+      "parameter"
+    ],
+    "provider": "VRChat",
+    "icon": "ArrowLeftRight",
+    "summary": "自分のギミックの状態が、他の人の画面へどのように、どのくらいの速さで伝わるかの仕組み。",
+    "beginner": "「自分の画面では動くのに、他の人には遅れて見える」「PC と Quest で違う衣装が見える」といったときに知っておきたい、値の伝わり方のルールです。",
+    "description": "同期を有効にしたカスタムパラメータは、通常 Playable という方式で他の人に送られます。Puppet メニューで操作している間は、より速い IK という方式に切り替わり、閉じると Playable に戻ります。PC 版と Quest 版の間では、パラメータの名前ではなく、一覧の中の位置と型で対応付けられます（公式）。",
+    "howItWorks": "自分のパラメータが変わる → 同期方式に応じた間隔で他の人に送られる → 他の人の画面にいる自分のアバターで、同じパラメータが変わる。",
+    "capabilities": [
+      "Playable: 必要に応じて 0.1〜1 秒ごとに更新する。長めに続く状態を伝えるための方式",
+      "IK: 0.1 秒ごとに更新し続け、Float の値は他の人の画面でなめらかに補われる",
+      "None: 同期しない（例: IsLocal）",
+      "PC 版と Quest 版のアバターの間でも、値を同期する"
+    ],
+    "limitations": [
+      "Playable 方式は、素早い同期をあてにしてはいけない（公式）",
+      "同期した Float の精度は、既定の 8 bit で 1/127。-1.0・0.0・1.0 は正確に伝わる（公式）"
+    ],
+    "setupSteps": [
+      "他の人にも見せたいパラメータを Expression Parameters に登録し、同期を有効にする",
+      "PC 版と Quest 版の両方をアップロードする場合は、両方に同じ Expression Parameters アセットを設定する",
+      "なめらかに伝えたい値は、Float にして Puppet メニューで操作する"
+    ],
+    "cautions": [
+      "片方の版で使わないパラメータがあっても、PC 版と Quest 版では同じ Expression Parameters アセットを使う（公式）",
+      "Animator で Trigger 型を使うのは勧められていない。他の人の画面や鏡の中で、状態がずれることがある。Int・Float・Bool を使う（公式）"
+    ],
+    "misconceptions": [
+      "PC 版と Quest 版で同じ名前にしても、一覧の中の位置か型が違うと、正しく同期されない（公式）",
+      "補間の設定が既定のままの場合、他の人の画面では Float だけが短い時間をかけて変わり、Int と Bool はすぐに変わる（公式）"
+    ],
+    "prerequisites": [
+      "expression-parameters",
+      "animator-parameters"
+    ],
+    "purposes": [
+      "sync-others"
+    ],
+    "keywords": [
+      "同期",
+      "ずれる",
+      "遅れる",
+      "他の人に見えない",
+      "ラグ",
+      "Quest",
+      "PC と違う",
+      "カクカク"
+    ],
+    "tags": [
+      "同期",
+      "パラメータ"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 3
+    },
+    "related": [
+      "expression-parameters",
+      "animator-parameters",
+      "vrc-puppet-menu",
+      "vrc-built-in-parameters",
+      "ma-parameters",
+      "ma-sync-parameter-sequence"
+    ],
+    "docs": [
+      {
+        "label": "VRChat: Animator Parameters",
+        "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-02",
+      "version": "VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "VRChat: Animator Parameters（Sync Types / Cross-Platform Parameter Sync / Parameter Interpolation）",
+          "url": "https://creators.vrchat.com/avatars/animator-parameters/"
+        }
+      ],
+      "note": "公式ページで、同期方式ごとの更新間隔・Puppet 使用時の切り替え・PC と Quest の対応付け・補間の既定の動作を確認。Viseme 専用の Speech 方式は省略。VRChat 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-02",
+    "updatedAt": "2027-01-02"
   }
 ]
