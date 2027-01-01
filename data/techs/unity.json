@@ -4103,5 +4103,258 @@
     },
     "addedAt": "2026-12-27",
     "updatedAt": "2026-12-27"
+  },
+  {
+    "id": "avatar-mask",
+    "name": "Avatar Mask",
+    "officialName": "AvatarMask",
+    "aliases": [
+      "アバターマスク",
+      "マスク"
+    ],
+    "category": "unity",
+    "kinds": [
+      "animator"
+    ],
+    "provider": "Unity",
+    "icon": "Bone",
+    "summary": "アニメーションで動かす体の部位を、手だけ・しっぽだけのように絞り込む設定。",
+    "beginner": "「手の形だけ変えたいのに、腕まで動いてしまう」を防ぐためのものです。動かす部位と動かさない部位を、体の図で色分けして選べます。",
+    "description": "Avatar Mask は、アニメーションを体のどの部位に効かせるかを決めるアセットです。Humanoid の体の図で選ぶ方法と、ボーンの階層から 1 本ずつ選ぶ方法があります。Animator Controller のレイヤーに設定して使います。VRChat では、Base や Gesture などのレイヤーで、必要な部位だけを動かすために使います（公式）。",
+    "capabilities": [
+      "頭・左右の腕・左右の手・左右の脚・ルートの単位で、動かす部位を選ぶ",
+      "手と足の IK を含めるかどうかを選ぶ",
+      "しっぽや耳など、Humanoid に含まれないボーンを 1 本ずつ選ぶ"
+    ],
+    "merits": [
+      "使わない部位のアニメーションを計算しなくてよいため、メモリや CPU の負荷が減る傾向がある（公式）"
+    ],
+    "limitations": [
+      "Additive レイヤーでは、最初のレイヤーに設定した Avatar Mask は無視される。2 つ目以降のレイヤーでは使える（公式）"
+    ],
+    "examples": [
+      "Gesture レイヤーで、左手用と右手用のレイヤーをそれぞれの手だけに絞る",
+      "しっぽのボーンだけを有効にして、しっぽを振るアニメーションを流す"
+    ],
+    "setupSteps": [
+      "Avatar Mask のアセットを用意する",
+      "Humanoid の部位で選ぶ場合は、体の図をクリックして、動かす部位を緑、動かさない部位を赤にする（周りの空白をダブルクリックすると、すべて切り替わる）",
+      "ボーンで選ぶ場合は、対象のアバターを指定して「Import Skeleton」を押し、動かすボーンにチェックを入れる",
+      "Animator Controller のレイヤーの設定で、作った Avatar Mask を指定する"
+    ],
+    "cautions": [
+      "Gesture のマスクでしっぽなどのボーンを有効にした場合は、FX のマスクで同じボーンを無効にする。そうすると Gesture の動きが見えるようになる（公式）",
+      "FX 用のマスクを自作する場合は、シェイプキーやマテリアルなど、FX で変化させる部品が付いたオブジェクトのチェックを入れておく（公式）",
+      "同じオブジェクトを、Gesture では動かし、FX では見た目を変える場合は、マスクの条件を両立できない。見た目を変える部品を子オブジェクトに分ける（公式）"
+    ],
+    "prerequisites": [
+      "animator-controller",
+      "playable-layers"
+    ],
+    "purposes": [
+      "animate"
+    ],
+    "keywords": [
+      "一部だけ動かす",
+      "手だけ",
+      "指だけ",
+      "しっぽ",
+      "耳",
+      "腕が動く",
+      "動かない",
+      "部位"
+    ],
+    "tags": [
+      "アニメーション",
+      "レイヤー",
+      "体"
+    ],
+    "difficulty": 3,
+    "difficultyDetail": {
+      "concept": 3,
+      "setup": 2,
+      "application": 4
+    },
+    "related": [
+      "playable-layers",
+      "gesture-layer",
+      "fx-layer",
+      "vrc-base-layer",
+      "vrc-additive-layer",
+      "animator-controller"
+    ],
+    "docs": [
+      {
+        "label": "Unity Manual: Avatar Mask window",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-AvatarMask.html"
+      },
+      {
+        "label": "VRChat: Playable Layers",
+        "url": "https://creators.vrchat.com/avatars/playable-layers/"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-02",
+      "version": "Unity 2022.3 / VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "Unity Manual: Avatar Mask window",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-AvatarMask.html"
+        },
+        {
+          "label": "VRChat: Playable Layers（Base / Additive / Gesture / FX）",
+          "url": "https://creators.vrchat.com/avatars/playable-layers/"
+        }
+      ],
+      "note": "公式マニュアルで部位の選び方、VRChat の公式ページで各 Playable Layer での使い方と FX のマスクの注意を確認。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-02",
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "mesh-renderer",
+    "name": "Mesh Renderer / Mesh Filter",
+    "officialName": "MeshRenderer / MeshFilter",
+    "aliases": [
+      "メッシュレンダラー",
+      "メッシュフィルター",
+      "Basic Mesh"
+    ],
+    "category": "unity",
+    "kinds": [
+      "rendering"
+    ],
+    "provider": "Unity",
+    "icon": "Box",
+    "summary": "剣や小物など、変形しない 3D モデルを表示する部品。",
+    "beginner": "形が曲がらない物を表示するための、2 つで 1 組の部品です。Mesh Filter が「どの形か」、Mesh Renderer が「どう見せるか（マテリアルや影）」を受け持ちます。",
+    "description": "Mesh Renderer は、同じ GameObject にある Mesh Filter が参照するメッシュを表示します。体や衣装のように変形するメッシュには、代わりに Skinned Mesh Renderer を使います（公式）。どちらの部品も、VRChat のアバターで使用が許可されています。",
+    "howItWorks": "Mesh Filter に形（メッシュ）を指定する → 同じ GameObject の Mesh Renderer が、設定したマテリアルでその形を表示する。",
+    "capabilities": [
+      "変形しないメッシュを表示する",
+      "使うマテリアルを指定する",
+      "影を落とすかどうかを選ぶ",
+      "明るさの計算の基準にする位置を指定する"
+    ],
+    "limitations": [
+      "変形するメッシュは表示できない。Skinned Mesh Renderer を使う（公式）"
+    ],
+    "setupSteps": [
+      "表示したい GameObject に、Mesh Filter と Mesh Renderer の両方があることを確認する",
+      "Mesh Filter の Mesh に、表示する形を指定する",
+      "Mesh Renderer の Materials に、使うマテリアルを設定する",
+      "必要に応じて、影や明るさの基準位置（Anchor Override）を設定する"
+    ],
+    "settings": [
+      {
+        "name": "Mesh（Mesh Filter）",
+        "type": "object",
+        "description": "表示するメッシュ。変えても、Mesh Renderer など他の部品の設定は自動では変わらない。"
+      },
+      {
+        "name": "Materials",
+        "type": "list",
+        "description": "使うマテリアルの一覧。"
+      },
+      {
+        "name": "Cast Shadows",
+        "type": "enum",
+        "description": "影の落とし方。On / Off / Two-sided（両面）/ Shadows Only（影だけで本体は見えない）。"
+      },
+      {
+        "name": "Light Probes",
+        "type": "enum",
+        "default": "Blend Probes",
+        "description": "Light Probe（空間の明るさの情報）からの光の受け方。"
+      },
+      {
+        "name": "Reflection Probes",
+        "type": "enum",
+        "description": "周囲の映り込みの受け方。"
+      },
+      {
+        "name": "Anchor Override",
+        "type": "object",
+        "description": "明るさや映り込みを計算する基準の位置。指定しない場合は、メッシュを囲む範囲の中心が使われる。"
+      }
+    ],
+    "cautions": [
+      "マテリアルの数がサブメッシュ（マテリアルごとの区切り）より多いと、余った分は最後のサブメッシュに重ねて描かれる。不透明なマテリアルの場合は、負荷が増えるだけで効果がない（公式）"
+    ],
+    "performance": [
+      "パフォーマンスランクでは「Basic Meshes」として数えられる。上限は、PC が Excellent 4・Good 8・Medium 16・Poor 24、モバイルが Excellent 1・Good 1・Medium 2・Poor 2（公式）",
+      "マテリアルの枠は「Material Slots」として別に数えられる（公式）"
+    ],
+    "prerequisites": [
+      "gameobject",
+      "material"
+    ],
+    "purposes": [
+      "change-material"
+    ],
+    "keywords": [
+      "小物",
+      "剣",
+      "武器",
+      "アクセサリー",
+      "3Dモデル",
+      "表示",
+      "影",
+      "メッシュ"
+    ],
+    "tags": [
+      "見た目",
+      "メッシュ"
+    ],
+    "difficulty": 1,
+    "difficultyDetail": {
+      "concept": 1,
+      "setup": 1,
+      "application": 2
+    },
+    "related": [
+      "skinned-mesh-renderer",
+      "material",
+      "gameobject",
+      "ma-mesh-settings",
+      "vrc-performance-rank"
+    ],
+    "docs": [
+      {
+        "label": "Unity Manual: Mesh Renderer",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-MeshRenderer.html"
+      },
+      {
+        "label": "Unity Manual: Mesh Filter",
+        "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-MeshFilter.html"
+      }
+    ],
+    "source": {
+      "status": "spec",
+      "checkedAt": "2027-01-02",
+      "version": "Unity 2022.3 / VRChat SDK 3.10.7",
+      "sources": [
+        {
+          "label": "Unity Manual: Mesh Renderer component",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-MeshRenderer.html"
+        },
+        {
+          "label": "Unity Manual: Mesh Filter component",
+          "url": "https://docs.unity3d.com/2022.3/Documentation/Manual/class-MeshFilter.html"
+        },
+        {
+          "label": "VRChat: Allowed Avatar Components",
+          "url": "https://creators.vrchat.com/avatars/whitelisted-avatar-components/whitelisted-avatar-components"
+        },
+        {
+          "label": "VRChat: Performance Ranks（Basic Meshes）",
+          "url": "https://creators.vrchat.com/avatars/avatar-performance-ranking-system/"
+        }
+      ],
+      "note": "公式マニュアルで役割と主な設定項目、VRChat の公式ページで使用許可とランクの上限を確認。ライトマップなど、主にワールド制作向けの項目は省略。Unity 上での検証は未実施。"
+    },
+    "addedAt": "2027-01-02",
+    "updatedAt": "2027-01-02"
   }
 ]
